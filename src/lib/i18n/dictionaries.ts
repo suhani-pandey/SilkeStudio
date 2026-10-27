@@ -274,6 +274,33 @@ const en = {
     cancelError: "Couldn't cancel. Try again.",
     dateFormat: "EEE d MMM 'at' HH:mm",
   },
+  assistant: {
+    open: "Ask us",
+    openLabel: "Ask Silke Studio a question",
+    title: "Ask the studio",
+    subtitle:
+      "Prices, opening hours, free times and booking rules, answered from the studio's own information.",
+    greeting: "Hi! Ask me about treatments, alterations, prices or free times.",
+    suggestions: [
+      "What nail treatments do you offer?",
+      "Do you have a free time on Saturday?",
+      "How do I cancel a booking?",
+    ],
+    placeholder: "Type your question…",
+    send: "Send",
+    thinking: "Thinking…",
+    searching: "Looking it up…",
+    checking: "Checking the calendar…",
+    sources: "From",
+    book: "Book a time",
+    startOver: "Start over",
+    disclaimer:
+      "Answers are written by AI from the studio's information and can be wrong. To be sure, call",
+    error: "Sorry, that didn't work. Please try again, or call us on",
+    busy: "We're getting a lot of questions right now. Please try again a little later, or call us on",
+    unavailable: "The chat isn't available right now. Please call us on",
+    refused: "Sorry, I can't help with that one. For anything about the studio, call us on",
+  },
   days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   meta: {
     homeTitle: "Silke Studio — beauty & clothing alterations in Høje Taastrup",
@@ -569,6 +596,34 @@ const da: Dictionary = {
     cancelled: "Aftalen er aflyst.",
     cancelError: "Kunne ikke aflyse. Prøv igen.",
     dateFormat: "EEE d. MMM 'kl.' HH:mm",
+  },
+  assistant: {
+    open: "Spørg os",
+    openLabel: "Stil Silke Studio et spørgsmål",
+    title: "Spørg studiet",
+    subtitle:
+      "Priser, åbningstider, ledige tider og bookingregler, besvaret ud fra studiets egne oplysninger.",
+    greeting: "Hej! Spørg mig om behandlinger, ændringer af tøj, priser eller ledige tider.",
+    suggestions: [
+      "Hvilke neglebehandlinger tilbyder I?",
+      "Har I en ledig tid på lørdag?",
+      "Hvordan aflyser jeg en booking?",
+    ],
+    placeholder: "Skriv dit spørgsmål…",
+    send: "Send",
+    thinking: "Tænker…",
+    searching: "Slår op…",
+    checking: "Tjekker kalenderen…",
+    sources: "Fra",
+    book: "Book en tid",
+    startOver: "Start forfra",
+    disclaimer:
+      "Svarene skrives af AI ud fra studiets oplysninger og kan være forkerte. Ring for at være sikker:",
+    error: "Beklager, det gik galt. Prøv igen, eller ring til os på",
+    busy: "Vi får mange spørgsmål lige nu. Prøv igen lidt senere, eller ring til os på",
+    unavailable: "Chatten er ikke tilgængelig lige nu. Ring venligst til os på",
+    refused:
+      "Beklager, det kan jeg ikke hjælpe med. Har du spørgsmål om studiet, så ring til os på",
   },
   days: ["Søndag", "Mandag", "Tirsdag", "Onsdag", "Torsdag", "Fredag", "Lørdag"],
   meta: {

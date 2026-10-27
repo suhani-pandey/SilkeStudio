@@ -3,6 +3,8 @@ import { HomeHeroChrome } from "@/components/site/home-hero-chrome";
 import { SiteFooter } from "@/components/site/site-footer";
 import { BottomNav } from "@/components/site/bottom-nav";
 import { InstallPrompt } from "@/components/site/install-prompt";
+import { AskStudio } from "@/components/assistant/ask-studio";
+import { isAssistantConfigured } from "@/lib/assistant/config";
 import { getT } from "@/lib/i18n/server";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -17,6 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteFooter />
       <BottomNav t={t.nav} />
       <InstallPrompt />
+      {isAssistantConfigured() && <AskStudio t={t.assistant} />}
     </>
   );
 }

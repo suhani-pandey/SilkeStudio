@@ -16,7 +16,7 @@ import { createBooking, getAvailableSlots } from "@/lib/actions/booking";
 import { checkPhone, isEmailSyntaxValid, suggestEmailFix } from "@/lib/contact-validation";
 import { TurnstileWidget, turnstileEnabled } from "@/components/booking/turnstile-widget";
 import { BookingPolicy } from "@/components/booking/booking-policy";
-import { nextBookableDays } from "@/lib/dates";
+import { BOOKING_WINDOW_DAYS, nextBookableDays } from "@/lib/dates";
 import type { BookingSummary } from "@/lib/booking-summary";
 import type { Fulfilment, Service, ServiceLine } from "@/lib/database.types";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -78,7 +78,7 @@ export function BookingWizard({
   const [emailTouched, setEmailTouched] = useState(false);
   const [turnstileReset, setTurnstileReset] = useState(0);
 
-  const days = useMemo(() => nextBookableDays(21), []);
+  const days = useMemo(() => nextBookableDays(BOOKING_WINDOW_DAYS), []);
 
   const hasTailoring = useMemo(
     () => services.some((s) => s.service_line === "tailoring"),

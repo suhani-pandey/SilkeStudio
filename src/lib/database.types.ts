@@ -302,6 +302,31 @@ export interface Database {
         Update: Partial<Database["public"]["Tables"]["notifications"]["Insert"]>;
         Relationships: [];
       };
+      assistant_chunks: {
+        Row: {
+          id: string;
+          kind: string;
+          title: string;
+          url: string;
+          content: string;
+          content_hash: string;
+          /** pgvector sends this back as text, "[0.01,-0.02,...]". */
+          embedding: string;
+          updated_at: string;
+        };
+        Insert: {
+          id: string;
+          kind: string;
+          title: string;
+          url: string;
+          content: string;
+          content_hash: string;
+          embedding: number[] | string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["assistant_chunks"]["Insert"]>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -357,6 +382,26 @@ export interface Database {
       mark_ready_for_collection: {
         Args: { p_appointment_id: string; p_ready_by: string };
         Returns: undefined;
+      };
+      match_assistant_chunks: {
+        Args: {
+          p_query_embedding: number[] | string;
+          p_query_text: string;
+          p_match_count?: number;
+        };
+        Returns: {
+          id: string;
+          kind: string;
+          title: string;
+          url: string;
+          content: string;
+          similarity: number;
+          score: number;
+        }[];
+      };
+      claim_assistant_turn: {
+        Args: { p_client_hash: string };
+        Returns: boolean;
       };
     };
     Enums: Record<string, never>;

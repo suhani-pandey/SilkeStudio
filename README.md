@@ -19,6 +19,7 @@ hour she could spend on someone's nails.
 - **Next.js** (App Router) + TypeScript + Tailwind CSS + shadcn/ui
 - **Supabase** — Postgres database, authentication, and realtime notifications
 - **date-fns** for date/time handling
+- **Claude** (Anthropic API) and **Voyage AI** embeddings for the optional chat assistant
 
 
 
@@ -61,6 +62,40 @@ server-rendered on demand, so nothing reaches Supabase during the build.
   received, with the client's permission; the page presents them as genuine.
 - Service names have separate Danish columns, editable in the admin. The English name stays the
   canonical key used for grouping and photos.
+
+## Ask the studio (chat assistant)
+
+A chat on every public page (except the booking flow) that answers questions from the studio's
+own information and can look up free times. It's retrieval-augmented generation (RAG): Claude
+writes the answers, but only from passages a search hands it, so it quotes the real price list and
+terms instead of guessing.
+
+```
+ question ─▶ /api/assistant ─▶ Claude ──search_studio_info──▶ Voyage embedding of the query
+                  ▲              │                               │
+                  │              │                               ▼
+             streamed answer     │                  match_assistant_chunks (Postgres)
+             + sources           │                  meaning search + keyword search,
+             + "Book a time"     │                  merged by reciprocal rank fusion
+                                 │
+                                 └──check_availability──▶ the same slot engine as /book
+```
+
+- **Knowledge** (`src/lib/assistant/knowledge.ts`): one short passage per service, design, rule
+  and opening-hours table, built from the database and the site's own copy. Nothing is written
+  separately for the bot, so editing a price or a term changes its answers too.
+- **Index** (`supabase/add-assistant.sql`): passages and their embeddings live in Postgres with
+  pgvector. Editing services, hours or designs refreshes it in the background; only passages whose
+  text changed are re-embedded.
+- **Agentic retrieval** (`src/app/api/assistant/route.ts`): Claude decides what to search for, so a
+  follow-up like "how much is that one?" becomes a sensible search. Answers cite the passages
+  they came from, and those citations become the links under each reply.
+- **Limits**: 30 questions an hour per visitor and 1,000 a day site-wide, enforced in the
+  database (visitors are counted by a daily-rotating hash of their IP address). Both numbers are
+  at the top of `claim_assistant_turn` in the SQL file.
+
+**Setup:** add `ANTHROPIC_API_KEY` and `VOYAGE_API_KEY`, run `supabase/add-assistant.sql` in the
+Supabase SQL editor, then press **Build knowledge** on the admin dashboard.
 
 ## Going live
 

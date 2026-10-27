@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SALON_TIMEZONE } from "@/lib/business-info";
 import { salonDayKey, salonDayRange } from "@/lib/salon-time";
 import { CACHE_TAGS } from "@/lib/cache-tags";
+import { refreshAssistantKnowledgeLater } from "@/lib/assistant/sync-knowledge";
 import { isUserFacingDbError, runAction, UserError, type ActionResult } from "@/lib/action-result";
 import { readyForCollectionMessage, sendSms } from "@/lib/sms";
 import type {
@@ -231,6 +232,7 @@ export async function createService(input: ServiceInput): Promise<Service> {
     .single();
   if (error) throw new Error(error.message);
   updateTag(CACHE_TAGS.services);
+  refreshAssistantKnowledgeLater();
   revalidatePath("/admin/services");
   revalidatePath("/services");
   revalidatePath("/book");
@@ -259,6 +261,7 @@ export async function updateService(id: string, input: ServiceInput) {
     .eq("id", id);
   if (error) throw new Error(error.message);
   updateTag(CACHE_TAGS.services);
+  refreshAssistantKnowledgeLater();
   revalidatePath("/admin/services");
   revalidatePath("/services");
   revalidatePath("/book");
@@ -269,6 +272,7 @@ export async function deleteService(id: string) {
   const { error } = await supabase.from("services").delete().eq("id", id);
   if (error) throw new Error(error.message);
   updateTag(CACHE_TAGS.services);
+  refreshAssistantKnowledgeLater();
   revalidatePath("/admin/services");
   revalidatePath("/services");
   revalidatePath("/book");
@@ -294,6 +298,7 @@ export async function updateBusinessHours(
     .eq("day_of_week", dayOfWeek);
   if (error) throw new Error(error.message);
   updateTag(CACHE_TAGS.businessHours);
+  refreshAssistantKnowledgeLater();
   revalidatePath("/admin/availability");
   revalidatePath("/book");
 }
@@ -526,6 +531,7 @@ function toRow(input: NailDesignInput) {
 
 function revalidateDesigns() {
   updateTag(CACHE_TAGS.nailDesigns);
+  refreshAssistantKnowledgeLater();
   revalidatePath("/admin/designs");
   revalidatePath("/designs");
   revalidatePath("/book");

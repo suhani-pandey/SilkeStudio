@@ -6,6 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { listAppointmentsForDay, listAppointments } from "@/lib/actions/admin";
 import { formatPrice } from "@/lib/format";
 import { ConfirmationFlag } from "@/components/admin/confirmation-flag";
+import { AssistantKnowledgeCard } from "@/components/admin/assistant-knowledge-card";
+import { getAssistantIndexStatus } from "@/lib/actions/assistant";
 import { formatSalon, salonDayKeyOffset, salonDayRange } from "@/lib/salon-time";
 import { appointmentServiceNames } from "@/lib/database.types";
 
@@ -17,9 +19,10 @@ export default async function AdminDashboardPage() {
   const now = new Date();
   const upcomingFrom = salonDayRange(salonDayKeyOffset(now, 1)).from;
   const upcomingTo = salonDayRange(salonDayKeyOffset(now, 7)).to;
-  const [today, upcoming] = await Promise.all([
+  const [today, upcoming, assistant] = await Promise.all([
     listAppointmentsForDay(now),
     listAppointments({ fromISO: upcomingFrom.toISOString(), toISO: upcomingTo.toISOString() }),
+    getAssistantIndexStatus(),
   ]);
 
   const todayActive = today.filter((a) => a.status !== "cancelled");
@@ -55,6 +58,10 @@ export default async function AdminDashboardPage() {
             <p className="font-heading mt-1 text-3xl font-semibold">{upcomingActive.length}</p>
           </CardContent>
         </Card>
+      </div>
+
+      <div className="mt-4">
+        <AssistantKnowledgeCard status={assistant} />
       </div>
 
       <div className="mt-10">
