@@ -166,7 +166,7 @@ export function DesignGallery({
               <Heart
                 className={cn(
                   "size-5 text-white transition-colors",
-                  favourites.includes(design.id) && "fill-[#ffb4b0] text-[#ffb4b0]",
+                  favourites.includes(design.id) && "fill-[#f7b2c0] text-[#f7b2c0]",
                 )}
               />
             </button>

@@ -28,10 +28,10 @@ export default async function OpengraphImage() {
           justifyContent: "center",
         }}
       >
-        <div style={{ display: "flex", border: "3px solid #7f0e14", padding: "18px 44px" }}>
+        <div style={{ display: "flex", border: "3px solid #6b0a13", padding: "18px 44px" }}>
           <div style={{ fontSize: 66, letterSpacing: 10, fontWeight: 700 }}>SILKE</div>
         </div>
-        <div style={{ fontSize: 40, color: "#7f0e14", marginTop: 18, letterSpacing: 6 }}>
+        <div style={{ fontSize: 40, color: "#6b0a13", marginTop: 18, letterSpacing: 6 }}>
           STUDIO
         </div>
       </div>
@@ -41,7 +41,7 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           padding: "34px 40px",
-          backgroundColor: "#7f0e14",
+          backgroundColor: "#6b0a13",
           color: "#ffffff",
         }}
       >

@@ -59,7 +59,7 @@ function layout(title: string, lines: string[]): string {
   // Same colour roles as the site: stone ground, the message on a white card, crimson for the name.
   return `<!doctype html><html><body style="margin:0;background:#f6f4f1;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#2a2a2a">
 <div style="max-width:520px;margin:0 auto;padding:32px 20px">
-<p style="margin:0 0 20px;font-size:14px;letter-spacing:4px;font-weight:600;color:#7f0e14">SILKE STUDIO</p>
+<p style="margin:0 0 20px;font-size:14px;letter-spacing:4px;font-weight:600;color:#6b0a13">SILKE STUDIO</p>
 <div style="background:#ffffff;color:#2a2a2a;border:1px solid #e2ddd7;border-radius:8px;padding:28px 24px">
 <h1 style="margin:0 0 20px;font-family:Georgia,serif;font-size:24px;font-weight:500">${title}</h1>
 ${body}

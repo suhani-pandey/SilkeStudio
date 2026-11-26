@@ -56,16 +56,16 @@
        stone     #f6f4f1  the ground: page, header, footer
        paper     #ffffff  content that sits on the ground: cards, panels, bands
        graphite  #2a2a2a  text
-       crimson   #7f0e14  the one colour: the main action, prices, what's selected, focus
+       crimson   #6b0a13  the one colour: the main action, prices, what's selected, focus
 
-     A deep, wine-leaning crimson, used sparingly so it keeps meaning "this is the thing to press".
-     It is 11:1 on stone and white text on it is 12:1. Dark mode is designed separately below rather than
+     A deep, cool crimson (blue outweighs yellow, so it never reads as orange), used sparingly so
+     it keeps meaning "this is the thing to press". It is 11:1 on stone; white text on it is 12.5:1. Dark mode is designed separately below rather than
      inverted: the red lifts so it still reads on graphite. */
   --stone: #f6f4f1;
   --paper: #ffffff;
   --graphite: #2a2a2a;
-  --crimson: #7f0e14;
-  --crimson-hover: #66090e;
+  --crimson: #6b0a13;
+  --crimson-hover: #540710;
   /* Scrims behind text set on photographs; dark in both themes. */
   --ink: #141414;
 
@@ -91,7 +91,7 @@
   --ring: var(--crimson);
   --highlight: var(--crimson);
   --highlight-foreground: #ffffff;
-  --selected: #f4e3e3;
+  --selected: #f3e1e4;
   --chart-1: var(--crimson);
   --chart-2: #66605b;
   --chart-3: #8f8882;
@@ -119,8 +119,8 @@
   --popover: #262626;
   --popover-foreground: #edebe8;
   /* A touch brighter than the light-mode crimson so the button still reads as red on graphite,
-     while white text on it stays at 7:1. */
-  --primary: #9b1a20;
+     while white text on it stays above 9:1. */
+  --primary: #85101c;
   --primary-foreground: #ffffff;
   --secondary: #2c2c2c;
   --secondary-foreground: #edebe8;
@@ -131,12 +131,12 @@
   --destructive: #ff8a80;
   --border: #333131;
   --input: #6e6a66;
-  /* Red as text on graphite needs to be lighter still: 5.3:1. */
-  --ring: #e0575c;
-  --highlight: #e0575c;
+  /* Red as text on graphite needs to be lighter still: a cool rose-crimson, 4.8:1. */
+  --ring: #e54d68;
+  --highlight: #e54d68;
   --highlight-foreground: #171717;
-  --selected: #331617;
-  --chart-1: #e0575c;
+  --selected: #321419;
+  --chart-1: #e54d68;
   --chart-2: #a8a29c;
   --chart-3: #6e6a66;
   --chart-4: #4a4744;
@@ -144,12 +144,12 @@
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
   --sidebar: #171717;
   --sidebar-foreground: #edebe8;
-  --sidebar-primary: #9b1a20;
+  --sidebar-primary: #85101c;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #2c2c2c;
   --sidebar-accent-foreground: #edebe8;
   --sidebar-border: #333131;
-  --sidebar-ring: #e0575c;
+  --sidebar-ring: #e54d68;
   color-scheme: dark;
 }
 
@@ -215,7 +215,7 @@
   .on-photo {
     --foreground: #ffffff;
     --muted-foreground: rgb(255 255 255 / 0.82);
-    --highlight: #ffb4b0;
+    --highlight: #f7b2c0;
     --highlight-foreground: var(--ink);
     --muted: rgb(255 255 255 / 0.12);
     color: #ffffff;
@@ -268,7 +268,7 @@
 
 :root[data-home][data-home-top] body > header {
   --foreground: #ffffff;
-  --highlight: #ffb4b0;
+  --highlight: #f7b2c0;
   --muted: rgb(255 255 255 / 0.14);
   color: #ffffff;
   background: transparent;
