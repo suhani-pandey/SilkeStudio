@@ -1,18 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond } from "next/font/google";
+import { headers } from "next/headers";
+import { Manrope, Playfair_Display } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { RegisterServiceWorker } from "@/components/register-service-worker";
 import { siteUrl } from "@/lib/business-info";
 import { getLocale, getT } from "@/lib/i18n/server";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
-// One typeface for the whole site. Garamond is a book face, so unlike Bodoni or Didot it holds up
-// at form-label and price-list sizes as well as in headlines, and on a dark ground where hairline
-// serifs would break up.
-const garamond = EB_Garamond({
-  variable: "--font-garamond",
-  subsets: ["latin"],
+// Playfair for headlines, where its high contrast reads as editorial; Manrope for everything
+// else, because its open shapes stay clear at price-list and form-label sizes. Both are variable
+// fonts, so every weight comes from one file each. latin-ext covers æ, ø and å.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
+});
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin", "latin-ext"],
 });
 
 /**
@@ -43,13 +49,13 @@ export async function generateMetadata(): Promise<Metadata> {
       "clothing alterations Høje Taastrup",
       "sari blouse fitting",
     ],
-    alternates: { canonical: "/" },
+    // No canonical or share URL here: every page would inherit them and tell search engines and
+    // social sites that it's a copy of the home page. Each page declares its own canonical.
     openGraph: {
       type: "website",
       siteName: "Silke Studio",
       locale: locale === "da" ? "da_DK" : "en_DK",
       alternateLocale: locale === "da" ? "en_DK" : "da_DK",
-      url: siteUrl(),
       title: t.meta.homeShortTitle,
       description: t.meta.homeDescription,
     },
@@ -64,7 +70,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1f3d36",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f4f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#171717" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -74,9 +83,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Screen readers pick pronunciation from this, and search engines use it to serve the right
   // language — so it has to follow the visitor's toggle rather than stay pinned to English.
   const locale = await getLocale();
+  // The proxy issues a nonce per request; the theme script needs it to get past the CSP.
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <html lang={locale} className={`${garamond.variable} h-full antialiased`}>
+    // The theme script adds `dark` to <html> before React hydrates, hence the warning suppression.
+    <html
+      lang={locale}
+      className={`${playfair.variable} ${manrope.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         {children}
         <Toaster richColors position="top-center" />

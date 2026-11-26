@@ -7,15 +7,20 @@ import type { ServiceLine } from "@/lib/database.types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t.meta.bookTitle, description: t.meta.bookDescription };
+  return {
+    title: t.meta.bookTitle,
+    description: t.meta.bookDescription,
+    // Links into the wizard carry ?category=, ?service= or ?design=; they're all this one page.
+    alternates: { canonical: "/book" },
+  };
 }
 
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; line?: string; design?: string }>;
+  searchParams: Promise<{ category?: string; line?: string; design?: string; service?: string }>;
 }) {
-  const { category, line, design } = await searchParams;
+  const { category, line, design, service: serviceId } = await searchParams;
   // Arriving from "Book alterations" should open on that side of the menu, not on nails.
   const initialLine: ServiceLine | undefined =
     line === "tailoring" || line === "beauty" ? line : undefined;
@@ -32,6 +37,9 @@ export default async function BookPage({
     getT(),
     getLocale(),
   ]);
+
+  // Arriving from a specific service card: open on its side and category with it already ticked.
+  const initialService = serviceId ? services.find((s) => s.id === serviceId) : undefined;
 
   const defaultContact = profile?.data
     ? {
@@ -56,8 +64,9 @@ export default async function BookPage({
           t={t.booking}
           policy={t.policy}
           locale={locale}
-          initialCategory={category}
-          initialLine={initialLine}
+          initialCategory={initialService?.category ?? category}
+          initialLine={initialService?.service_line ?? initialLine}
+          initialServiceId={initialService?.id}
           initialDesign={design}
         />
       </div>

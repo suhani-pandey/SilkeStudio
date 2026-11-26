@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: da
       ? "Betingelser for booking, aflysning og betaling hos Silke Studio."
       : "Booking, cancellation and payment terms at Silke Studio.",
+    alternates: { canonical: "/terms" },
   };
 }
 

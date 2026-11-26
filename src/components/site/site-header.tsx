@@ -4,6 +4,7 @@ import { Menu } from "lucide-react";
 import { getSessionUser } from "@/lib/supabase/server";
 import { CustomerBell, CustomerBellFallback } from "@/components/site/customer-bell";
 import { Logo } from "@/components/site/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { getT } from "@/lib/i18n/server";
 import {
@@ -26,7 +27,7 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
+    <header className="bg-background/80 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-6">
         <Link href="/" aria-label={t.nav.home_aria}>
           <Logo className="h-9 sm:h-11" />
@@ -37,14 +38,19 @@ export async function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="hover:text-highlight text-xs font-semibold tracking-[0.18em] uppercase transition-colors"
+              className="group hover:text-highlight relative py-2 text-xs font-semibold tracking-[0.18em] uppercase transition-colors duration-300"
             >
               {link.label}
+              <span
+                aria-hidden
+                className="bg-highlight absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
+              />
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <ThemeToggle label={t.nav.theme} />
           {user ? (
             <>
               <Suspense fallback={<CustomerBellFallback />}>
@@ -59,7 +65,7 @@ export async function SiteHeader() {
               <Link href="/login">{t.nav.login}</Link>
             </Button>
           )}
-          <Button asChild className="hidden h-11 px-6 sm:inline-flex">
+          <Button asChild className="btn-shine hidden h-11 px-6 sm:inline-flex">
             <Link href="/book">{t.nav.bookNow}</Link>
           </Button>
 

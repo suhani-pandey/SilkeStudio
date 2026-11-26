@@ -56,15 +56,15 @@ export async function sendEmail(message: {
 /** Shared frame so every email looks like it came from the same place. */
 function layout(title: string, lines: string[]): string {
   const body = lines.map((line) => `<p style="margin:0 0 12px">${line}</p>`).join("");
-  // Same colour roles as the site: forest-green ground, the message on an ivory card, yellow for the name.
-  return `<!doctype html><html><body style="margin:0;background:#1f3d36;font-family:'EB Garamond',Garamond,Georgia,serif;font-size:17px;line-height:1.55;color:#0e201b">
+  // Same colour roles as the site: stone ground, the message on a white card, crimson for the name.
+  return `<!doctype html><html><body style="margin:0;background:#f6f4f1;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6;color:#2a2a2a">
 <div style="max-width:520px;margin:0 auto;padding:32px 20px">
-<p style="margin:0 0 20px;font-size:14px;letter-spacing:4px;color:#fcca45">SILKE STUDIO</p>
-<div style="background:#f5efe3;color:#1f3d36;border-radius:12px;padding:28px 24px">
-<h1 style="margin:0 0 20px;font-size:24px;font-weight:600">${title}</h1>
+<p style="margin:0 0 20px;font-size:14px;letter-spacing:4px;font-weight:600;color:#7f0e14">SILKE STUDIO</p>
+<div style="background:#ffffff;color:#2a2a2a;border:1px solid #e2ddd7;border-radius:8px;padding:28px 24px">
+<h1 style="margin:0 0 20px;font-family:Georgia,serif;font-size:24px;font-weight:500">${title}</h1>
 ${body}
 </div>
-<p style="margin:24px 0 0;font-size:14px;color:#fbf4ea">${escapeHtml(businessInfo.address.line1)}, ${escapeHtml(businessInfo.address.line2)} · ${escapeHtml(businessInfo.phone)}</p>
+<p style="margin:24px 0 0;font-size:14px;color:#66605b">${escapeHtml(businessInfo.address.line1)}, ${escapeHtml(businessInfo.address.line2)} · ${escapeHtml(businessInfo.phone)}</p>
 </div></body></html>`;
 }
 

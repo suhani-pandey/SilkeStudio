@@ -24,9 +24,9 @@ export default function GlobalError({
           gap: "1rem",
           padding: "1.5rem",
           textAlign: "center",
-          fontFamily: "'EB Garamond', Garamond, Georgia, serif",
-          background: "#1f3d36",
-          color: "#fbf4ea",
+          fontFamily: "ui-sans-serif, system-ui, sans-serif",
+          background: "#f6f4f1",
+          color: "#2a2a2a",
         }}
       >
         <h1 style={{ fontSize: "1.5rem", fontWeight: 500, margin: 0 }}>Something went wrong</h1>
@@ -38,10 +38,10 @@ export default function GlobalError({
           style={{
             minHeight: "3rem",
             padding: "0 2rem",
-            borderRadius: "0.5rem",
+            borderRadius: "0.375rem",
             border: "none",
-            background: "#fcca45",
-            color: "#1f3d36",
+            background: "#7f0e14",
+            color: "#ffffff",
             fontSize: "1rem",
             cursor: "pointer",
           }}

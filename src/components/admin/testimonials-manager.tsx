@@ -57,6 +57,25 @@ export function TestimonialsManager({ initial }: { initial: Testimonial[] }) {
     setEditing(item);
   }
 
+  /** One tap to put a review on the site, without opening the editor. */
+  function handlePublish(item: Testimonial) {
+    startTransition(async () => {
+      try {
+        await updateTestimonial(item.id, {
+          authorName: item.author_name,
+          quote: item.quote,
+          rating: item.rating,
+          isPublished: true,
+          sortOrder: item.sort_order,
+        });
+        setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, is_published: true } : i)));
+        toast.success("Review published.");
+      } catch {
+        toast.error("Couldn't publish the review. Please try again.");
+      }
+    });
+  }
+
   function handleSave() {
     startTransition(async () => {
       try {
@@ -125,7 +144,11 @@ export function TestimonialsManager({ initial }: { initial: Testimonial[] }) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-medium">{item.author_name}</p>
-                  {!item.is_published && <Badge variant="secondary">Hidden</Badge>}
+                  {item.source === "website" && !item.is_published ? (
+                    <Badge>New from website</Badge>
+                  ) : (
+                    !item.is_published && <Badge variant="secondary">Hidden</Badge>
+                  )}
                   {item.rating && (
                     <span className="text-highlight flex gap-0.5">
                       {Array.from({ length: item.rating }).map((_, i) => (
@@ -136,7 +159,17 @@ export function TestimonialsManager({ initial }: { initial: Testimonial[] }) {
                 </div>
                 <p className="text-muted-foreground mt-1.5 text-sm">{item.quote}</p>
               </div>
-              <div className="flex shrink-0">
+              <div className="flex shrink-0 items-center">
+                {!item.is_published && (
+                  <Button
+                    variant="outline"
+                    className="mr-1 h-9 px-3"
+                    disabled={isPending}
+                    onClick={() => handlePublish(item)}
+                  >
+                    Publish
+                  </Button>
+                )}
                 <Button
                   variant="ghost"
                   size="icon"

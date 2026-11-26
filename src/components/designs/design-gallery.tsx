@@ -161,12 +161,12 @@ export function DesignGallery({
               onClick={() => toggleFavourite(design.id)}
               aria-pressed={favourites.includes(design.id)}
               aria-label={`${favourites.includes(design.id) ? t.unfavourite : t.favourite}: ${label(design)}`}
-              className="bg-ink/40 hover:bg-ink/60 absolute top-2 right-2 flex size-11 items-center justify-center rounded-full backdrop-blur-sm transition-colors"
+              className="bg-ink/45 hover:bg-ink/65 absolute top-2 right-2 flex size-11 items-center justify-center rounded-full backdrop-blur-sm transition-colors"
             >
               <Heart
                 className={cn(
-                  "text-foreground size-5 transition-colors",
-                  favourites.includes(design.id) && "fill-highlight text-highlight",
+                  "size-5 text-white transition-colors",
+                  favourites.includes(design.id) && "fill-[#ffb4b0] text-[#ffb4b0]",
                 )}
               />
             </button>
@@ -194,7 +194,7 @@ export function DesignGallery({
                 />
                 <DialogClose
                   aria-label={t.close}
-                  className="bg-ink/50 text-foreground absolute top-3 right-3 flex size-11 items-center justify-center rounded-full backdrop-blur-sm"
+                  className="bg-ink/55 absolute top-3 right-3 flex size-11 items-center justify-center rounded-full text-white backdrop-blur-sm"
                 >
                   <X className="size-5" />
                 </DialogClose>

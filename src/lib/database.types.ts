@@ -224,6 +224,8 @@ export interface Database {
           rating: number | null;
           is_published: boolean;
           sort_order: number;
+          /** "owner" when added in admin, "website" when a client sent it from the home page. */
+          source: "owner" | "website";
           created_at: string;
         };
         Insert: {
@@ -233,6 +235,7 @@ export interface Database {
           rating?: number | null;
           is_published?: boolean;
           sort_order?: number;
+          source?: "owner" | "website";
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["testimonials"]["Insert"]>;

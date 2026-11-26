@@ -37,6 +37,8 @@ interface BookingWizardProps {
   initialLine?: ServiceLine;
   /** A design chosen from the catalogue, carried into the note so she knows what to prepare. */
   initialDesign?: string;
+  /** A service picked from a card on the home page, ticked on arrival. */
+  initialServiceId?: string;
 }
 
 type Step = 1 | 2 | 3;
@@ -50,6 +52,7 @@ export function BookingWizard({
   initialCategory,
   initialLine,
   initialDesign,
+  initialServiceId,
 }: BookingWizardProps) {
   const df = { locale: dateLocale(locale) };
   const steps: { id: Step; label: string }[] = [
@@ -62,7 +65,9 @@ export function BookingWizard({
   const [step, setStep] = useState<Step>(1);
   const [line, setLine] = useState<ServiceLine>(initialLine ?? "beauty");
   const [fulfilment, setFulfilment] = useState<Fulfilment>("appointment");
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectedIds, setSelectedIds] = useState<string[]>(
+    initialServiceId ? [initialServiceId] : [],
+  );
   const [selectedDate, setSelectedDate] = useState<Date>(() => nextBookableDays(1)[0]);
   const [selectedSlotISO, setSelectedSlotISO] = useState<string | null>(null);
   const [slots, setSlots] = useState<string[]>([]);

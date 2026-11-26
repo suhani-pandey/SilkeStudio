@@ -9,6 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: da
       ? "Sådan behandler Silke Studio dine personoplysninger."
       : "How Silke Studio handles your personal data.",
+    alternates: { canonical: "/privacy" },
   };
 }
 

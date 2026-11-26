@@ -7,8 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-garamond), Garamond, Georgia, serif;
-  --font-heading: var(--font-garamond), Garamond, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-playfair), Georgia, "Times New Roman", serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,72 +50,107 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Garamond has a small x-height, so the small end of the scale is set a step larger than Tailwind's
-   defaults to read at the same size as before. Headline sizes are unchanged. */
-@theme {
-  --text-xs: 0.875rem;
-  --text-xs--line-height: 1.35;
-  --text-sm: 1rem;
-  --text-sm--line-height: 1.45;
-  --text-base: 1.125rem;
-  --text-base--line-height: 1.55;
-  --text-lg: 1.25rem;
-  --text-lg--line-height: 1.5;
-  --text-xl: 1.375rem;
-  --text-xl--line-height: 1.4;
+:root {
+  /* Silke Studio — "crimson stone".
+
+       stone     #f6f4f1  the ground: page, header, footer
+       paper     #ffffff  content that sits on the ground: cards, panels, bands
+       graphite  #2a2a2a  text
+       crimson   #7f0e14  the one colour: the main action, prices, what's selected, focus
+
+     A deep, wine-leaning crimson, used sparingly so it keeps meaning "this is the thing to press".
+     It is 11:1 on stone and white text on it is 12:1. Dark mode is designed separately below rather than
+     inverted: the red lifts so it still reads on graphite. */
+  --stone: #f6f4f1;
+  --paper: #ffffff;
+  --graphite: #2a2a2a;
+  --crimson: #7f0e14;
+  --crimson-hover: #66090e;
+  /* Scrims behind text set on photographs; dark in both themes. */
+  --ink: #141414;
+
+  --background: var(--stone);
+  --foreground: var(--graphite);
+  --card: var(--paper);
+  --card-foreground: var(--graphite);
+  --popover: var(--paper);
+  --popover-foreground: var(--graphite);
+  --primary: var(--crimson);
+  --primary-foreground: #ffffff;
+  --secondary: #ece8e3;
+  --secondary-foreground: var(--graphite);
+  --muted: #ece8e3;
+  /* 5.3:1 on stone — quieter than graphite, still comfortably readable. */
+  --muted-foreground: #66605b;
+  --accent: #ece8e3;
+  --accent-foreground: var(--graphite);
+  --destructive: #b42318;
+  --border: #e2ddd7;
+  /* Form-field outlines need 3:1 against the page to be found at all. */
+  --input: #8f8882;
+  --ring: var(--crimson);
+  --highlight: var(--crimson);
+  --highlight-foreground: #ffffff;
+  --selected: #f4e3e3;
+  --chart-1: var(--crimson);
+  --chart-2: #66605b;
+  --chart-3: #8f8882;
+  --chart-4: #c9c3bc;
+  --chart-5: var(--graphite);
+  --radius: 0.375rem;
+  --shadow-soft: 0 1px 2px rgb(42 42 42 / 0.04), 0 8px 24px -12px rgb(42 42 42 / 0.12);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --sidebar: var(--stone);
+  --sidebar-foreground: var(--graphite);
+  --sidebar-primary: var(--crimson);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ece8e3;
+  --sidebar-accent-foreground: var(--graphite);
+  --sidebar-border: #e2ddd7;
+  --sidebar-ring: var(--crimson);
+  color-scheme: light;
 }
 
-:root {
-  /* Silke Studio colour roles — the 60-30-10 rule. Every colour has one job:
-
-       60  forest  #1f3d36  the ground: page, header, footer, navigation
-       30  ivory   #f5efe3  content that sits on the ground: cards, panels, feature bands
-       10  yellow  #fcca45  highlights: the main action, what's selected, focus, small accents
-
-     Body text on forest green is a warm cream (10:1); on ivory it's the green itself (10:1), and
-     on yellow a deeper green ink (11:1). */
-  --forest: #1f3d36;
-  --ivory: #f5efe3;
-  --yellow: #fcca45;
-  --ink: #0e201b;
-  --cream: #fbf4ea;
-
-  --background: var(--forest);
-  --foreground: var(--cream);
-  --card: var(--ivory);
-  --card-foreground: var(--forest);
-  /* Menus, dialogs and sheets float above the page, so they're a step lighter than it. */
-  --popover: #284d45;
-  --popover-foreground: var(--cream);
-  --primary: var(--yellow);
-  --primary-foreground: var(--forest);
-  --secondary: #284d45;
-  --secondary-foreground: var(--cream);
-  --muted: #284d45;
-  --muted-foreground: #b8cbc4;
-  --accent: #2f554c;
-  --accent-foreground: var(--yellow);
-  --destructive: #ff8f85;
-  --border: #3a5b52;
-  /* Form-field outlines need 3:1 against the page to be found at all. */
-  --input: #74948b;
-  --ring: var(--yellow);
-  --highlight: var(--yellow);
-  --highlight-foreground: var(--forest);
-  --chart-1: var(--ivory);
-  --chart-2: var(--yellow);
-  --chart-3: #74948b;
-  --chart-4: #b8cbc4;
-  --chart-5: var(--cream);
-  --radius: 0.5rem;
-  --sidebar: var(--forest);
-  --sidebar-foreground: var(--cream);
-  --sidebar-primary: var(--yellow);
-  --sidebar-primary-foreground: var(--forest);
-  --sidebar-accent: #284d45;
-  --sidebar-accent-foreground: var(--cream);
-  --sidebar-border: #3a5b52;
-  --sidebar-ring: var(--yellow);
+.dark {
+  --background: #171717;
+  --foreground: #edebe8;
+  --card: #212121;
+  --card-foreground: #edebe8;
+  --popover: #262626;
+  --popover-foreground: #edebe8;
+  /* A touch brighter than the light-mode crimson so the button still reads as red on graphite,
+     while white text on it stays at 7:1. */
+  --primary: #9b1a20;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c2c;
+  --secondary-foreground: #edebe8;
+  --muted: #2c2c2c;
+  --muted-foreground: #a8a29c;
+  --accent: #2c2c2c;
+  --accent-foreground: #edebe8;
+  --destructive: #ff8a80;
+  --border: #333131;
+  --input: #6e6a66;
+  /* Red as text on graphite needs to be lighter still: 5.3:1. */
+  --ring: #e0575c;
+  --highlight: #e0575c;
+  --highlight-foreground: #171717;
+  --selected: #331617;
+  --chart-1: #e0575c;
+  --chart-2: #a8a29c;
+  --chart-3: #6e6a66;
+  --chart-4: #4a4744;
+  --chart-5: #edebe8;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --sidebar: #171717;
+  --sidebar-foreground: #edebe8;
+  --sidebar-primary: #9b1a20;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2c2c2c;
+  --sidebar-accent-foreground: #edebe8;
+  --sidebar-border: #333131;
+  --sidebar-ring: #e0575c;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -127,8 +162,8 @@
   }
   html {
     @apply font-sans;
-    /* Times, prices and phone numbers have to be unmistakable, so pin lining figures: in
-       old-style figures, which many Garamond cuts default to, 1 reads as I and 0 as o. */
+    /* Times, prices and phone numbers have to be unmistakable, so pin lining figures: Playfair
+       defaults to old-style ones, where 1 reads as I and 0 as o. */
     font-feature-settings: "lnum" 1;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
@@ -153,56 +188,59 @@
 }
 
 @layer components {
-  /* The 30%: anything that sits on the green ground as a block of content. Cards pick this up on
-     their own; any other block opts in with the `surface` class.
-
-     The roles are re-pointed for everything inside, so components need no special cases: yellow
-     all but vanishes on ivory (1.3:1), so inside a surface the highlight and the main button turn
-     green — the button keeps a yellow label, which keeps yellow in its role. */
+  /* Content that sits on the stone ground as a block: white in light mode, a step above the page
+     in dark. Cards pick this up on their own; any other block opts in with the `surface` class.
+     `--background` is re-pointed so anything inside that uses bg-background blends with the card. */
   [data-slot="card"],
   .surface {
-    --background: var(--ivory);
-    --foreground: var(--forest);
-    --card: var(--ivory);
-    --card-foreground: var(--forest);
-    --primary: var(--forest);
-    --primary-foreground: var(--yellow);
-    --secondary: #ece3d2;
-    --secondary-foreground: var(--forest);
-    --muted: #ece3d2;
-    /* 6:1 on ivory — quieter than the green, still comfortably readable. */
-    --muted-foreground: #4a5f58;
-    --accent: #ece3d2;
-    --accent-foreground: var(--forest);
-    --destructive: #9b1c13;
-    --border: color-mix(in oklab, var(--forest) 20%, var(--ivory));
-    --input: color-mix(in oklab, var(--forest) 60%, var(--ivory));
-    --ring: var(--forest);
-    --highlight: var(--forest);
-    --highlight-foreground: var(--yellow);
+    --background: var(--card);
+    --foreground: var(--card-foreground);
   }
 
   .surface {
-    background-color: var(--ivory);
-    color: var(--forest);
+    background-color: var(--card);
+    color: var(--card-foreground);
   }
 
-  /* A selected choice is the thing that matters most on screen, so it takes the highlight. */
+  /* A selected choice (a service, a time slot): a soft crimson tint with a crimson edge, so it's
+     unmistakable without shouting. The inset ring survives `border-transparent` on the element. */
   .surface-selected {
-    --background: var(--yellow);
-    --muted-foreground: #2b4039;
-    --border: color-mix(in oklab, var(--ink) 35%, var(--yellow));
-    background-color: var(--yellow);
-    color: var(--ink);
+    --background: var(--selected);
+    background-color: var(--selected);
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1.5px var(--highlight);
+  }
+
+  /* Text set over a photograph sits on a dark scrim in both themes, so it's always light. */
+  .on-photo {
+    --foreground: #ffffff;
+    --muted-foreground: rgb(255 255 255 / 0.82);
+    --highlight: #ffb4b0;
+    --highlight-foreground: var(--ink);
+    --muted: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+  }
+
+  /* A quiet lift on hover for cards that are links. */
+  .card-lift {
+    transition:
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
   }
 
   /* Small label that sits above a section heading. */
   .eyebrow {
-    @apply text-highlight text-xs font-semibold tracking-[0.2em] uppercase;
+    @apply text-highlight text-xs font-semibold tracking-[0.22em] uppercase;
   }
   /* Short rule used as a divider under headings. */
   .rule-highlight {
-    @apply bg-highlight h-px w-16;
+    @apply bg-highlight h-px w-16 origin-left;
   }
   /* Horizontal day/time pickers: snap like a native control, no visible scrollbar. */
   .snap-row {
@@ -229,6 +267,10 @@
 }
 
 :root[data-home][data-home-top] body > header {
+  --foreground: #ffffff;
+  --highlight: #ffb4b0;
+  --muted: rgb(255 255 255 / 0.14);
+  color: #ffffff;
   background: transparent;
   border-bottom-color: transparent;
   backdrop-filter: none;
@@ -244,5 +286,157 @@
 @media (min-width: 640px) {
   :root[data-home] .home-hero {
     --home-header-h: 5rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Motion. Everything here is opt-in for people who haven't asked
+   their system to reduce motion; for everyone else the page is
+   simply there, with no transitions to sit through.
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* The hero's lines rise in one after another on first paint. CSS only, so it never waits on
+     JavaScript and never hides content if scripts fail. */
+  .hero-enter > * {
+    animation: rise-in 700ms var(--ease-out) both;
+  }
+  .hero-enter > :nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .hero-enter > :nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .hero-enter > :nth-child(4) {
+    animation-delay: 270ms;
+  }
+  .hero-enter > :nth-child(5) {
+    animation-delay: 360ms;
+  }
+
+  /* Scroll reveals: RevealOnScroll adds `reveal-ready` to <html> once it's watching, so without
+     JavaScript nothing is ever hidden. Elements already on screen at load are marked revealed
+     straight away and don't animate. */
+  .reveal-ready [data-reveal] {
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready [data-reveal="rise"]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  /* Photographs wipe up from their bottom edge instead, like a print being pulled into view. The
+     clip goes on the children: a fully clipped element is invisible to IntersectionObserver, so
+     clipping the observed wrapper itself would mean it never gets revealed. */
+  .reveal-ready [data-reveal="clip"] > * {
+    transition: clip-path 1100ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-ready [data-reveal="clip"]:not([data-revealed]) > * {
+    clip-path: inset(100% 0 0 0 round 1rem);
+  }
+  .reveal-ready [data-reveal="clip"][data-revealed] > * {
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+
+  /* The short crimson rule under a heading draws itself in once its section arrives. */
+  .reveal-ready [data-reveal] .rule-highlight {
+    transition: transform 900ms var(--ease-out) 250ms;
+  }
+  .reveal-ready [data-reveal]:not([data-revealed]) .rule-highlight {
+    transform: scaleX(0);
+  }
+
+  /* The hero photograph settles from a slight zoom as the page opens. */
+  .hero-photo {
+    animation: settle 2400ms var(--ease-out) both;
+  }
+
+  /* A sheen that sweeps across the main buttons on hover. */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 0ms;
+  }
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+    transition: transform 900ms var(--ease-out);
+  }
+
+  /* Reviews drift sideways in a loop; hovering or tabbing into them holds them still. */
+  .marquee-track {
+    animation: marquee var(--marquee-duration, 60s) linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Switching theme cross-fades colours instead of snapping. Only while the switch happens, so
+     it never slows down ordinary hover states. */
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition:
+      background-color 600ms ease,
+      border-color 600ms ease,
+      color 600ms ease,
+      fill 600ms ease,
+      stroke 600ms ease !important;
+  }
+
+  /* With view transitions the old and new pages are two snapshots; a slow, soft cross-fade
+     between them reads as the light simply changing in the room. */
+  .theme-switching::view-transition-old(root),
+  .theme-switching::view-transition-new(root) {
+    animation-duration: 700ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(var(--marquee-shift, -50%));
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

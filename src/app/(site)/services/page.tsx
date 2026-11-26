@@ -9,7 +9,11 @@ import type { Service, ServiceLine } from "@/lib/database.types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t.meta.servicesTitle, description: t.meta.servicesDescription };
+  return {
+    title: t.meta.servicesTitle,
+    description: t.meta.servicesDescription,
+    alternates: { canonical: "/services" },
+  };
 }
 
 export default async function ServicesPage() {

@@ -15,7 +15,7 @@ export interface GalleryImage {
   feature?: boolean;
 }
 
-const allImages: GalleryImage[] = [
+export const studioImages: GalleryImage[] = [
   {
     src: "/images/gallery/nails-pink-bows.jpg",
     alt: "Almond gel nails with pink French tips and hand-painted bows, done at Silke Studio",
@@ -34,8 +34,21 @@ const allImages: GalleryImage[] = [
 ];
 
 /**
- * Only the studio's own work is shown. This section exists to prove the work is good, and a stock
- * photograph sitting beside a real one quietly undermines the real one — so the filler is kept
- * out until there are enough genuine photographs to fill the row.
+ * Professionally shot, licensed stock photographs from the project's own image library. The
+ * section is titled as a general gallery ("A closer look"), not as "recent visits", so it never
+ * claims these are the studio's own clients. The studio's real photos stay in the list above,
+ * marked `real`, ready to swap back in.
  */
-export const galleryImages: GalleryImage[] = allImages.filter((image) => image.real);
+export const galleryImages: GalleryImage[] = [
+  {
+    src: "/images/gallery-2.jpg",
+    alt: "Close-up of a technician shaping a natural nail with an e-file",
+    feature: true,
+  },
+  {
+    src: "/images/gallery-1.jpg",
+    alt: "Nail technician filing a client's nails at a bright salon table",
+  },
+  { src: "/images/gallery-3.jpg", alt: "Nail file smoothing a soft pink French manicure" },
+  { src: "/images/svc-brows.jpg", alt: "Brow treatment in progress" },
+];
