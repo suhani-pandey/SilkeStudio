@@ -234,7 +234,7 @@ export default async function HomePage() {
                         <span className="font-heading absolute bottom-3 left-4 text-3xl text-white/90 italic">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-foreground absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-[#2a2a2a] uppercase backdrop-blur-sm">
+                        <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-[#2a2a2a] uppercase backdrop-blur-sm">
                           {categoryLabel(service, locale)}
                         </span>
                       </div>

@@ -27,7 +27,11 @@ export function BottomNav({ t }: { t: Dictionary["nav"] }) {
     <nav
       aria-label="Primary"
       className="bg-background/95 fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur md:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+      // Named so page transitions hold the tab bar still while the content moves (globals.css).
+      style={{
+        paddingBottom: "env(safe-area-inset-bottom, 0px)",
+        viewTransitionName: "bottom-nav",
+      }}
     >
       <ul className="flex">
         {tabs.map((tab) => {

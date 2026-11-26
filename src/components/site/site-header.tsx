@@ -27,7 +27,11 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="bg-background/80 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150">
+    <header
+      className="bg-background/80 supports-[backdrop-filter]:bg-background/70 sticky top-0 z-40 border-b backdrop-blur-xl backdrop-saturate-150"
+      // Named so page transitions can hold it still while the content moves (globals.css).
+      style={{ viewTransitionName: "site-header" }}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-6">
         <Link href="/" aria-label={t.nav.home_aria}>
           <Logo className="h-9 sm:h-11" />
