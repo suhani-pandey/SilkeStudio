@@ -68,7 +68,7 @@ export default async function HomePage() {
   const cards = [
     {
       folder: "nails",
-      text: t.home.nails,
+      title: t.home.nails,
       href: "/book?category=Nails",
       services: inCategories("Nails"),
       cover: { src: "/images/designs/classic-red.jpg", focus: "50% 35%" },
@@ -77,7 +77,7 @@ export default async function HomePage() {
     },
     {
       folder: "skin",
-      text: t.home.skin,
+      title: t.home.skin,
       href: "/book?category=Face",
       services: inCategories("Face", "Body"),
       cover: { src: "/images/svc-face.jpg" },
@@ -90,7 +90,7 @@ export default async function HomePage() {
     },
     {
       folder: "hair",
-      text: t.home.hair,
+      title: t.home.hair,
       href: "/book?category=Hair",
       services: inCategories("Hair"),
       cover: { src: "/images/svc-hair.jpg" },
@@ -99,7 +99,7 @@ export default async function HomePage() {
     },
     {
       folder: "clothes",
-      text: t.home.clothes,
+      title: t.home.clothes,
       href: "/book?line=tailoring",
       services: services.filter((s) => s.service_line === "tailoring"),
       cover: { src: "/images/svc-alterations.jpg" },
@@ -124,28 +124,19 @@ export default async function HomePage() {
           {
             word: t.home.words.silke,
             title: t.home.title,
-            body: t.home.intro,
-            links: [
-              { href: "/book", label: t.home.book, button: true },
-              { href: "/services", label: t.home.seeServices },
-            ],
           },
           {
             word: t.home.words.calm,
             title: t.home.chairTitle,
-            body: t.home.chairBody,
-            links: [],
           },
           {
             word: t.home.words.colour,
             title: t.home.colourTitle,
-            body: t.home.colourBody,
             links: [{ href: "/designs", label: t.home.seeDesigns }],
           },
           {
             word: t.home.words.stitch,
             title: t.home.clothesTitle,
-            body: t.home.clothesBody,
             links: [{ href: "/services#tailoring", label: t.home.seeAlterations }],
           },
         ]}
@@ -157,9 +148,19 @@ export default async function HomePage() {
           {cards.length > 0 && (
             <>
               <div className="home-ask">
-                <h2>{t.home.cardsTitle}</h2>
+                <div>
+                  <h2>{t.home.cardsTitle}</h2>
+                  <div className="story-links">
+                    <Link href="/book" className="home-button">
+                      {t.home.book}
+                    </Link>
+                    <Link href="/services" className="home-more">
+                      {t.home.seeServices}
+                    </Link>
+                  </div>
+                </div>
                 <ul data-thread="" data-thread-phone="1.03 0">
-                  {cards.map(({ folder, text, cover }) => (
+                  {cards.map(({ folder, title, cover }) => (
                     <li key={folder}>
                       <a href={`#${folder}`}>
                         <span className="home-photo">
@@ -171,7 +172,7 @@ export default async function HomePage() {
                             style={{ objectPosition: cover.focus }}
                           />
                         </span>
-                        {text.title}
+                        {title}
                       </a>
                     </li>
                   ))}
@@ -179,14 +180,13 @@ export default async function HomePage() {
               </div>
               {/* One kind of service to a screen, each on the other side of the one before. */}
               <ul className="home-objects">
-                {cards.map(({ folder, text, href, services: offered, photos, more }, i) => (
+                {cards.map(({ folder, title, href, services: offered, photos, more }, i) => (
                   <li key={folder} id={folder}>
                     <span className="home-disc" data-thread="0.5 0.5">
                       <TurningObject folder={folder} />
                     </span>
                     <Reveal data-thread="" data-thread-phone={BESIDE[i % 2]}>
-                      <h3>{text.title}</h3>
-                      <p>{text.body}</p>
+                      <h3>{title}</h3>
                       <ul className="home-menu">
                         {startingPoints(offered).map((service) => (
                           <li key={service.id}>

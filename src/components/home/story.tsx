@@ -63,8 +63,7 @@ export interface StoryStep {
   /** One short word, very large, with a space where the cap or the spool stands in for a letter. */
   word: string;
   title: string;
-  body: string;
-  links: { href: string; label: string; button?: boolean }[];
+  links?: { href: string; label: string; button?: boolean }[];
 }
 
 /**
@@ -210,7 +209,7 @@ export function Story({
           <canvas ref={canvasRef} width={960} height={1200} />
         </div>
 
-        {steps.map(({ title, body, links }, i) => {
+        {steps.map(({ title, links = [] }, i) => {
           const Title = i === 0 ? "h1" : "h2";
           return (
             <div
@@ -219,7 +218,6 @@ export function Story({
               onFocus={() => scrollToStep(i)}
             >
               <Title>{title}</Title>
-              <p>{body}</p>
               {links.length > 0 && (
                 <div className="story-links">
                   {links.map((link) => (
