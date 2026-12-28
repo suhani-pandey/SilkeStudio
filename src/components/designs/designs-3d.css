@@ -1,0 +1,33 @@
+/* Depth in the photo grid on the designs page. */
+.photo-tilt {
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Each photo stands up from lying back as it comes up the screen. */
+  @supports (animation-timeline: view()) {
+    .photo-rise {
+      transform-origin: 50% 100%;
+      animation: photo-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 32%;
+    }
+  }
+  /* With a mouse, a photo leans towards the pointer and its buttons float above it. */
+  @media (hover: hover) and (pointer: fine) {
+    .photo-tilt {
+      transform: perspective(800px) rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+      transition: transform 0.35s ease-out;
+    }
+    .photo-tilt > .photo-actions {
+      transform: translateZ(28px);
+    }
+  }
+}
+@keyframes photo-rise {
+  from {
+    transform: perspective(900px) rotateX(32deg) scale(0.92);
+  }
+  to {
+    transform: perspective(900px) rotateX(0deg) scale(1);
+  }
+}

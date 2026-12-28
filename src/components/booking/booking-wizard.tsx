@@ -224,15 +224,15 @@ export function BookingWizard({
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-40 sm:px-6">
+    <div data-booking-step={step} className="min-w-0 pb-24">
       {/* Stepper */}
-      <ol className="mb-10 flex items-center justify-center gap-2 sm:mb-12 sm:gap-6">
+      <ol className="mb-8 flex items-center gap-2 sm:gap-4">
         {steps.map(({ id, label }, i) => (
-          <li key={id} className="flex items-center gap-3 sm:gap-6">
+          <li key={id} className="flex items-center gap-2 sm:gap-4">
             <div className="flex items-center gap-2.5">
               <span
                 className={cn(
-                  "flex size-8 items-center justify-center rounded-full border text-xs font-semibold",
+                  "flex size-9 shrink-0 items-center justify-center rounded-full border text-base font-medium",
                   step === id && "border-primary bg-primary text-primary-foreground",
                   step > id && "border-highlight text-highlight",
                   step < id && "text-muted-foreground border-border",
@@ -242,14 +242,14 @@ export function BookingWizard({
               </span>
               <span
                 className={cn(
-                  "hidden text-xs font-semibold tracking-[0.15em] uppercase sm:inline",
-                  step === id ? "text-foreground" : "text-muted-foreground",
+                  "text-base font-medium sm:inline",
+                  step === id ? "text-foreground" : "text-muted-foreground hidden",
                 )}
               >
                 {label}
               </span>
             </div>
-            {i < steps.length - 1 && <span className="bg-border h-px w-6 sm:w-10" />}
+            {i < steps.length - 1 && <span className="bg-border h-px w-5 sm:w-8" />}
           </li>
         ))}
       </ol>
@@ -260,7 +260,7 @@ export function BookingWizard({
           {/* Two halves of the business. A single visit belongs to one or the other, so switching
               here starts the basket over rather than quietly mixing hair with hemming. */}
           {hasTailoring && (
-            <div className="bg-muted flex rounded-lg p-1" role="group" aria-label={t.lineLabel}>
+            <div className="bg-muted flex rounded-full p-1" role="group" aria-label={t.lineLabel}>
               {(["beauty", "tailoring"] as const).map((value) => (
                 <button
                   key={value}
@@ -268,7 +268,7 @@ export function BookingWizard({
                   aria-pressed={line === value}
                   onClick={() => switchLine(value)}
                   className={cn(
-                    "flex-1 rounded-md px-4 py-3 text-sm font-medium transition-colors",
+                    "flex-1 rounded-full px-4 py-3 text-base font-medium transition-colors",
                     line === value
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:text-foreground",
@@ -284,7 +284,7 @@ export function BookingWizard({
               day the booking takes, so it has to be made before a time is picked. */}
           {isTailoring && selectedIds.length > 0 && canDropOff && (
             <div>
-              <h2 className="font-heading text-2xl font-medium">{t.fulfilmentTitle}</h2>
+              <h2 className="text-3xl">{t.fulfilmentTitle}</h2>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {[
                   {
@@ -309,13 +309,13 @@ export function BookingWizard({
                       "surface flex gap-3 rounded-lg border-2 p-4 text-left transition-colors",
                       fulfilment === value
                         ? "surface-selected border-transparent"
-                        : "hover:border-ink/40 border-transparent",
+                        : "hover:border-foreground/25 border-transparent",
                     )}
                   >
                     <Icon className="text-highlight mt-0.5 size-5 shrink-0" />
                     <span>
                       <span className="block font-medium">{title}</span>
-                      <span className="text-muted-foreground text-sm">{body}</span>
+                      <span className="text-muted-foreground text-base">{body}</span>
                     </span>
                   </button>
                 ))}
@@ -325,9 +325,7 @@ export function BookingWizard({
 
           {Object.entries(grouped).map(([category, items]) => (
             <div key={category}>
-              <h2 className="font-heading border-highlight/50 border-b pb-3 text-2xl font-medium">
-                {categoryLabelFor(services, category, locale)}
-              </h2>
+              <h2 className="text-3xl">{categoryLabelFor(services, category, locale)}</h2>
               <div className="mt-4 space-y-2">
                 {items.map((service) => {
                   const checked = selectedIds.includes(service.id);
@@ -341,7 +339,7 @@ export function BookingWizard({
                         "surface flex w-full items-center gap-4 rounded-lg border-2 p-4 text-left transition-colors active:scale-[0.99]",
                         checked
                           ? "surface-selected border-transparent"
-                          : "hover:border-ink/40 border-transparent",
+                          : "hover:border-foreground/25 border-transparent",
                       )}
                     >
                       <span
@@ -355,7 +353,9 @@ export function BookingWizard({
                         {checked && <Check className="size-3.5" />}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{serviceName(service, locale)}</span>
+                        <span className="block text-lg font-medium">
+                          {serviceName(service, locale)}
+                        </span>
                         <span className="text-muted-foreground text-sm">
                           {formatDuration(
                             fulfilment === "dropoff"
@@ -364,7 +364,7 @@ export function BookingWizard({
                           )}
                         </span>
                       </span>
-                      <span className="font-heading text-lg font-semibold whitespace-nowrap">
+                      <span className="text-lg font-medium whitespace-nowrap tabular-nums">
                         {formatPrice(service.price)}
                       </span>
                     </button>
@@ -382,13 +382,13 @@ export function BookingWizard({
           <button
             type="button"
             onClick={() => setStep(1)}
-            className="text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-1.5 text-sm"
+            className="text-muted-foreground hover:text-foreground mb-6 inline-flex min-h-11 items-center gap-1.5 text-base"
           >
             <ChevronLeft className="size-4" /> {t.changeServices}
           </button>
 
-          <Label className="eyebrow">{t.pickDay}</Label>
-          <div className="snap-row -mx-5 mt-4 flex scroll-px-5 gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0">
+          <h2 className="text-3xl">{t.pickDay}</h2>
+          <div className="snap-row -mx-(--home-side) mt-4 flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) pb-2 lg:mx-0 lg:scroll-px-0 lg:px-0">
             {days.map((day) => (
               <button
                 key={day.toISOString()}
@@ -398,17 +398,17 @@ export function BookingWizard({
                   "flex min-w-[4.5rem] shrink-0 flex-col items-center rounded-lg border px-3 py-3 transition-colors",
                   isSameDay(day, selectedDate)
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border hover:border-primary/50",
+                    : "bg-card hover:border-foreground/25 border-transparent",
                 )}
               >
-                <span className="text-xs opacity-80">{format(day, "EEE", df)}</span>
+                <span className="text-sm">{format(day, "EEE", df)}</span>
                 <span className="mt-0.5 text-lg font-semibold">{format(day, "d")}</span>
-                <span className="text-xs opacity-80">{format(day, "MMM", df)}</span>
+                <span className="text-sm">{format(day, "MMM", df)}</span>
               </button>
             ))}
           </div>
 
-          <Label className="eyebrow mt-10 block">{t.pickTime}</Label>
+          <h2 className="mt-10 text-3xl">{t.pickTime}</h2>
           {slotsLoading ? (
             <div className="text-muted-foreground flex items-center gap-2 py-10 text-sm">
               <Loader2 className="size-4 animate-spin" /> {t.loadingTimes}
@@ -423,10 +423,10 @@ export function BookingWizard({
                   type="button"
                   onClick={() => setSelectedSlotISO(iso)}
                   className={cn(
-                    "min-h-12 rounded-lg border text-sm font-medium transition-colors",
+                    "min-h-12 rounded-full border text-base font-medium tabular-nums transition-colors",
                     selectedSlotISO === iso
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border hover:border-primary/50",
+                      : "bg-card hover:border-foreground/25 border-transparent",
                   )}
                 >
                   {formatSalon(iso, "HH:mm")}
@@ -443,17 +443,17 @@ export function BookingWizard({
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="text-muted-foreground hover:text-foreground mb-8 inline-flex items-center gap-1.5 text-sm"
+            className="text-muted-foreground hover:text-foreground mb-6 inline-flex min-h-11 items-center gap-1.5 text-base"
           >
             <ChevronLeft className="size-4" /> {t.changeDateTime}
           </button>
 
-          <div className="surface rounded-lg p-5">
+          <div className="surface rounded-3xl p-6 sm:p-8">
             <p className="eyebrow">{t.yourBooking}</p>
-            <p className="font-heading mt-2 text-2xl font-medium">
+            <p className="font-heading mt-2 text-3xl leading-tight">
               {formatSalon(selectedSlotISO, t.dateFormat, df)}
             </p>
-            <ul className="text-muted-foreground mt-4 space-y-1 text-sm">
+            <ul className="text-muted-foreground mt-4 space-y-1 text-base">
               {selectedServices.map((s) => (
                 <li key={s.id} className="flex justify-between gap-4">
                   <span>{serviceName(s, locale)}</span>
@@ -465,7 +465,7 @@ export function BookingWizard({
               <span>
                 {t.total} · {formatDuration(totalDuration)}
               </span>
-              <span className="font-heading text-lg font-semibold">{formatPrice(totalPrice)}</span>
+              <span className="text-lg tabular-nums">{formatPrice(totalPrice)}</span>
             </div>
           </div>
 
@@ -613,22 +613,22 @@ export function BookingWizard({
       {/* Sticky summary bar for steps 1 & 2 */}
       {step < 3 && selectedIds.length > 0 && (
         <div className="bg-background/95 md:safe-bottom fixed inset-x-0 bottom-16 z-30 border-t py-4 backdrop-blur md:bottom-0 md:pb-0">
-          <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-5 sm:px-6">
+          <div className="flex items-center justify-between gap-4 px-(--home-side)">
             <div className="min-w-0">
-              <p className="truncate text-sm font-medium">
+              <p className="text-muted-foreground truncate text-base">
                 {selectedIds.length} {selectedIds.length === 1 ? t.service : t.services} ·{" "}
                 {formatDuration(totalDuration)}
               </p>
-              <p className="font-heading text-lg font-semibold">{formatPrice(totalPrice)}</p>
+              <p className="text-xl font-medium tabular-nums">{formatPrice(totalPrice)}</p>
             </div>
             {step === 1 ? (
-              <Button size="lg" className="h-12 shrink-0 px-6 sm:px-8" onClick={goToDateStep}>
+              <Button size="lg" className="h-12 shrink-0 px-7 text-base" onClick={goToDateStep}>
                 {t.chooseTime}
               </Button>
             ) : (
               <Button
                 size="lg"
-                className="h-12 shrink-0 px-6 sm:px-8"
+                className="h-12 shrink-0 px-7 text-base"
                 disabled={!selectedSlotISO}
                 onClick={() => setStep(3)}
               >

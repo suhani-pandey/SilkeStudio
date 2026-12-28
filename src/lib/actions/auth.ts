@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { siteUrl } from "@/lib/business-info";
 import { createClient } from "@/lib/supabase/server";
 
 export interface AuthResult {
@@ -75,9 +76,8 @@ export async function signInOwner(input: { email: string; password: string }): P
 
 export async function requestPasswordReset(email: string): Promise<AuthResult> {
   const supabase = await createClient();
-  const site = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "";
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${site}/reset-password`,
+    redirectTo: `${siteUrl()}/reset-password`,
   });
   if (error) return { error: error.message };
   return {};

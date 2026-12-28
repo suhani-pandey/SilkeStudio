@@ -77,15 +77,13 @@ export function BookingLookup({ t, locale }: { t: Dictionary["lookup"]; locale: 
     const tooLateOnline = active && !cancellable;
 
     return (
-      <div className="mx-auto max-w-md px-5 py-14 sm:px-6">
-        <p className="eyebrow text-center">{t.eyebrow}</p>
-        <h1 className="font-heading mt-3 text-center text-3xl font-medium">{booking.guestName}</h1>
-        <div className="rule-highlight mx-auto mt-5" />
+      <div className="mx-auto max-w-md px-5 py-20 sm:px-6">
+        <h1 className="text-center text-4xl sm:text-5xl">{booking.guestName}</h1>
 
-        <div className="surface mt-8 rounded-lg p-6">
+        <div className="surface mt-8 rounded-3xl p-6">
           <div className="flex items-center gap-2">
             <CalendarCheck className="text-highlight size-5 shrink-0" />
-            <p className="font-heading text-xl font-medium">
+            <p className="font-heading text-2xl leading-tight">
               {formatInTimeZone(new Date(booking.startAtISO), SALON_TIMEZONE, t.dateFormat, {
                 locale: dateLocale(locale),
               })}
@@ -96,7 +94,7 @@ export function BookingLookup({ t, locale }: { t: Dictionary["lookup"]; locale: 
             <span className="text-muted-foreground text-sm">
               {formatDuration(booking.durationMinutes)}
             </span>
-            <span className="font-heading text-lg font-semibold">
+            <span className="text-lg font-medium tabular-nums">
               {formatPrice(booking.totalPrice)}
             </span>
           </div>
@@ -110,7 +108,7 @@ export function BookingLookup({ t, locale }: { t: Dictionary["lookup"]; locale: 
         )}
 
         {tooLateOnline && (
-          <p className="bg-secondary/60 mt-5 rounded-lg p-4 text-center text-sm">
+          <p className="bg-secondary/60 mt-5 rounded-3xl p-5 text-center">
             {t.lateCancelNotice}{" "}
             <a
               href={businessInfo.phoneHref}
@@ -123,11 +121,15 @@ export function BookingLookup({ t, locale }: { t: Dictionary["lookup"]; locale: 
 
         <div className="mt-8 flex flex-col gap-3">
           {cancellable && (
-            <Button variant="outline" className="h-12" onClick={() => setConfirmOpen(true)}>
+            <Button
+              variant="outline"
+              className="h-12 text-base"
+              onClick={() => setConfirmOpen(true)}
+            >
               {t.cancel}
             </Button>
           )}
-          <Button variant="ghost" className="h-12" onClick={reset}>
+          <Button variant="ghost" className="h-12 text-base" onClick={reset}>
             {t.searchAgain}
           </Button>
         </div>
@@ -157,11 +159,9 @@ export function BookingLookup({ t, locale }: { t: Dictionary["lookup"]; locale: 
   }
 
   return (
-    <div className="mx-auto max-w-sm px-5 py-14 sm:px-6">
-      <p className="eyebrow text-center">{t.eyebrow}</p>
-      <h1 className="font-heading mt-3 text-center text-3xl font-medium">{t.title}</h1>
-      <div className="rule-highlight mx-auto mt-5" />
-      <p className="text-muted-foreground mt-5 text-center text-sm">{t.body}</p>
+    <div className="mx-auto max-w-md px-5 py-20 sm:px-6">
+      <h1 className="text-center text-4xl sm:text-5xl">{t.title}</h1>
+      <p className="text-muted-foreground mt-4 text-center text-lg">{t.body}</p>
 
       <form className="mt-8 space-y-5" onSubmit={handleSearch}>
         <div>
@@ -195,7 +195,7 @@ export function BookingLookup({ t, locale }: { t: Dictionary["lookup"]; locale: 
 
         {notFound && <p className="text-destructive text-sm">{t.notFound}</p>}
 
-        <Button type="submit" className="h-12 w-full" disabled={isPending}>
+        <Button type="submit" className="h-12 w-full text-base" disabled={isPending}>
           {isPending ? (
             <Loader2 className="size-4 animate-spin" />
           ) : (

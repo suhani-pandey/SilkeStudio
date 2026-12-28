@@ -40,7 +40,15 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      {
+        // The home page's animation: hundreds of small pictures that never change. New renders go
+        // in a new folder (home-v7, …), so browsers can keep these without checking back.
+        source: "/images/:folder(home-v3|home-v6)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
 };
 

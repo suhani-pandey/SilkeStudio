@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingWizard } from "@/components/booking/booking-wizard";
+import { businessInfo } from "@/lib/business-info";
 import { getActiveServices } from "@/lib/actions/booking";
 import { createClient } from "@/lib/supabase/server";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -50,14 +51,21 @@ export default async function BookPage({
     : undefined;
 
   return (
-    <div>
-      <section className="bg-secondary/60 px-5 py-12 text-center sm:px-6 sm:py-16">
-        <p className="eyebrow">{t.booking.eyebrow}</p>
-        <h1 className="font-heading mt-3 text-3xl font-medium sm:text-5xl">{t.booking.title}</h1>
-        <div className="rule-highlight mx-auto mt-6" />
-        <p className="text-muted-foreground mx-auto mt-6 max-w-md">{t.booking.body}</p>
-      </section>
-      <div className="py-10 sm:py-14">
+    <div className="page">
+      <div className="page-split">
+        <div className="page-aside">
+          <h1 className="page-title">{t.booking.title}</h1>
+          <p className="booking-intro page-intro">{t.booking.body}</p>
+          <p className="booking-intro text-muted-foreground mt-4 text-lg">
+            {t.hero.call}{" "}
+            <a
+              href={businessInfo.phoneHref}
+              className="text-highlight inline-flex min-h-11 items-center font-medium whitespace-nowrap underline-offset-4 hover:underline"
+            >
+              {businessInfo.phone}
+            </a>
+          </p>
+        </div>
         <BookingWizard
           services={services}
           defaultContact={defaultContact}

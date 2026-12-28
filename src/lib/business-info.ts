@@ -27,9 +27,16 @@ export const socialLinks = {
  */
 export const mediaLink = socialLinks.tiktok;
 
-/** Public address of the site, used for sitemaps, share cards and SMS links. */
+/**
+ * Public address of the site, used for sitemaps, share cards, and links in texts and emails.
+ * NEXT_PUBLIC_SITE_URL overrides it.
+ */
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const usual =
+    process.env.NODE_ENV === "production"
+      ? "https://www.thesilkestudio.com"
+      : "http://localhost:3000";
+  return (process.env.NEXT_PUBLIC_SITE_URL || usual).replace(/\/$/, "");
 }
 
 export const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(

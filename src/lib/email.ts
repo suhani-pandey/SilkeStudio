@@ -11,7 +11,7 @@ import { fetchWithRetry } from "@/lib/fetch-retry";
  * because an email didn't go out.
  *
  * EMAIL_FROM must be an address on a domain verified in Resend, e.g.
- * "Silke Studio <booking@silkestudio.dk>".
+ * "Silke Studio <booking@thesilkestudio.com>".
  */
 const API_URL = "https://api.resend.com/emails";
 

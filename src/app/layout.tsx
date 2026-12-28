@@ -11,14 +11,17 @@ import "./globals.css";
 // Playfair for headlines, where its high contrast reads as editorial; Manrope for everything
 // else, because its open shapes stay clear at price-list and form-label sizes. Both are variable
 // fonts, so every weight comes from one file each. latin-ext covers æ, ø and å.
+// Customer pages use their own pair (see (site)/layout.tsx), so these aren't preloaded for them.
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
+  preload: false,
 });
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin", "latin-ext"],
+  preload: false,
 });
 
 /**

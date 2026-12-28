@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Bookmark, Share2, X } from "lucide-react";
@@ -14,7 +14,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Reveal } from "@/components/theme/reveal";
+import "@/components/designs/designs-3d.css";
 import {
   INSPIRATION_PHOTOS,
   INSPIRATION_STYLES,
@@ -54,6 +54,19 @@ function writeSaved(ids: string[]) {
     // Private mode: saving simply won't persist.
   }
   listeners.forEach((listener) => listener());
+}
+
+/** Leans a photo towards the pointer, at most 7 degrees each way. */
+function lean(event: PointerEvent<HTMLElement>) {
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  event.currentTarget.style.setProperty("--lean-x", `${(-y * 14).toFixed(1)}deg`);
+  event.currentTarget.style.setProperty("--lean-y", `${(x * 14).toFixed(1)}deg`);
+}
+function straighten(event: PointerEvent<HTMLElement>) {
+  event.currentTarget.style.removeProperty("--lean-x");
+  event.currentTarget.style.removeProperty("--lean-y");
 }
 
 type Labels = Dictionary["inspiration"];
@@ -116,7 +129,7 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
 
   return (
     <div>
-      <div className="snap-row -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <div className="snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {chips.map((chip) => (
           <button
             key={chip.value}
@@ -124,7 +137,7 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
             aria-pressed={filter === chip.value}
             onClick={() => setFilter(chip.value)}
             className={cn(
-              "min-h-10 shrink-0 rounded-full border px-4 text-sm font-medium transition-all duration-300",
+              "min-h-11 shrink-0 rounded-full border px-5 text-base font-medium transition-all duration-300",
               filter === chip.value
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground",
@@ -139,17 +152,21 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
         <p className="text-muted-foreground py-20 text-center">{t.noneSaved}</p>
       ) : (
         <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
-          {shown.map((p, i) => {
+          {shown.map((p) => {
             const isSaved = saved.includes(p.id);
             return (
               <li key={p.id} id={p.id} className="scroll-mt-28">
-                <Reveal delay={(i % 4) * 70}>
-                  <div className="group relative">
+                <div className="photo-rise">
+                  <div
+                    className="photo-tilt group relative"
+                    onPointerMove={lean}
+                    onPointerLeave={straighten}
+                  >
                     <button
                       type="button"
                       onClick={() => setOpen(p)}
                       aria-label={`${t.view}: ${p.title[locale]}`}
-                      className="bg-muted focus-visible:ring-ring relative block aspect-[4/5] w-full overflow-hidden rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-offset-2"
+                      className="bg-muted focus-visible:ring-ring relative block aspect-[4/5] w-full overflow-hidden rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-offset-2"
                     >
                       <Image
                         src={p.src}
@@ -165,7 +182,7 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
                       />
                     </button>
 
-                    <div className="absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
+                    <div className="photo-actions absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
                       <button
                         type="button"
                         onClick={() => share(p)}
@@ -192,37 +209,35 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
                   </div>
 
                   <div className="mt-3 px-0.5">
-                    <h3 className="font-heading text-lg leading-snug sm:text-xl">
-                      {p.title[locale]}
-                    </h3>
-                    <p className="text-muted-foreground mt-0.5 text-sm">{meta(p)}</p>
+                    <h3 className="text-xl sm:text-2xl">{p.title[locale]}</h3>
+                    <p className="text-muted-foreground mt-1">{meta(p)}</p>
                     <a
                       href={p.credit.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-muted-foreground/80 hover:text-foreground mt-1 inline-block text-[0.68rem] transition-colors"
+                      className="text-muted-foreground hover:text-foreground mt-1 inline-block text-xs transition-colors"
                     >
                       {t.photoBy} {p.credit.name}
                     </a>
                   </div>
-                </Reveal>
+                </div>
               </li>
             );
           })}
         </ul>
       )}
 
-      <p className="text-muted-foreground mt-12 text-center text-xs">{t.creditNote}</p>
+      <p className="text-muted-foreground mt-12 text-sm">{t.creditNote}</p>
 
       {/* Larger view with booking. The shared Dialog traps focus and returns it on close. */}
       <Dialog open={!!open} onOpenChange={(next) => !next && setOpen(null)}>
         <DialogContent
           showCloseButton={false}
-          className="gap-0 overflow-hidden p-0 sm:max-w-3xl md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+          className="max-h-[calc(100svh-2rem)] gap-0 overflow-x-hidden overflow-y-auto p-0 sm:max-w-3xl md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
         >
           {open && (
             <>
-              <div className="bg-muted relative aspect-[4/5] md:aspect-auto md:min-h-[32rem]">
+              <div className="bg-muted relative aspect-square md:aspect-auto md:min-h-[32rem]">
                 <Image
                   src={open.src}
                   alt={open.alt[locale]}
@@ -241,26 +256,25 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
                 </a>
               </div>
               <div className="flex flex-col p-6 sm:p-8">
-                <p className="eyebrow">{styleLabel(open.style, locale)}</p>
-                <DialogTitle className="font-heading mt-2 text-3xl font-medium">
+                <DialogTitle className="font-heading pr-10 text-3xl leading-tight font-normal">
                   {open.title[locale]}
                 </DialogTitle>
-                <DialogDescription className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                <DialogDescription className="text-muted-foreground mt-3 text-base leading-relaxed">
                   {open.alt[locale]}.
                 </DialogDescription>
-                <dl className="mt-6 grid grid-cols-2 gap-4 border-y py-4 text-sm">
+                <dl className="mt-6 grid grid-cols-2 gap-4 border-y py-4 text-base">
                   <div>
-                    <dt className="text-muted-foreground text-xs">{t.style}</dt>
+                    <dt className="text-muted-foreground text-sm">{t.style}</dt>
                     <dd className="mt-0.5 font-medium">{styleLabel(open.style, locale)}</dd>
                   </div>
                   <div>
-                    <dt className="text-muted-foreground text-xs">{t.shape}</dt>
+                    <dt className="text-muted-foreground text-sm">{t.shape}</dt>
                     <dd className="mt-0.5 font-medium">{shapeLabel(open.shape, locale)}</dd>
                   </div>
                 </dl>
-                <p className="text-muted-foreground mt-4 text-xs leading-relaxed">{t.recreate}</p>
+                <p className="text-muted-foreground mt-4 text-sm leading-relaxed">{t.recreate}</p>
                 <div className="mt-auto flex flex-col gap-2.5 pt-6">
-                  <Button asChild className="btn-shine h-12 text-sm font-semibold">
+                  <Button asChild className="h-12 text-base">
                     <Link href={bookHref(open)}>
                       {t.book}
                       <ArrowRight className="size-4" />
@@ -269,7 +283,7 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
                   <Button
                     type="button"
                     variant="outline"
-                    className="h-11 text-sm"
+                    className="h-12 text-base"
                     onClick={() => toggleSave(open)}
                   >
                     <Bookmark className={cn("size-4", saved.includes(open.id) && "fill-current")} />

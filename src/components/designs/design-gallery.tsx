@@ -122,7 +122,7 @@ export function DesignGallery({
             aria-pressed={category === filter.value}
             onClick={() => setCategory(filter.value)}
             className={cn(
-              "min-h-11 rounded-full border px-4 text-sm font-medium transition-colors",
+              "min-h-11 rounded-full border px-5 text-base font-medium transition-colors",
               category === filter.value
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -139,7 +139,7 @@ export function DesignGallery({
             <button
               type="button"
               onClick={() => setSelected(design)}
-              className="surface block w-full overflow-hidden rounded-2xl text-left"
+              className="bg-background block w-full overflow-hidden rounded-3xl text-left"
             >
               <div className="bg-muted relative aspect-square overflow-hidden">
                 <Image
@@ -151,8 +151,8 @@ export function DesignGallery({
                 />
               </div>
               <div className="px-3 py-2.5 sm:px-4 sm:py-3">
-                <p className="text-sm font-semibold">{label(design)}</p>
-                <p className="text-muted-foreground text-xs">{categoryLabel(design.category)}</p>
+                <p className="font-medium">{label(design)}</p>
+                <p className="text-muted-foreground text-sm">{categoryLabel(design.category)}</p>
               </div>
             </button>
 
@@ -181,7 +181,10 @@ export function DesignGallery({
       {/* The shared Dialog handles what a hand-built overlay didn't: Escape closes it, focus moves
           in and is trapped there, and it returns to the tapped design on close. */}
       <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className="max-w-md gap-0 overflow-hidden p-0" showCloseButton={false}>
+        <DialogContent
+          className="max-h-[calc(100svh-2rem)] max-w-md gap-0 overflow-x-hidden overflow-y-auto p-0"
+          showCloseButton={false}
+        >
           {selected && (
             <>
               <div className="bg-muted relative aspect-square">
@@ -201,7 +204,7 @@ export function DesignGallery({
               </div>
 
               <div className="p-5">
-                <DialogTitle className="font-heading text-2xl font-medium">
+                <DialogTitle className="font-heading text-3xl leading-tight font-normal">
                   {label(selected)}
                 </DialogTitle>
                 <p className="text-muted-foreground mt-1 text-sm">
@@ -214,7 +217,7 @@ export function DesignGallery({
                 )}
 
                 {/* Carries the choice into the booking, so she knows what to prepare. */}
-                <Button asChild size="lg" className="mt-6 h-12 w-full">
+                <Button asChild size="lg" className="mt-6 h-12 w-full text-base">
                   <Link
                     href={`/book?line=beauty&category=Nails&design=${encodeURIComponent(label(selected))}`}
                   >

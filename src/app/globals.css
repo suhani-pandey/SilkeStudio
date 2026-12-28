@@ -255,39 +255,6 @@
     scroll-snap-align: start;
   }
 }
-/* ---------------------------------------------------------------
-   Home page: the header floats over the hero photograph, then turns
-   into the ordinary solid bar once you scroll past it. It stays
-   sticky the whole way, so navigation is never lost.
-   --------------------------------------------------------------- */
-:root[data-home] body > header {
-  transition:
-    background-color 300ms ease,
-    border-color 300ms ease;
-}
-
-:root[data-home][data-home-top] body > header {
-  --foreground: #ffffff;
-  --highlight: #f7b2c0;
-  --muted: rgb(255 255 255 / 0.14);
-  color: #ffffff;
-  background: transparent;
-  border-bottom-color: transparent;
-  backdrop-filter: none;
-}
-
-/* The sticky header takes up space at the top of the flow; cancel it so the photograph starts at
-   the very top of the page, then pad the content back down clear of the bar. */
-:root[data-home] .home-hero {
-  margin-top: calc(var(--home-header-h, 4rem) * -1);
-  padding-top: var(--home-header-h, 4rem);
-}
-
-@media (min-width: 640px) {
-  :root[data-home] .home-hero {
-    --home-header-h: 5rem;
-  }
-}
 
 /* ---------------------------------------------------------------
    Motion. Everything here is opt-in for people who haven't asked

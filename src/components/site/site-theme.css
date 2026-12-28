@@ -1,0 +1,152 @@
+/* ---------------------------------------------------------------
+   The look of every customer page: light grey, black, white and one
+   red, in Bodoni Moda and Jost. The tokens from globals.css are
+   re-pointed while a customer page is on screen, so the header, footer
+   and dialogs match it too; the admin keeps the crimson stone look.
+   --------------------------------------------------------------- */
+:root:has(main.site) {
+  --font-playfair: var(--font-bodoni);
+  --font-manrope: var(--font-jost);
+  --background: #f3f3f5;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #c4101f;
+  --secondary: #e6e6ea;
+  --secondary-foreground: #111111;
+  --muted: #e6e6ea;
+  --input: #8a8b91;
+  --selected: #fbe8ea;
+  --muted-foreground: #55565a;
+  --accent: #e6e6ea;
+  --accent-foreground: #111111;
+  --border: #d9d9de;
+  --ring: #c4101f;
+  --highlight: #c4101f;
+  --radius: 1.25rem;
+  --home-side: max(1.25rem, calc((100vw - 77.5rem) / 2));
+  --home-header: 4rem;
+  /* What the objects stand on. Flat in light mode; lit from behind in dark, or their black parts
+     would disappear. */
+  --home-stage: none;
+  --home-card: var(--card);
+}
+
+:root.dark:has(main.site) {
+  --background: #18191b;
+  --foreground: #f3f3f4;
+  --card: #232427;
+  --card-foreground: #f3f3f4;
+  --popover: #232427;
+  --popover-foreground: #f3f3f4;
+  --primary: #c4101f;
+  --secondary: #2e2f33;
+  --secondary-foreground: #f3f3f4;
+  --muted: #2e2f33;
+  --input: #74757c;
+  --selected: #3d1c21;
+  --muted-foreground: #b0b1b7;
+  --accent: #2e2f33;
+  --accent-foreground: #f3f3f4;
+  --border: #3a3b40;
+  --ring: #ff6670;
+  --highlight: #ff7a83;
+  --home-stage: radial-gradient(
+    closest-side,
+    #7b7d84,
+    #6a6c73 25%,
+    #4b4d53 50%,
+    #2b2c30 75%,
+    #1c1d1f 90%,
+    #18191b
+  );
+  --home-card: radial-gradient(circle at 50% 38%, #74767d, #3a3b40 62%, #2b2c30);
+}
+
+@media (min-width: 640px) {
+  :root:has(main.site) {
+    --home-side: max(1.5rem, calc((100vw - 77.5rem) / 2));
+    --home-header: 5rem;
+  }
+}
+
+/* One pair of side edges for the header, every section and the footer. */
+:root:has(main.site) body > header > div,
+:root:has(main.site) body > footer > div {
+  max-width: none;
+  padding-inline: var(--home-side);
+}
+:root:has(main.site) body > header {
+  border-bottom-color: transparent;
+}
+
+:root:has(main.site) :is(h1, h2, h3, .font-heading) {
+  font-variation-settings: "opsz" 28;
+}
+main.site :is(h1, h2, h3) {
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+:root:has(main.site) [data-slot="button"] {
+  border-radius: 99px;
+}
+
+/* Small labels are quiet words here rather than spaced capitals, and headings need no rule. */
+:root:has(main.site) .eyebrow {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+:root:has(main.site) .rule-highlight {
+  display: none;
+}
+
+/* ---------------- Page building blocks ---------------- */
+.page {
+  padding: clamp(3rem, 7vw, 6rem) var(--home-side) clamp(4.5rem, 8vw, 7rem);
+}
+.page-title {
+  max-width: 12em;
+  font-size: clamp(2.625rem, 4.9vw, 4.375rem);
+}
+.page-intro {
+  max-width: 34em;
+  margin-top: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+/* A words column that stays in view beside a longer one. */
+.page-split {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .page-split {
+    grid-template-columns: 1fr 1.55fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .page-aside {
+    position: sticky;
+    top: calc(var(--home-header) + 2.5rem);
+  }
+}
+
+/* On a phone the "add to home screen" box would sit on top of the bar with the price and the next
+   step, so it stays away from booking altogether. */
+:root:has([data-booking-step]) .install-prompt {
+  display: none;
+}
+@media (max-width: 1023px) {
+  /* The introduction has done its job after the first step. */
+  .page-split:has([data-booking-step="2"], [data-booking-step="3"]) .booking-intro {
+    display: none;
+  }
+}

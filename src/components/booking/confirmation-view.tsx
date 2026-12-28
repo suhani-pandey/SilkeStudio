@@ -74,9 +74,9 @@ export function ConfirmationView({
   if (!booking) {
     return (
       <div className="mx-auto max-w-md px-6 py-28 text-center">
-        <h1 className="font-heading text-3xl font-medium">{t.notFoundTitle}</h1>
+        <h1 className="text-4xl">{t.notFoundTitle}</h1>
         <p className="text-muted-foreground mt-3">{t.notFoundBody}</p>
-        <Button asChild className="mt-8 h-12 px-8">
+        <Button asChild className="mt-8 h-12 px-7 text-base">
           <Link href="/book">{t.notFoundCta}</Link>
         </Button>
       </div>
@@ -88,25 +88,23 @@ export function ConfirmationView({
       <div className="bg-accent mx-auto flex size-16 items-center justify-center rounded-full">
         <Check className="text-highlight size-7" />
       </div>
-      <p className="font-heading text-highlight mt-6 text-4xl leading-none italic">{t.thanks}</p>
-      <h1 className="font-heading mt-3 text-4xl font-medium">{t.title}</h1>
-      <p className="text-muted-foreground mt-3">
+      <p className="text-highlight mt-6 text-lg font-medium">{t.thanks}</p>
+      <h1 className="mt-2 text-4xl sm:text-5xl">{t.title}</h1>
+      <p className="text-muted-foreground mt-4 text-lg">
         {t.body} {booking.guestName.split(" ")[0]}.
       </p>
 
       {booking.reference && (
-        <div className="surface border-ink/40 mt-8 rounded-lg border-2 border-dashed p-4">
+        <div className="surface mt-8 rounded-3xl p-6">
           <p className="eyebrow">{t.reference}</p>
-          <p className="font-heading mt-1 text-3xl font-semibold tracking-[0.2em]">
-            {booking.reference}
-          </p>
-          <p className="text-muted-foreground mt-2 text-xs">{t.referenceHint}</p>
+          <p className="mt-1 text-3xl font-medium tracking-[0.2em]">{booking.reference}</p>
+          <p className="text-muted-foreground mt-2 text-sm">{t.referenceHint}</p>
         </div>
       )}
 
       {/* Honest about whether a copy actually reached them, while this screen is still open. */}
       {booking.confirmation?.status === "sent" && (
-        <div className="mt-4 flex gap-3 rounded-lg border p-4 text-left text-sm">
+        <div className="mt-4 flex gap-3 rounded-3xl border p-5 text-left text-base">
           <MailCheck className="text-highlight mt-0.5 size-4 shrink-0" aria-hidden />
           <div>
             <p>
@@ -129,7 +127,7 @@ export function ConfirmationView({
       {notSent && (
         <div
           role="status"
-          className="border-highlight/60 bg-accent/60 mt-4 flex gap-3 rounded-lg border p-4 text-left text-sm"
+          className="border-highlight/60 bg-accent/60 mt-4 flex gap-3 rounded-3xl border p-5 text-left text-base"
         >
           <AlertTriangle className="text-highlight mt-0.5 size-4 shrink-0" aria-hidden />
           <div>
@@ -142,7 +140,7 @@ export function ConfirmationView({
       <Button
         variant={notSent ? "default" : "outline"}
         size="lg"
-        className="mt-4 h-12 w-full"
+        className="mt-4 h-12 w-full text-base"
         onClick={() => addToCalendar(booking, t.reference)}
       >
         <CalendarPlus className="size-4" />
@@ -153,15 +151,15 @@ export function ConfirmationView({
         <BookingPolicy t={policy} />
       </div>
 
-      <div className="surface mt-6 rounded-lg p-6 text-left">
+      <div className="surface mt-6 rounded-3xl p-6 text-left">
         <p className="eyebrow">{t.appointment}</p>
-        <p className="font-heading mt-2 text-2xl font-medium">
+        <p className="font-heading mt-2 text-3xl leading-tight">
           {formatInTimeZone(new Date(booking.startAtISO), SALON_TIMEZONE, t.dateFormat, {
             locale: dateLocale(locale),
           })}
         </p>
 
-        <ul className="text-muted-foreground mt-5 space-y-1.5 text-sm">
+        <ul className="text-muted-foreground mt-5 space-y-1.5 text-base">
           {booking.serviceNames.map((name) => (
             <li key={name} className="flex items-center gap-2">
               <span className="bg-highlight size-1 rounded-full" />
@@ -171,16 +169,16 @@ export function ConfirmationView({
         </ul>
 
         <div className="mt-5 flex items-center justify-between border-t pt-4">
-          <span className="text-muted-foreground text-sm">
+          <span className="text-muted-foreground">
             {t.total} · {formatDuration(booking.durationMinutes)}
           </span>
-          <span className="font-heading text-xl font-semibold">
+          <span className="text-xl font-medium tabular-nums">
             {formatPrice(booking.totalPrice)}
           </span>
         </div>
       </div>
 
-      <div className="text-muted-foreground mt-8 space-y-2 text-sm">
+      <div className="text-muted-foreground mt-8 space-y-2 text-base">
         <p className="flex items-center justify-center gap-2">
           <MapPin className="text-highlight size-4" />
           {businessInfo.address.line1}, {businessInfo.address.line2}
@@ -195,10 +193,10 @@ export function ConfirmationView({
       </div>
 
       <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
-        <Button asChild variant="outline" className="h-12 px-8">
+        <Button asChild variant="outline" className="h-12 px-7 text-base">
           <Link href="/booking">{t.manageBooking}</Link>
         </Button>
-        <Button asChild className="h-12 px-8">
+        <Button asChild className="h-12 px-7 text-base">
           <Link href="/book">{t.bookAnother}</Link>
         </Button>
       </div>

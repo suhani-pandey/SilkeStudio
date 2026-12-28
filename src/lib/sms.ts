@@ -1,6 +1,6 @@
 import "server-only";
 
-import { businessInfo } from "@/lib/business-info";
+import { businessInfo, siteUrl } from "@/lib/business-info";
 import { fetchWithRetry } from "@/lib/fetch-retry";
 
 /**
@@ -127,6 +127,5 @@ export function reminderMessage({ services, when }: { services: string; when: st
 }
 
 export function bookingLookupUrl(): string {
-  const base = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "";
-  return `${base}/booking`;
+  return `${siteUrl()}/booking`;
 }

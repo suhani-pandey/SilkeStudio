@@ -18,31 +18,20 @@ export default async function DesignsPage() {
 
   return (
     <div>
-      <section className="bg-secondary/60 px-5 py-14 text-center sm:px-6 sm:py-20">
-        <p className="eyebrow">{t.inspiration.eyebrow}</p>
-        <h1 className="font-heading mx-auto mt-3 max-w-2xl text-4xl font-medium text-balance sm:text-6xl">
-          {t.inspiration.title}
-        </h1>
-        <div className="rule-highlight mx-auto mt-6 origin-center" />
-        <p className="text-muted-foreground mx-auto mt-6 max-w-xl">{t.inspiration.body}</p>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
-        <InspirationGallery t={t.inspiration} locale={locale} />
+      <section className="page">
+        <h1 className="page-title">{t.inspiration.title}</h1>
+        <p className="page-intro">{t.inspiration.body}</p>
+        <div className="mt-10 sm:mt-14">
+          <InspirationGallery t={t.inspiration} locale={locale} />
+        </div>
       </section>
 
       {/* Photos of real sets, added by the owner in Admin → Designs. Hidden until there are some,
           so the page never shows an empty gallery. */}
       {designs.length > 0 && (
-        <section className="surface border-t">
-          <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20">
-            <p className="eyebrow">{t.inspiration.catalogueEyebrow}</p>
-            <h2 className="font-heading mt-3 text-3xl font-medium sm:text-4xl">
-              {t.inspiration.catalogueTitle}
-            </h2>
-            <div className="rule-highlight mt-6 mb-10" />
-            <DesignGallery designs={designs} locale={locale} t={t.designs} />
-          </div>
+        <section className="surface page">
+          <h2 className="mb-10 text-4xl sm:text-5xl">{t.inspiration.catalogueTitle}</h2>
+          <DesignGallery designs={designs} locale={locale} t={t.designs} />
         </section>
       )}
     </div>
