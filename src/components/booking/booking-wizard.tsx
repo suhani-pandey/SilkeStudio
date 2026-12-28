@@ -91,12 +91,17 @@ export function BookingWizard({
   );
 
   const grouped = useMemo(() => {
-    const byCategory = services
-      .filter((service) => (service.service_line ?? "beauty") === line)
-      .reduce<Record<string, Service[]>>((acc, service) => {
-        (acc[service.category] ??= []).push(service);
-        return acc;
-      }, {});
+    const byCategory = Object.fromEntries(
+      Object.entries(
+        services
+          .filter((service) => (service.service_line ?? "beauty") === line)
+          .reduce<Record<string, Service[]>>((acc, service) => {
+            (acc[service.category] ??= []).push(service);
+            return acc;
+          }, {}),
+        // Longest list first, as on the services page; single services then share a row.
+      ).sort(([, a], [, b]) => b.length - a.length),
+    );
     if (!initialCategory || !byCategory[initialCategory]) return byCategory;
     // Lead with the category they tapped, without hiding the others.
     const { [initialCategory]: first, ...rest } = byCategory;
@@ -256,11 +261,15 @@ export function BookingWizard({
 
       {/* Step 1 — services */}
       {step === 1 && (
-        <div className="space-y-10">
+        <div className="space-y-12">
           {/* Two halves of the business. A single visit belongs to one or the other, so switching
               here starts the basket over rather than quietly mixing hair with hemming. */}
           {hasTailoring && (
-            <div className="bg-muted flex rounded-full p-1" role="group" aria-label={t.lineLabel}>
+            <div
+              className="bg-muted flex rounded-full p-1 sm:max-w-md"
+              role="group"
+              aria-label={t.lineLabel}
+            >
               {(["beauty", "tailoring"] as const).map((value) => (
                 <button
                   key={value}
@@ -285,7 +294,7 @@ export function BookingWizard({
           {isTailoring && selectedIds.length > 0 && canDropOff && (
             <div>
               <h2 className="text-3xl">{t.fulfilmentTitle}</h2>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {[
                   {
                     value: "appointment" as const,
@@ -306,7 +315,7 @@ export function BookingWizard({
                     aria-pressed={fulfilment === value}
                     onClick={() => chooseFulfilment(value)}
                     className={cn(
-                      "surface flex gap-3 rounded-lg border-2 p-4 text-left transition-colors",
+                      "surface flex gap-4 rounded-2xl border-2 p-5 text-left transition-colors sm:p-6",
                       fulfilment === value
                         ? "surface-selected border-transparent"
                         : "hover:border-foreground/25 border-transparent",
@@ -323,56 +332,70 @@ export function BookingWizard({
             </div>
           )}
 
-          {Object.entries(grouped).map(([category, items]) => (
-            <div key={category}>
-              <h2 className="text-3xl">{categoryLabelFor(services, category, locale)}</h2>
-              <div className="mt-4 space-y-2">
-                {items.map((service) => {
-                  const checked = selectedIds.includes(service.id);
-                  return (
-                    <button
-                      key={service.id}
-                      type="button"
-                      aria-pressed={checked}
-                      onClick={() => toggleService(service.id)}
-                      className={cn(
-                        "surface flex w-full items-center gap-4 rounded-lg border-2 p-4 text-left transition-colors active:scale-[0.99]",
-                        checked
-                          ? "surface-selected border-transparent"
-                          : "hover:border-foreground/25 border-transparent",
-                      )}
-                    >
-                      <span
+          <div className="grid gap-x-4 gap-y-12 lg:grid-cols-3">
+            {Object.entries(grouped).map(([category, items]) => (
+              <div
+                key={category}
+                className={cn(
+                  items.length === 2 && "lg:col-span-2",
+                  items.length > 2 && "lg:col-span-3",
+                )}
+              >
+                <h2 className="text-3xl">{categoryLabelFor(services, category, locale)}</h2>
+                <div
+                  className={cn(
+                    "mt-5 grid gap-3 sm:gap-4",
+                    items.length > 1 && "sm:grid-cols-2",
+                    items.length > 2 && "lg:grid-cols-3",
+                  )}
+                >
+                  {items.map((service) => {
+                    const checked = selectedIds.includes(service.id);
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        aria-pressed={checked}
+                        onClick={() => toggleService(service.id)}
                         className={cn(
-                          "flex size-5 shrink-0 items-center justify-center rounded border",
+                          "surface flex w-full items-center gap-4 rounded-2xl border-2 p-5 text-left transition-colors active:scale-[0.99] sm:p-6",
                           checked
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-input",
+                            ? "surface-selected border-transparent"
+                            : "hover:border-foreground/25 border-transparent",
                         )}
                       >
-                        {checked && <Check className="size-3.5" />}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-lg font-medium">
-                          {serviceName(service, locale)}
-                        </span>
-                        <span className="text-muted-foreground text-sm">
-                          {formatDuration(
-                            fulfilment === "dropoff"
-                              ? (service.dropoff_minutes ?? 15)
-                              : service.duration_minutes,
+                        <span
+                          className={cn(
+                            "flex size-6 shrink-0 items-center justify-center rounded-[6px] border",
+                            checked
+                              ? "border-primary bg-primary text-primary-foreground"
+                              : "border-input",
                           )}
+                        >
+                          {checked && <Check className="size-3.5" />}
                         </span>
-                      </span>
-                      <span className="text-lg font-medium whitespace-nowrap tabular-nums">
-                        {formatPrice(service.price)}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-lg font-medium">
+                            {serviceName(service, locale)}
+                          </span>
+                          <span className="text-muted-foreground">
+                            {formatDuration(
+                              fulfilment === "dropoff"
+                                ? (service.dropoff_minutes ?? 15)
+                                : service.duration_minutes,
+                            )}
+                          </span>
+                        </span>
+                        <span className="text-lg font-medium whitespace-nowrap tabular-nums">
+                          {formatPrice(service.price)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
 
@@ -395,7 +418,7 @@ export function BookingWizard({
                 type="button"
                 onClick={() => handleSelectDate(day)}
                 className={cn(
-                  "flex min-w-[4.5rem] shrink-0 flex-col items-center rounded-lg border px-3 py-3 transition-colors",
+                  "flex min-w-[4.75rem] shrink-0 flex-col items-center rounded-2xl border px-3 py-3.5 transition-colors",
                   isSameDay(day, selectedDate)
                     ? "border-primary bg-primary text-primary-foreground"
                     : "bg-card hover:border-foreground/25 border-transparent",
@@ -410,13 +433,13 @@ export function BookingWizard({
 
           <h2 className="mt-10 text-3xl">{t.pickTime}</h2>
           {slotsLoading ? (
-            <div className="text-muted-foreground flex items-center gap-2 py-10 text-sm">
+            <div className="text-muted-foreground flex items-center gap-2 py-10">
               <Loader2 className="size-4 animate-spin" /> {t.loadingTimes}
             </div>
           ) : slots.length === 0 ? (
-            <p className="text-muted-foreground py-10 text-sm">{t.noTimes}</p>
+            <p className="text-muted-foreground py-10">{t.noTimes}</p>
           ) : (
-            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:grid-cols-5 sm:gap-3 lg:grid-cols-8">
               {slots.map((iso) => (
                 <button
                   key={iso}
@@ -448,165 +471,169 @@ export function BookingWizard({
             <ChevronLeft className="size-4" /> {t.changeDateTime}
           </button>
 
-          <div className="surface rounded-3xl p-6 sm:p-8">
-            <p className="eyebrow">{t.yourBooking}</p>
-            <p className="font-heading mt-2 text-3xl leading-tight">
-              {formatSalon(selectedSlotISO, t.dateFormat, df)}
-            </p>
-            <ul className="text-muted-foreground mt-4 space-y-1 text-base">
-              {selectedServices.map((s) => (
-                <li key={s.id} className="flex justify-between gap-4">
-                  <span>{serviceName(s, locale)}</span>
-                  <span>{formatPrice(s.price)}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 flex justify-between border-t pt-3 font-medium">
-              <span>
-                {t.total} · {formatDuration(totalDuration)}
-              </span>
-              <span className="text-lg tabular-nums">{formatPrice(totalPrice)}</span>
-            </div>
-          </div>
-
-          <form
-            className="mt-8 space-y-5"
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSubmit();
-            }}
-          >
-            <p className="text-muted-foreground text-sm">
-              <span aria-hidden className="text-highlight">
-                *
-              </span>{" "}
-              {t.requiredNote}
-            </p>
-
-            <div>
-              <Label htmlFor="name" className="mb-2 block">
-                {t.fullName}{" "}
-                <span aria-hidden className="text-highlight">
-                  *
+          <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-start lg:gap-14">
+            <div className="surface rounded-3xl p-6 sm:p-8 lg:sticky lg:top-28 lg:order-last">
+              <p className="eyebrow">{t.yourBooking}</p>
+              <p className="font-heading mt-2 text-3xl leading-tight">
+                {formatSalon(selectedSlotISO, t.dateFormat, df)}
+              </p>
+              <ul className="text-muted-foreground mt-4 space-y-1 text-base">
+                {selectedServices.map((s) => (
+                  <li key={s.id} className="flex justify-between gap-4">
+                    <span>{serviceName(s, locale)}</span>
+                    <span>{formatPrice(s.price)}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex justify-between border-t pt-3 font-medium">
+                <span>
+                  {t.total} · {formatDuration(totalDuration)}
                 </span>
-              </Label>
-              <Input
-                id="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                aria-required="true"
-                autoComplete="name"
-                maxLength={120}
-                className="h-12"
-              />
-            </div>
-            <div>
-              <Label htmlFor="phone" className="mb-2 block">
-                {t.phone}{" "}
-                <span aria-hidden className="text-highlight">
-                  *
-                </span>
-              </Label>
-              <Input
-                id="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                onBlur={() => setPhoneTouched(true)}
-                required
-                aria-required="true"
-                aria-invalid={phoneTouched && !phoneValid}
-                aria-describedby={phoneTouched && !phoneValid ? "phone-error" : undefined}
-                className="h-12"
-              />
-              {phoneTouched && !phoneValid && (
-                <p id="phone-error" role="alert" className="text-destructive mt-1.5 text-sm">
-                  {t.phoneInvalid}
-                </p>
-              )}
-            </div>
-            <div>
-              <Label htmlFor="email" className="mb-2 block">
-                {t.email}{" "}
-                <span aria-hidden className="text-highlight">
-                  *
-                </span>
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                onBlur={() => setEmailTouched(true)}
-                required
-                aria-required="true"
-                aria-invalid={emailTouched && !emailValid}
-                aria-describedby={
-                  emailTouched && !emailValid
-                    ? "email-error"
-                    : emailSuggestion
-                      ? "email-suggestion"
-                      : undefined
-                }
-                className="h-12"
-              />
-              {emailTouched && !emailValid && (
-                <p id="email-error" role="alert" className="text-destructive mt-1.5 text-sm">
-                  {t.emailInvalid}
-                </p>
-              )}
-              {/* A nudge, not a block: an unusual address is still accepted as typed. */}
-              {emailValid && emailSuggestion && (
-                <p id="email-suggestion" className="text-muted-foreground mt-1.5 text-sm">
-                  {t.emailDidYouMean}{" "}
-                  <button
-                    type="button"
-                    onClick={() => setEmail(emailSuggestion)}
-                    className="text-highlight font-medium underline underline-offset-2"
-                  >
-                    {emailSuggestion}
-                  </button>
-                  ?
-                </p>
-              )}
-            </div>
-            <div>
-              <Label htmlFor="notes" className="mb-2 block">
-                {t.notes} <span className="text-muted-foreground font-normal">{t.optional}</span>
-              </Label>
-              <Textarea
-                id="notes"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                rows={3}
-                maxLength={1000}
-              />
+                <span className="text-lg tabular-nums">{formatPrice(totalPrice)}</span>
+              </div>
             </div>
 
-            <BookingPolicy t={policy} />
-
-            <TurnstileWidget onToken={setTurnstileToken} resetSignal={turnstileReset} />
-
-            <Button
-              type="submit"
-              size="lg"
-              className="h-13 w-full text-base"
-              disabled={isSubmitting || !detailsComplete || (turnstileEnabled && !turnstileToken)}
+            <form
+              className="space-y-5"
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSubmit();
+              }}
             >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="size-4 animate-spin" /> {t.booking}
-                </>
-              ) : (
-                `${t.confirm} · ${formatPrice(totalPrice)}`
-              )}
-            </Button>
-          </form>
+              <p className="text-muted-foreground text-sm">
+                <span aria-hidden className="text-highlight">
+                  *
+                </span>{" "}
+                {t.requiredNote}
+              </p>
+
+              <div>
+                <Label htmlFor="name" className="mb-2 block">
+                  {t.fullName}{" "}
+                  <span aria-hidden className="text-highlight">
+                    *
+                  </span>
+                </Label>
+                <Input
+                  id="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  aria-required="true"
+                  autoComplete="name"
+                  maxLength={120}
+                  className="h-12"
+                />
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <Label htmlFor="phone" className="mb-2 block">
+                    {t.phone}{" "}
+                    <span aria-hidden className="text-highlight">
+                      *
+                    </span>
+                  </Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    onBlur={() => setPhoneTouched(true)}
+                    required
+                    aria-required="true"
+                    aria-invalid={phoneTouched && !phoneValid}
+                    aria-describedby={phoneTouched && !phoneValid ? "phone-error" : undefined}
+                    className="h-12"
+                  />
+                  {phoneTouched && !phoneValid && (
+                    <p id="phone-error" role="alert" className="text-destructive mt-1.5 text-sm">
+                      {t.phoneInvalid}
+                    </p>
+                  )}
+                </div>
+                <div>
+                  <Label htmlFor="email" className="mb-2 block">
+                    {t.email}{" "}
+                    <span aria-hidden className="text-highlight">
+                      *
+                    </span>
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onBlur={() => setEmailTouched(true)}
+                    required
+                    aria-required="true"
+                    aria-invalid={emailTouched && !emailValid}
+                    aria-describedby={
+                      emailTouched && !emailValid
+                        ? "email-error"
+                        : emailSuggestion
+                          ? "email-suggestion"
+                          : undefined
+                    }
+                    className="h-12"
+                  />
+                  {emailTouched && !emailValid && (
+                    <p id="email-error" role="alert" className="text-destructive mt-1.5 text-sm">
+                      {t.emailInvalid}
+                    </p>
+                  )}
+                  {/* A nudge, not a block: an unusual address is still accepted as typed. */}
+                  {emailValid && emailSuggestion && (
+                    <p id="email-suggestion" className="text-muted-foreground mt-1.5 text-sm">
+                      {t.emailDidYouMean}{" "}
+                      <button
+                        type="button"
+                        onClick={() => setEmail(emailSuggestion)}
+                        className="text-highlight font-medium underline underline-offset-2"
+                      >
+                        {emailSuggestion}
+                      </button>
+                      ?
+                    </p>
+                  )}
+                </div>
+              </div>
+              <div>
+                <Label htmlFor="notes" className="mb-2 block">
+                  {t.notes} <span className="text-muted-foreground font-normal">{t.optional}</span>
+                </Label>
+                <Textarea
+                  id="notes"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  rows={3}
+                  maxLength={1000}
+                />
+              </div>
+
+              <BookingPolicy t={policy} />
+
+              <TurnstileWidget onToken={setTurnstileToken} resetSignal={turnstileReset} />
+
+              <Button
+                type="submit"
+                size="lg"
+                className="h-13 w-full text-base"
+                disabled={isSubmitting || !detailsComplete || (turnstileEnabled && !turnstileToken)}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" /> {t.booking}
+                  </>
+                ) : (
+                  `${t.confirm} · ${formatPrice(totalPrice)}`
+                )}
+              </Button>
+            </form>
+          </div>
         </div>
       )}
 

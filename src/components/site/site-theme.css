@@ -1,68 +1,58 @@
 /* ---------------------------------------------------------------
-   The look of every customer page: light grey, black, white and one
-   red, in Bodoni Moda and Jost. The tokens from globals.css are
-   re-pointed while a customer page is on screen, so the header, footer
-   and dialogs match it too; the admin keeps the crimson stone look.
+   The look of every customer page, "Rose": warm off-white, soft pink
+   and one deep rose, in Gabarito and Figtree. The tokens from
+   globals.css are re-pointed while a customer page is on screen, so the
+   header, footer and dialogs match it too; the admin keeps the crimson
+   stone look.
    --------------------------------------------------------------- */
 :root:has(main.site) {
-  --font-playfair: var(--font-bodoni);
-  --font-manrope: var(--font-jost);
-  --background: #f3f3f5;
-  --foreground: #111111;
+  --font-playfair: var(--font-display);
+  --font-manrope: var(--font-text);
+  --background: #f6f0eb;
+  --foreground: #2c2325;
   --card: #ffffff;
-  --card-foreground: #111111;
+  --card-foreground: #2c2325;
   --popover: #ffffff;
-  --popover-foreground: #111111;
-  --primary: #c4101f;
-  --secondary: #e6e6ea;
-  --secondary-foreground: #111111;
-  --muted: #e6e6ea;
-  --input: #8a8b91;
-  --selected: #fbe8ea;
-  --muted-foreground: #55565a;
-  --accent: #e6e6ea;
-  --accent-foreground: #111111;
-  --border: #d9d9de;
-  --ring: #c4101f;
-  --highlight: #c4101f;
+  --popover-foreground: #2c2325;
+  --primary: #9a3c4c;
+  --secondary: #efe3dd;
+  --secondary-foreground: #2c2325;
+  --muted: #efe3dd;
+  --input: #8f7a7b;
+  --selected: #f9e6e5;
+  --muted-foreground: #584a4d;
+  --accent: #f3dfdc;
+  --accent-foreground: #2c2325;
+  --border: #e3d5ce;
+  --ring: #9a3c4c;
+  --highlight: #9a3c4c;
+  /* The pink bands behind some sections. */
+  --blush: #f0d9d6;
   --radius: 1.25rem;
   --home-side: max(1.25rem, calc((100vw - 77.5rem) / 2));
   --home-header: 4rem;
-  /* What the objects stand on. Flat in light mode; lit from behind in dark, or their black parts
-     would disappear. */
-  --home-stage: none;
-  --home-card: var(--card);
 }
 
 :root.dark:has(main.site) {
-  --background: #18191b;
-  --foreground: #f3f3f4;
-  --card: #232427;
-  --card-foreground: #f3f3f4;
-  --popover: #232427;
-  --popover-foreground: #f3f3f4;
-  --primary: #c4101f;
-  --secondary: #2e2f33;
-  --secondary-foreground: #f3f3f4;
-  --muted: #2e2f33;
-  --input: #74757c;
-  --selected: #3d1c21;
-  --muted-foreground: #b0b1b7;
-  --accent: #2e2f33;
-  --accent-foreground: #f3f3f4;
-  --border: #3a3b40;
-  --ring: #ff6670;
-  --highlight: #ff7a83;
-  --home-stage: radial-gradient(
-    closest-side,
-    #7b7d84,
-    #6a6c73 25%,
-    #4b4d53 50%,
-    #2b2c30 75%,
-    #1c1d1f 90%,
-    #18191b
-  );
-  --home-card: radial-gradient(circle at 50% 38%, #74767d, #3a3b40 62%, #2b2c30);
+  --background: #1e1819;
+  --foreground: #f6ecea;
+  --card: #2a2123;
+  --card-foreground: #f6ecea;
+  --popover: #2a2123;
+  --popover-foreground: #f6ecea;
+  --primary: #a8465a;
+  --secondary: #372b2d;
+  --secondary-foreground: #f6ecea;
+  --muted: #372b2d;
+  --input: #8b7678;
+  --selected: #472831;
+  --muted-foreground: #c6b4b4;
+  --accent: #3d2d30;
+  --accent-foreground: #f6ecea;
+  --border: #45363a;
+  --ring: #f2a5b1;
+  --highlight: #f2a5b1;
+  --blush: #33242a;
 }
 
 @media (min-width: 640px) {
@@ -82,9 +72,6 @@
   border-bottom-color: transparent;
 }
 
-:root:has(main.site) :is(h1, h2, h3, .font-heading) {
-  font-variation-settings: "opsz" 28;
-}
 main.site :is(h1, h2, h3) {
   font-weight: 400;
   line-height: 1.06;
@@ -122,20 +109,97 @@ main.site :is(h1, h2, h3) {
   line-height: 1.45;
 }
 
-/* A words column that stays in view beside a longer one. */
-.page-split {
+/* One line of the price list: name and what's included, then price and time, then Book. */
+.service-row {
   display: grid;
-  gap: 2.5rem;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "name price" "incl time" "book book";
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-block: 1.35rem;
+  outline: none;
 }
-@media (min-width: 1024px) {
-  .page-split {
-    grid-template-columns: 1fr 1.55fr;
-    gap: 5rem;
-    align-items: start;
+.service-row:focus-visible {
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+li:last-child > .service-row {
+  border-bottom-color: transparent;
+}
+.service-name,
+.service-price {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.service-name {
+  grid-area: name;
+}
+.service-incl {
+  grid-area: incl;
+  max-width: 32em;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+.service-price,
+.service-time {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.service-price {
+  grid-area: price;
+}
+.service-time {
+  grid-area: time;
+  color: var(--muted-foreground);
+}
+.service-book {
+  grid-area: book;
+  margin-top: 0.35rem;
+  color: var(--highlight);
+  font-weight: 500;
+}
+.service-row:hover .service-name {
+  color: var(--highlight);
+}
+@media (min-width: 640px) {
+  .service-row {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "name price book" "incl time book";
   }
-  .page-aside {
-    position: sticky;
-    top: calc(var(--home-header) + 2.5rem);
+  .service-book {
+    align-self: center;
+    margin: 0 0 0 0.5rem;
+    border: 1px solid var(--highlight);
+    border-radius: 99px;
+    padding: 0.6rem 1.4rem;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .service-row:hover .service-book {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* One kind of service on the services page: its photo beside its price list. */
+.service-group {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.service-group + .service-group {
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 900px) {
+  .service-group {
+    grid-template-columns: 5fr 8fr;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
   }
 }
 
@@ -144,9 +208,7 @@ main.site :is(h1, h2, h3) {
 :root:has([data-booking-step]) .install-prompt {
   display: none;
 }
-@media (max-width: 1023px) {
-  /* The introduction has done its job after the first step. */
-  .page-split:has([data-booking-step="2"], [data-booking-step="3"]) .booking-intro {
-    display: none;
-  }
+/* The introduction has done its job after the first step. */
+.page:has([data-booking-step="2"], [data-booking-step="3"]) .booking-intro {
+  display: none;
 }

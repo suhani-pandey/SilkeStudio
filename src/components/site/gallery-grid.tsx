@@ -5,7 +5,6 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryImage } from "@/lib/gallery";
-import { Reveal } from "@/components/theme/reveal";
 import { cn } from "cn";
 
 /** Grid placement for each of the four photos in the wide-screen mosaic. */
@@ -23,7 +22,16 @@ interface Labels {
  * buttons and the keyboard's arrow keys step through them. The shared Dialog traps focus, closes on
  * Escape and hands focus back to the photo that opened it.
  */
-export function GalleryGrid({ images, t }: { images: GalleryImage[]; t: Labels }) {
+export function GalleryGrid({
+  images,
+  t,
+  className,
+}: {
+  images: GalleryImage[];
+  t: Labels;
+  /** Replaces the usual sizing, for a gallery that fills the space it is given. */
+  className?: string;
+}) {
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? null : images[index];
   const many = images.length > 1;
@@ -37,17 +45,22 @@ export function GalleryGrid({ images, t }: { images: GalleryImage[]; t: Labels }
       {/* Four photos make an editorial mosaic on wide screens — one large, two small, one wide —
           and an even two-by-two grid on phones. Any other count falls back to plain squares. */}
       <div
-        className={cn(
-          "mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:gap-5",
-          mosaic && "lg:h-[36rem] lg:grid-cols-4 lg:grid-rows-2",
-        )}
+        className={
+          className ??
+          cn(
+            "mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:gap-5",
+            mosaic && "lg:h-[36rem] lg:grid-cols-4 lg:grid-rows-2",
+          )
+        }
       >
         {images.map((image, i) => (
-          <Reveal
+          <div
             key={image.src}
-            variant="clip"
-            delay={i * 110}
-            className={cn("aspect-square", mosaic && "lg:aspect-auto", mosaic && MOSAIC[i])}
+            className={cn(
+              !className && "aspect-square",
+              mosaic && "lg:aspect-auto",
+              mosaic && MOSAIC[i],
+            )}
           >
             <button
               type="button"
@@ -59,7 +72,7 @@ export function GalleryGrid({ images, t }: { images: GalleryImage[]; t: Labels }
                 src={image.src}
                 alt=""
                 fill
-                sizes="(max-width: 1024px) 50vw, 600px"
+                sizes="(max-width: 1024px) 110vw, 800px"
                 className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
               />
               {/* A soft darkening and a hairline frame slide in on hover. */}
@@ -72,7 +85,7 @@ export function GalleryGrid({ images, t }: { images: GalleryImage[]; t: Labels }
                 className="absolute inset-3 rounded-xl border border-white/0 transition-all duration-500 group-hover:inset-4 group-hover:border-white/60"
               />
             </button>
-          </Reveal>
+          </div>
         ))}
       </div>
 

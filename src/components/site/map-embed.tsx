@@ -27,27 +27,34 @@ export function MapEmbed({
   const [loaded, setLoaded] = useState(false);
 
   if (loaded) {
-    return <iframe title={title} src={src} className="size-full min-h-[380px]" loading="lazy" />;
+    return (
+      <iframe
+        title={title}
+        src={src}
+        className="size-full min-h-[max(16rem,var(--map-height,380px))] rounded-2xl"
+        loading="lazy"
+      />
+    );
   }
 
   return (
-    <div className="surface flex size-full min-h-[380px] flex-col items-center justify-center gap-4 rounded-2xl p-8 text-center">
-      <div className="bg-accent flex size-14 items-center justify-center rounded-full">
+    <div className="surface flex size-full min-h-[var(--map-height,380px)] flex-col items-center justify-center gap-3 rounded-2xl p-4 text-center sm:gap-4 sm:p-8">
+      <div className="bg-accent hidden size-14 items-center justify-center rounded-full sm:flex">
         <MapPin className="text-highlight size-6" />
       </div>
       <p className="font-medium">{address}</p>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <Button onClick={() => setLoaded(true)} className="h-11 px-6">
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button onClick={() => setLoaded(true)} className="h-11 px-4 sm:px-6">
           {t.show}
         </Button>
-        <Button asChild variant="outline" className="h-11 px-6">
+        <Button asChild variant="outline" className="h-11 px-4 sm:px-6">
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
             {t.open}
             <ExternalLink className="size-4" />
           </a>
         </Button>
       </div>
-      <p className="text-muted-foreground max-w-xs text-xs leading-relaxed">{t.notice}</p>
+      <p className="text-muted-foreground max-w-sm text-sm leading-relaxed">{t.notice}</p>
     </div>
   );
 }

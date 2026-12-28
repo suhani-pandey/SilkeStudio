@@ -52,12 +52,11 @@ export default async function BookPage({
 
   return (
     <div className="page">
-      <div className="page-split">
-        <div className="page-aside">
-          <h1 className="page-title">{t.booking.title}</h1>
-          <p className="booking-intro page-intro">{t.booking.body}</p>
-          <p className="booking-intro text-muted-foreground mt-4 text-lg">
-            {t.hero.call}{" "}
+      <div>
+        <div className="mb-8 sm:mb-10">
+          <h1 className="page-title max-w-none">{t.booking.title}</h1>
+          <p className="booking-intro page-intro max-w-none">
+            {t.booking.body} {t.hero.call}{" "}
             <a
               href={businessInfo.phoneHref}
               className="text-highlight inline-flex min-h-11 items-center font-medium whitespace-nowrap underline-offset-4 hover:underline"

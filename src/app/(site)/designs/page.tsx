@@ -3,6 +3,8 @@ import { getNailDesigns } from "@/lib/actions/booking";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { DesignGallery } from "@/components/designs/design-gallery";
 import { InspirationGallery } from "@/components/designs/inspiration-gallery";
+import { ServiceTabs } from "@/components/services/service-tabs";
+import { HAIR_PHOTOS } from "@/lib/design-inspiration";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -20,9 +22,33 @@ export default async function DesignsPage() {
     <div>
       <section className="page">
         <h1 className="page-title">{t.inspiration.title}</h1>
-        <p className="page-intro">{t.inspiration.body}</p>
-        <div className="mt-10 sm:mt-14">
-          <InspirationGallery t={t.inspiration} locale={locale} />
+        <div className="mt-8">
+          <ServiceTabs
+            label={t.inspiration.title}
+            tabs={[
+              {
+                id: "nails",
+                label: t.inspiration.nailsTab,
+                content: (
+                  <>
+                    <p className="page-intro mb-8">{t.inspiration.body}</p>
+                    <InspirationGallery kind="nails" t={t.inspiration} locale={locale} />
+                  </>
+                ),
+              },
+              {
+                id: "hair",
+                label: t.inspiration.hairTab,
+                anchors: HAIR_PHOTOS.map((photo) => photo.id),
+                content: (
+                  <>
+                    <p className="page-intro mb-8">{t.inspiration.hairBody}</p>
+                    <InspirationGallery kind="hair" t={t.inspiration} locale={locale} />
+                  </>
+                ),
+              },
+            ]}
+          />
         </div>
       </section>
 

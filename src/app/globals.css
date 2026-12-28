@@ -281,65 +281,6 @@
     scroll-behavior: smooth;
   }
 
-  /* The hero's lines rise in one after another on first paint. CSS only, so it never waits on
-     JavaScript and never hides content if scripts fail. */
-  .hero-enter > * {
-    animation: rise-in 700ms var(--ease-out) both;
-  }
-  .hero-enter > :nth-child(2) {
-    animation-delay: 90ms;
-  }
-  .hero-enter > :nth-child(3) {
-    animation-delay: 180ms;
-  }
-  .hero-enter > :nth-child(4) {
-    animation-delay: 270ms;
-  }
-  .hero-enter > :nth-child(5) {
-    animation-delay: 360ms;
-  }
-
-  /* Scroll reveals: RevealOnScroll adds `reveal-ready` to <html> once it's watching, so without
-     JavaScript nothing is ever hidden. Elements already on screen at load are marked revealed
-     straight away and don't animate. */
-  .reveal-ready [data-reveal] {
-    transition:
-      opacity 600ms var(--ease-out),
-      transform 600ms var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .reveal-ready [data-reveal="rise"]:not([data-revealed]) {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-
-  /* Photographs wipe up from their bottom edge instead, like a print being pulled into view. The
-     clip goes on the children: a fully clipped element is invisible to IntersectionObserver, so
-     clipping the observed wrapper itself would mean it never gets revealed. */
-  .reveal-ready [data-reveal="clip"] > * {
-    transition: clip-path 1100ms var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-  .reveal-ready [data-reveal="clip"]:not([data-revealed]) > * {
-    clip-path: inset(100% 0 0 0 round 1rem);
-  }
-  .reveal-ready [data-reveal="clip"][data-revealed] > * {
-    clip-path: inset(0 0 0 0 round 1rem);
-  }
-
-  /* The short crimson rule under a heading draws itself in once its section arrives. */
-  .reveal-ready [data-reveal] .rule-highlight {
-    transition: transform 900ms var(--ease-out) 250ms;
-  }
-  .reveal-ready [data-reveal]:not([data-revealed]) .rule-highlight {
-    transform: scaleX(0);
-  }
-
-  /* The hero photograph settles from a slight zoom as the page opens. */
-  .hero-photo {
-    animation: settle 2400ms var(--ease-out) both;
-  }
-
   /* A sheen that sweeps across the main buttons on hover. */
   .btn-shine {
     position: relative;
@@ -398,29 +339,9 @@
   }
 }
 
-@keyframes settle {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
 @keyframes marquee {
   to {
     transform: translateX(var(--marquee-shift, -50%));
-  }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 

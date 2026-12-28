@@ -1,10 +1,11 @@
-import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
+import { ServiceRow } from "@/components/services/service-row";
 import { ServiceTabs } from "@/components/services/service-tabs";
 import { getActiveServices } from "@/lib/actions/booking";
-import { formatDuration, formatPrice } from "@/lib/format";
+import { categoryBanner } from "@/lib/category-images";
 import { getLocale, getT } from "@/lib/i18n/server";
-import { categoryLabelFor, serviceDescription, serviceName } from "@/lib/service-locale";
+import { categoryLabelFor } from "@/lib/service-locale";
 import type { Service, ServiceLine } from "@/lib/database.types";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,20 +22,15 @@ export default async function ServicesPage() {
 
   // Beauty first, then alterations. Grouping by business line before category keeps a customer
   // looking for a hem from scrolling past six kinds of manicure.
-  const lines: { line: ServiceLine; heading: string; blurb: string }[] = [
-    { line: "beauty", heading: t.servicesPage.beautyTab, blurb: t.servicesPage.beautyBlurb },
-    {
-      line: "tailoring",
-      heading: t.servicesPage.tailoringHeading,
-      blurb: t.servicesPage.tailoringBlurb,
-    },
+  const lines: { line: ServiceLine; heading: string }[] = [
+    { line: "beauty", heading: t.servicesPage.beautyTab },
+    { line: "tailoring", heading: t.servicesPage.tailoringHeading },
   ];
 
   const groupedByLine = lines
-    .map(({ line, heading, blurb }) => ({
+    .map(({ line, heading }) => ({
       line,
       heading,
-      blurb,
       categories: Object.entries(
         services
           .filter((service) => (service.service_line ?? "beauty") === line)
@@ -42,7 +38,7 @@ export default async function ServicesPage() {
             (acc[service.category] ??= []).push(service);
             return acc;
           }, {}),
-        // Longest list first: that puts nails at the top and fills the two columns evenly.
+        // Longest list first, which puts nails at the top.
       ).sort(([, a], [, b]) => b.length - a.length),
     }))
     .filter((group) => group.categories.length > 0);
@@ -62,46 +58,42 @@ export default async function ServicesPage() {
               id: group.line,
               label: group.heading,
               content: (
-                <>
-                  <p className="text-muted-foreground mt-5 text-lg">{group.blurb}</p>
-                  <div className="mt-6 gap-5 lg:columns-2">
-                    {group.categories.map(([category, items]) => (
-                      <section
-                        key={category}
-                        className="surface mb-5 break-inside-avoid rounded-3xl px-5 pt-6 pb-3 sm:px-8 sm:pt-7"
-                      >
-                        <h2 className="text-3xl">{categoryLabelFor(services, category, locale)}</h2>
-                        <ul className="mt-2 divide-y">
+                <div className="mt-2">
+                  {group.line === "tailoring" && (
+                    <p className="text-muted-foreground mt-5 max-w-[42em] text-lg">
+                      {t.servicesPage.tailoringBlurb}
+                    </p>
+                  )}
+                  {group.categories.map(([category, items]) => (
+                    <section key={category} className="service-group">
+                      <div className="bg-muted relative aspect-[3/2] overflow-hidden rounded-3xl min-[900px]:aspect-auto min-[900px]:h-full min-[900px]:max-h-[36rem] min-[900px]:min-h-80">
+                        <Image
+                          src={categoryBanner(category).src}
+                          alt=""
+                          fill
+                          sizes="(max-width: 899px) 100vw, 60vw"
+                          className="object-cover"
+                          style={{ objectPosition: categoryBanner(category).focus }}
+                        />
+                      </div>
+                      <div>
+                        <h2 className="mb-2 text-4xl">
+                          {categoryLabelFor(services, category, locale)}
+                        </h2>
+                        <ul>
                           {items.map((service) => (
-                            <li key={service.id}>
-                              <Link
-                                href={`/book?service=${service.id}`}
-                                className="group focus-visible:ring-ring flex items-start justify-between gap-6 rounded-lg py-3.5 outline-none focus-visible:ring-3"
-                              >
-                                <span>
-                                  <span className="group-hover:text-highlight block text-lg font-medium transition-colors">
-                                    {serviceName(service, locale)}
-                                  </span>
-                                  <span className="text-muted-foreground block">
-                                    {serviceDescription(service, locale)}
-                                  </span>
-                                </span>
-                                <span className="shrink-0 text-right whitespace-nowrap tabular-nums">
-                                  <span className="block text-lg font-medium">
-                                    {formatPrice(service.price)}
-                                  </span>
-                                  <span className="text-muted-foreground block">
-                                    {formatDuration(service.duration_minutes)}
-                                  </span>
-                                </span>
-                              </Link>
-                            </li>
+                            <ServiceRow
+                              key={service.id}
+                              service={service}
+                              locale={locale}
+                              bookLabel={t.servicesPage.book}
+                            />
                           ))}
                         </ul>
-                      </section>
-                    ))}
-                  </div>
-                </>
+                      </div>
+                    </section>
+                  ))}
+                </div>
               ),
             }))}
           />

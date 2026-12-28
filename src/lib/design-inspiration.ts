@@ -1,8 +1,8 @@
 /**
- * The nail inspiration gallery on /designs.
+ * The nail and hair inspiration galleries on /designs.
  *
  * These are professional photographs from Unsplash, used under the Unsplash License (free for
- * commercial use, no permission needed). They're presented as inspiration — sets Silke can
+ * commercial use, no permission needed). They're presented as inspiration — looks Silke can
  * recreate — never as the studio's own work; the studio's real photos live in Admin → Designs and
  * appear in their own section. Each photographer is credited on the card anyway, as a courtesy.
  *
@@ -21,6 +21,10 @@ export const INSPIRATION_STYLES = [
   { id: "cateye", label: { en: "Cat-eye", da: "Cat-eye" } },
   { id: "abstract", label: { en: "Abstract", da: "Abstrakt" } },
   { id: "seasonal", label: { en: "Seasonal", da: "Sæson" } },
+  { id: "short", label: { en: "Short", da: "Kort" } },
+  { id: "medium", label: { en: "Medium", da: "Mellemlang" } },
+  { id: "long", label: { en: "Long", da: "Lang" } },
+  { id: "fringe", label: { en: "Fringe", da: "Pandehår" } },
 ] as const satisfies readonly { id: string; label: Label }[];
 
 export type InspirationStyle = (typeof INSPIRATION_STYLES)[number]["id"];
@@ -42,8 +46,9 @@ export interface InspirationPhoto {
   title: Label;
   alt: Label;
   style: InspirationStyle;
-  shape: InspirationShape;
-  /** CSS object-position, for photos whose nails aren't in the middle of the frame. */
+  /** Nails only. */
+  shape?: InspirationShape;
+  /** CSS object-position, for photos whose subject isn't in the middle of the frame. */
   focus?: string;
   credit: { name: string; url: string };
 }
@@ -310,6 +315,82 @@ export const INSPIRATION_PHOTOS: InspirationPhoto[] = [
     credit: {
       name: "photo koala",
       url: "https://unsplash.com/photos/red-nails-beautifully-displayed-on-a-hand-EXVM7w4b_lo",
+    },
+  }),
+];
+
+/** Cuts, not colours: the studio books a haircut, so nothing here should promise more. */
+export const HAIR_PHOTOS: InspirationPhoto[] = [
+  photo("sleek-bob", 1200, 1800, {
+    title: { en: "Sleek Bob", da: "Glat bob" },
+    alt: {
+      en: "A straight, glossy bob that ends just above the shoulders",
+      da: "En glat, blank bob, der slutter lige over skuldrene",
+    },
+    style: "short",
+    credit: {
+      name: "Dev Asangbam",
+      url: "https://unsplash.com/photos/woman-in-white-shirt-wearing-black-framed-eyeglasses--LCwTy91CWI",
+    },
+  }),
+  photo("soft-bob", 1200, 1800, {
+    title: { en: "Soft Bob", da: "Blød bob" },
+    alt: {
+      en: "A light bob with a soft fringe, seen from the side",
+      da: "En let bob med blødt pandehår, set fra siden",
+    },
+    style: "fringe",
+    credit: {
+      name: "Mathilde Langevin",
+      url: "https://unsplash.com/photos/woman-in-black-turtleneck-shirt-yuahvgxIXjE",
+    },
+  }),
+  photo("curved-bob", 1200, 1620, {
+    title: { en: "Curved Bob", da: "Buet bob" },
+    alt: {
+      en: "A short bob with ends that curl under",
+      da: "En kort bob med spidser, der bøjer indad",
+    },
+    style: "short",
+    credit: {
+      name: "Suhyeon Choi",
+      url: "https://unsplash.com/photos/woman-looking-down-VfOw1B-y_rQ",
+    },
+  }),
+  photo("layered-bob", 1200, 1800, {
+    title: { en: "Layered Bob", da: "Bob i lag" },
+    alt: { en: "A full, layered bob seen from behind", da: "En fyldig bob i lag, set bagfra" },
+    style: "medium",
+    credit: {
+      name: "Dwi Agus Prasetiyo",
+      url: "https://unsplash.com/photos/a-person-looking-at-the-camera-EMeWJb_RuoQ",
+    },
+  }),
+  photo("wavy-lob", 1200, 1600, {
+    title: { en: "Wavy Lob", da: "Bølget lob" },
+    alt: { en: "Shoulder-length hair with loose waves", da: "Skulderlangt hår med løse bølger" },
+    style: "medium",
+    credit: { name: "Crystal Clark", url: "https://unsplash.com/photos/z50YODyJU4c" },
+  }),
+  photo("full-fringe", 1200, 1800, {
+    title: { en: "Full Fringe", da: "Fuldt pandehår" },
+    alt: { en: "Long straight hair with a full fringe", da: "Langt glat hår med fuldt pandehår" },
+    style: "fringe",
+    credit: { name: "Luigi Ritchie", url: "https://unsplash.com/photos/Xbr_bQmf0nA" },
+  }),
+  photo("long-layers", 1200, 1800, {
+    title: { en: "Long Layers", da: "Lange lag" },
+    alt: { en: "Long hair in soft, wavy layers", da: "Langt hår i bløde, bølgede lag" },
+    style: "long",
+    credit: { name: "OmAr Taha", url: "https://unsplash.com/photos/-v4dPq1jZJA" },
+  }),
+  photo("sleek-long", 1200, 2135, {
+    title: { en: "Straight and Sleek", da: "Langt og glat" },
+    alt: { en: "Smooth, straight hair seen from behind", da: "Glat, lige hår set bagfra" },
+    style: "long",
+    credit: {
+      name: "Lu",
+      url: "https://unsplash.com/photos/womans-sleek-brown-bob-haircut-from-behind-TcWwRcf92GY",
     },
   }),
 ];

@@ -1,6 +1,13 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { cn } from "cn";
 
 interface Tab {
@@ -8,6 +15,8 @@ interface Tab {
   id: string;
   label: string;
   content: ReactNode;
+  /** Ids of things inside this tab that a link can point at, so the link opens the right tab. */
+  anchors?: string[];
 }
 
 const listeners = new Set<() => void>();
@@ -20,17 +29,42 @@ function subscribe(onChange: () => void) {
   };
 }
 
-/** Shows one list at a time. Every list is in the page, so search engines still see all prices. */
-export function ServiceTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
+/**
+ * Shows one list at a time. Every list is in the page, so search engines still see all prices.
+ *
+ * `look="pills"` is for many short choices, side by side and sliding sideways on a phone. With
+ * `inAddress={false}` the choice stays out of the address, for a page holding several sets of tabs.
+ */
+export function ServiceTabs({
+  tabs,
+  label,
+  look = "switch",
+  inAddress = true,
+  className,
+}: {
+  tabs: Tab[];
+  label: string;
+  look?: "switch" | "pills";
+  inAddress?: boolean;
+  className?: string;
+}) {
+  const [picked, setPicked] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
-  const hash = useSyncExternalStore(
+  const address = useSyncExternalStore(
     subscribe,
     () => window.location.hash.slice(1),
     () => "",
   );
-  const active = tabs.some((tab) => tab.id === hash) ? hash : tabs[0].id;
+  const hash = inAddress ? address : picked;
+  const active = (tabs.find((tab) => tab.id === hash || tab.anchors?.includes(hash)) ?? tabs[0]).id;
+
+  // The browser can't scroll to something in a tab that was still hidden when the page opened.
+  useEffect(() => {
+    if (inAddress && hash && hash !== active) document.getElementById(hash)?.scrollIntoView();
+  }, [inAddress, hash, active]);
 
   function choose(id: string) {
+    if (!inAddress) return setPicked(id);
     window.history.replaceState(window.history.state, "", `#${id}`);
     listeners.forEach((listener) => listener());
   }
@@ -44,15 +78,21 @@ export function ServiceTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
     (listRef.current?.children[next] as HTMLElement).focus();
   }
 
+  const pills = look === "pills";
+
   return (
-    <div>
+    <div className={className}>
       {tabs.length > 1 && (
         <div
           ref={listRef}
           role="tablist"
           aria-label={label}
           onKeyDown={onKeyDown}
-          className="bg-muted flex rounded-full p-1 sm:w-fit"
+          className={
+            pills
+              ? "snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+              : "bg-muted flex shrink-0 rounded-full p-1 sm:w-fit"
+          }
         >
           {tabs.map((tab) => (
             <button
@@ -65,10 +105,13 @@ export function ServiceTabs({ tabs, label }: { tabs: Tab[]; label: string }) {
               tabIndex={tab.id === active ? 0 : -1}
               onClick={() => choose(tab.id)}
               className={cn(
-                "focus-visible:ring-ring min-h-12 flex-1 rounded-full px-5 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 sm:min-w-48",
+                "focus-visible:ring-ring min-h-12 rounded-full px-5 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3",
+                pills ? "shrink-0" : "flex-1 sm:min-w-40",
                 tab.id === active
                   ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground",
+                  : pills
+                    ? "bg-card hover:text-highlight"
+                    : "text-muted-foreground hover:text-foreground",
               )}
             >
               {tab.label}

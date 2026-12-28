@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore, type PointerEvent } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bookmark, Share2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Share2, X } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
@@ -14,8 +14,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
-import "@/components/designs/designs-3d.css";
 import {
+  HAIR_PHOTOS,
   INSPIRATION_PHOTOS,
   INSPIRATION_STYLES,
   shapeLabel,
@@ -56,24 +56,25 @@ function writeSaved(ids: string[]) {
   listeners.forEach((listener) => listener());
 }
 
-/** Leans a photo towards the pointer, at most 7 degrees each way. */
-function lean(event: PointerEvent<HTMLElement>) {
-  const box = event.currentTarget.getBoundingClientRect();
-  const x = (event.clientX - box.left) / box.width - 0.5;
-  const y = (event.clientY - box.top) / box.height - 0.5;
-  event.currentTarget.style.setProperty("--lean-x", `${(-y * 14).toFixed(1)}deg`);
-  event.currentTarget.style.setProperty("--lean-y", `${(x * 14).toFixed(1)}deg`);
-}
-function straighten(event: PointerEvent<HTMLElement>) {
-  event.currentTarget.style.removeProperty("--lean-x");
-  event.currentTarget.style.removeProperty("--lean-y");
-}
-
 type Labels = Dictionary["inspiration"];
 
-export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale }) {
+export function InspirationGallery({
+  kind,
+  rows = false,
+  t,
+  locale,
+}: {
+  kind: "nails" | "hair";
+  /** Two rows that slide sideways and fill the space given, for the home page. */
+  rows?: boolean;
+  t: Labels;
+  locale: Locale;
+}) {
+  const photos = kind === "hair" ? HAIR_PHOTOS : INSPIRATION_PHOTOS;
   const [filter, setFilter] = useState<string>("all");
   const [open, setOpen] = useState<InspirationPhoto | null>(null);
+
+  const listRef = useRef<HTMLUListElement>(null);
 
   const raw = useSyncExternalStore(subscribe, readSaved, () => EMPTY);
   const saved = useMemo<string[]>(() => {
@@ -85,20 +86,35 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
   }, [raw]);
 
   // Only offer styles that actually have photos.
-  const styles = INSPIRATION_STYLES.filter((style) =>
-    INSPIRATION_PHOTOS.some((p) => p.style === style.id),
-  );
+  const styles = INSPIRATION_STYLES.filter((style) => photos.some((p) => p.style === style.id));
+  const savedHere = photos.filter((p) => saved.includes(p.id));
   const shown =
     filter === "all"
-      ? INSPIRATION_PHOTOS
+      ? photos
       : filter === "saved"
-        ? INSPIRATION_PHOTOS.filter((p) => saved.includes(p.id))
-        : INSPIRATION_PHOTOS.filter((p) => p.style === filter);
+        ? savedHere
+        : photos.filter((p) => p.style === filter);
 
   const meta = (p: InspirationPhoto) =>
-    `${styleLabel(p.style, locale)} · ${shapeLabel(p.shape, locale)}`;
+    [styleLabel(p.style, locale), p.shape && shapeLabel(p.shape, locale)]
+      .filter(Boolean)
+      .join(" · ");
   const bookHref = (p: InspirationPhoto) =>
-    `/book?line=beauty&category=Nails&design=${encodeURIComponent(`${p.title[locale]} (${meta(p)})`)}`;
+    `/book?line=beauty&category=${kind === "hair" ? "Hair" : "Nails"}&design=${encodeURIComponent(`${p.title[locale]} (${meta(p)})`)}`;
+
+  function choose(value: string) {
+    setFilter(value);
+    listRef.current?.scrollTo({ left: 0 });
+  }
+
+  function slide(direction: 1 | -1) {
+    const list = listRef.current;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list?.scrollBy({
+      left: direction * list.clientWidth * 0.9,
+      behavior: still ? "auto" : "smooth",
+    });
+  }
 
   function toggleSave(p: InspirationPhoto) {
     const isSaved = saved.includes(p.id);
@@ -124,49 +140,76 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
   const chips = [
     { value: "all", label: t.all },
     ...styles.map((s) => ({ value: s.id, label: s.label[locale] })),
-    ...(saved.length ? [{ value: "saved", label: `${t.saved} (${saved.length})` }] : []),
+    ...(savedHere.length ? [{ value: "saved", label: `${t.saved} (${savedHere.length})` }] : []),
   ];
 
   return (
-    <div>
-      <div className="snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-        {chips.map((chip) => (
-          <button
-            key={chip.value}
-            type="button"
-            aria-pressed={filter === chip.value}
-            onClick={() => setFilter(chip.value)}
-            className={cn(
-              "min-h-11 shrink-0 rounded-full border px-5 text-base font-medium transition-all duration-300",
-              filter === chip.value
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground",
-            )}
-          >
-            {chip.label}
-          </button>
-        ))}
+    <div className={cn(rows && "looks")}>
+      <div className={cn(rows && "flex items-center justify-between gap-6")}>
+        <div className="snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {chips.map((chip) => (
+            <button
+              key={chip.value}
+              type="button"
+              aria-pressed={filter === chip.value}
+              onClick={() => choose(chip.value)}
+              className={cn(
+                "min-h-11 shrink-0 rounded-full border px-5 text-base font-medium transition-all duration-300",
+                filter === chip.value
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+              )}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+        {rows && shown.length > 8 && (
+          <div className="hidden shrink-0 gap-2 md:flex">
+            {([-1, 1] as const).map((direction) => (
+              <button
+                key={direction}
+                type="button"
+                onClick={() => slide(direction)}
+                aria-label={direction < 0 ? t.earlier : t.later}
+                className="bg-card text-highlight hover:bg-primary hover:text-primary-foreground focus-visible:ring-ring flex size-12 items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-3"
+              >
+                {direction < 0 ? (
+                  <ArrowLeft className="size-5" />
+                ) : (
+                  <ArrowRight className="size-5" />
+                )}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {shown.length === 0 ? (
         <p className="text-muted-foreground py-20 text-center">{t.noneSaved}</p>
       ) : (
-        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4">
+        <ul
+          ref={listRef}
+          className={
+            rows
+              ? "home-looks"
+              : "mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4"
+          }
+        >
           {shown.map((p) => {
             const isSaved = saved.includes(p.id);
             return (
               <li key={p.id} id={p.id} className="scroll-mt-28">
-                <div className="photo-rise">
-                  <div
-                    className="photo-tilt group relative"
-                    onPointerMove={lean}
-                    onPointerLeave={straighten}
-                  >
+                <div className={cn(rows && "flex h-full min-h-0 flex-col")}>
+                  <div className={cn("group relative", rows && "min-h-0 flex-1")}>
                     <button
                       type="button"
                       onClick={() => setOpen(p)}
                       aria-label={`${t.view}: ${p.title[locale]}`}
-                      className="bg-muted focus-visible:ring-ring relative block aspect-[4/5] w-full overflow-hidden rounded-3xl outline-none focus-visible:ring-3 focus-visible:ring-offset-2"
+                      className={cn(
+                        "bg-muted focus-visible:ring-ring relative block w-full overflow-hidden rounded-3xl outline-none focus-visible:ring-3",
+                        rows ? "h-full" : "aspect-[4/5] focus-visible:ring-offset-2",
+                      )}
                     >
                       <Image
                         src={p.src}
@@ -182,43 +225,56 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
                       />
                     </button>
 
-                    <div className="photo-actions absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
-                      <button
-                        type="button"
-                        onClick={() => share(p)}
-                        aria-label={`${t.share}: ${p.title[locale]}`}
-                        className="flex size-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20"
-                      >
-                        <Share2 className="size-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toggleSave(p)}
-                        aria-pressed={isSaved}
-                        aria-label={`${isSaved ? t.unsave : t.save}: ${p.title[locale]}`}
-                        className="flex size-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20"
-                      >
-                        <Bookmark
-                          className={cn(
-                            "size-4 transition-transform duration-300",
-                            isSaved && "scale-110 fill-white",
-                          )}
-                        />
-                      </button>
-                    </div>
+                    {!rows && (
+                      <div className="absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
+                        <button
+                          type="button"
+                          onClick={() => share(p)}
+                          aria-label={`${t.share}: ${p.title[locale]}`}
+                          className="flex size-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20"
+                        >
+                          <Share2 className="size-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleSave(p)}
+                          aria-pressed={isSaved}
+                          aria-label={`${isSaved ? t.unsave : t.save}: ${p.title[locale]}`}
+                          className="flex size-9 items-center justify-center rounded-full text-white transition-colors hover:bg-white/20"
+                        >
+                          <Bookmark
+                            className={cn(
+                              "size-4 transition-transform duration-300",
+                              isSaved && "scale-110 fill-white",
+                            )}
+                          />
+                        </button>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="mt-3 px-0.5">
-                    <h3 className="text-xl sm:text-2xl">{p.title[locale]}</h3>
-                    <p className="text-muted-foreground mt-1">{meta(p)}</p>
-                    <a
-                      href={p.credit.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-foreground mt-1 inline-block text-xs transition-colors"
+                  <div className={cn("px-0.5", rows ? "mt-1.5" : "mt-3")}>
+                    <h3 className={rows ? "truncate text-lg" : "text-xl sm:text-2xl"}>
+                      {p.title[locale]}
+                    </h3>
+                    <p
+                      className={cn(
+                        "text-muted-foreground",
+                        rows ? "truncate leading-snug" : "mt-1",
+                      )}
                     >
-                      {t.photoBy} {p.credit.name}
-                    </a>
+                      {meta(p)}
+                    </p>
+                    {!rows && (
+                      <a
+                        href={p.credit.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground mt-1 inline-block text-xs transition-colors"
+                      >
+                        {t.photoBy} {p.credit.name}
+                      </a>
+                    )}
                   </div>
                 </div>
               </li>
@@ -227,7 +283,11 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
         </ul>
       )}
 
-      <p className="text-muted-foreground mt-12 text-sm">{t.creditNote}</p>
+      {!rows && (
+        <p className="text-muted-foreground mt-12 text-sm">
+          {kind === "hair" ? t.hairCreditNote : t.creditNote}
+        </p>
+      )}
 
       {/* Larger view with booking. The shared Dialog traps focus and returns it on close. */}
       <Dialog open={!!open} onOpenChange={(next) => !next && setOpen(null)}>
@@ -267,12 +327,16 @@ export function InspirationGallery({ t, locale }: { t: Labels; locale: Locale })
                     <dt className="text-muted-foreground text-sm">{t.style}</dt>
                     <dd className="mt-0.5 font-medium">{styleLabel(open.style, locale)}</dd>
                   </div>
-                  <div>
-                    <dt className="text-muted-foreground text-sm">{t.shape}</dt>
-                    <dd className="mt-0.5 font-medium">{shapeLabel(open.shape, locale)}</dd>
-                  </div>
+                  {open.shape && (
+                    <div>
+                      <dt className="text-muted-foreground text-sm">{t.shape}</dt>
+                      <dd className="mt-0.5 font-medium">{shapeLabel(open.shape, locale)}</dd>
+                    </div>
+                  )}
                 </dl>
-                <p className="text-muted-foreground mt-4 text-sm leading-relaxed">{t.recreate}</p>
+                <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
+                  {kind === "hair" ? t.hairRecreate : t.recreate}
+                </p>
                 <div className="mt-auto flex flex-col gap-2.5 pt-6">
                   <Button asChild className="h-12 text-base">
                     <Link href={bookHref(open)}>
