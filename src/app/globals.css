@@ -168,6 +168,21 @@
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
   }
+  /* The hand on everything that can be clicked: browsers only show it on links. */
+  :is(
+    button,
+    summary,
+    select,
+    [role="button"],
+    [role="tab"],
+    [role="switch"],
+    [role="radio"],
+    [role="checkbox"],
+    input:is([type="checkbox"], [type="radio"], [type="submit"], [type="file"]),
+    label:has(input:is([type="checkbox"], [type="radio"], [type="file"]))
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
   /* Navigation chrome shouldn't feel like selectable web text on a phone. */
   header,
   nav {

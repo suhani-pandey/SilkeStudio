@@ -68,7 +68,8 @@ export function NotificationBell({
   }
 
   return (
-    <DropdownMenu>
+    // Not modal, so the page behind keeps scrolling and nothing on it moves.
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
@@ -78,19 +79,21 @@ export function NotificationBell({
         >
           <Bell className="size-5" />
           {unreadCount > 0 && (
-            <Badge className="absolute -top-1 -right-1 h-5 min-w-5 justify-center rounded-full px-1 text-xs">
+            <Badge className="absolute top-0.5 right-0.5 h-4.5 min-w-4.5 justify-center rounded-full px-1 text-[0.6875rem] leading-none tabular-nums">
               {unreadCount > 9 ? "9+" : unreadCount}
             </Badge>
           )}
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-80">
+      <DropdownMenuContent align="end" className="w-88 max-w-[calc(100vw-2rem)] p-2" sideOffset={8}>
         {/* Base UI requires a label to live inside its group. */}
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+          <DropdownMenuLabel className="text-foreground text-base font-medium">
+            Notifications
+          </DropdownMenuLabel>
           <DropdownMenuSeparator />
           {notifications.length === 0 && (
-            <p className="text-muted-foreground px-2 py-4 text-center text-sm">
+            <p className="text-muted-foreground px-2 py-6 text-center text-base">
               No notifications yet.
             </p>
           )}
@@ -99,16 +102,17 @@ export function NotificationBell({
               <DropdownMenuItem
                 key={n.id}
                 className={cn(
-                  "flex flex-col items-start gap-0.5 py-2 whitespace-normal",
-                  !n.is_read && "bg-accent/60",
+                  "relative flex flex-col items-start gap-1 rounded-lg py-2.5 pr-3 pl-6 whitespace-normal",
+                  !n.is_read &&
+                    "before:bg-highlight before:absolute before:top-4.5 before:left-2 before:size-2 before:rounded-full",
                 )}
-                onSelect={(e) => {
-                  e.preventDefault();
+                closeOnClick={false}
+                onClick={() => {
                   if (!n.is_read) handleMarkRead(n.id);
                 }}
               >
-                <span className="text-sm leading-snug">{n.message}</span>
-                <span className="text-muted-foreground text-xs">
+                <span className="text-base leading-snug">{n.message}</span>
+                <span className="text-muted-foreground text-sm">
                   {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
                 </span>
               </DropdownMenuItem>

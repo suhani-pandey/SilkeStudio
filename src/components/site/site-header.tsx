@@ -54,7 +54,8 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ThemeToggle label={t.nav.theme} />
+          {/* At the far end on wide screens: next to the bell, the two were easily mixed up. */}
+          <ThemeToggle label={t.nav.theme} className="md:order-last" />
           {user ? (
             <>
               <Suspense fallback={<CustomerBellFallback />}>
