@@ -257,14 +257,7 @@ export function InspirationGallery({
                     <h3 className={rows ? "truncate text-lg" : "text-xl sm:text-2xl"}>
                       {p.title[locale]}
                     </h3>
-                    <p
-                      className={cn(
-                        "text-muted-foreground",
-                        rows ? "truncate leading-snug" : "mt-1",
-                      )}
-                    >
-                      {meta(p)}
-                    </p>
+                    {!rows && <p className="text-muted-foreground mt-1">{meta(p)}</p>}
                     {!rows && (
                       <a
                         href={p.credit.url}

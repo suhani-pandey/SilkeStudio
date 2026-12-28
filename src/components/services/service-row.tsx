@@ -13,10 +13,13 @@ export function ServiceRow({
   service,
   locale,
   bookLabel,
+  brief = false,
 }: {
   service: Service;
   locale: Locale;
   bookLabel: string;
+  /** Leaves out what's included, for the short list on the home page. */
+  brief?: boolean;
 }) {
   // What's included says more than the description, so the description only stands in for it.
   const includes = serviceIncludes(service.name, locale)
@@ -26,7 +29,9 @@ export function ServiceRow({
     <li>
       <Link href={`/book?service=${service.id}`} className="service-row">
         <span className="service-name">{serviceName(service, locale)}</span>
-        <span className="service-incl">{includes || serviceDescription(service, locale)}</span>
+        {!brief && (
+          <span className="service-incl">{includes || serviceDescription(service, locale)}</span>
+        )}
         <span className="service-price">{formatPrice(service.price)}</span>
         <span className="service-time">{formatDuration(service.duration_minutes)}</span>
         <span className="service-book">{bookLabel}</span>

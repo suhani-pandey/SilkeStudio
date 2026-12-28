@@ -14,13 +14,11 @@ import { Button } from "@/components/ui/button";
 export function MapEmbed({
   src,
   title,
-  address,
   mapsUrl,
   t,
 }: {
   src: string;
   title: string;
-  address: string;
   mapsUrl: string;
   t: { show: string; notice: string; open: string };
 }) {
@@ -42,7 +40,6 @@ export function MapEmbed({
       <div className="bg-accent hidden size-14 items-center justify-center rounded-full sm:flex">
         <MapPin className="text-highlight size-6" />
       </div>
-      <p className="font-medium">{address}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button onClick={() => setLoaded(true)} className="h-11 px-4 sm:px-6">
           {t.show}

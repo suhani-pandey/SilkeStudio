@@ -28,7 +28,8 @@ const en = {
     imageAlt: "A hand with painted nails resting on folds of silk",
   },
   home: {
-    priceHint: "Every price is upfront. Tap a service to book it.",
+    intro: "Beauty and clothing alterations in Høje Taastrup",
+    quick: "Book in a minute",
     allDesigns: "See all designs",
   },
   trust: {
@@ -426,7 +427,8 @@ const da: Dictionary = {
     imageAlt: "En hånd med lakerede negle, der hviler på folder af silke",
   },
   home: {
-    priceHint: "Alle priser er faste. Tryk på en behandling for at booke.",
+    intro: "Skønhed og tøjændringer i Høje Taastrup",
+    quick: "Book på et minut",
     allDesigns: "Se alle designs",
   },
   trust: {

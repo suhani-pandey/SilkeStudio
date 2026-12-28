@@ -67,10 +67,13 @@
   padding-block: clamp(0.25rem, 1.4vh, 1rem) 0;
   text-align: center;
 }
+/* Tall enough that the buttons land around the middle of the screen, with the arches below. */
 .home-hero-text {
   display: grid;
+  align-content: center;
   justify-items: center;
-  gap: clamp(0.5rem, 1.6vh, 1rem);
+  gap: clamp(0.9rem, 2.8vh, 1.75rem);
+  min-height: calc(var(--screen) * 0.57);
   max-width: 69rem;
   margin-inline: auto;
   padding-inline: var(--home-side);
@@ -132,10 +135,6 @@
   margin: 0.1rem 0 0.25rem;
   font-size: 1.7rem;
 }
-.home-picks .home-pick-desc {
-  min-height: 2lh;
-  color: var(--muted-foreground);
-}
 
 /* ---------------- Prices ---------------- */
 .home-prices {
@@ -166,8 +165,14 @@
   font-size: 2.2rem;
 }
 .home-price-panel .service-row {
-  padding-block: clamp(0.45rem, 1.55vh, 1.1rem);
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "name price book" "time price book";
+  align-items: center;
   row-gap: 0;
+  padding-block: clamp(0.5rem, 1.7vh, 1.25rem);
+}
+.home-price-panel .service-time {
+  text-align: left;
 }
 .home-price-panel li:last-child .service-row {
   border-bottom-color: transparent;
@@ -343,6 +348,8 @@
     clip-path: inset(50%);
   }
   .home-price-panel .service-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name price" "time price";
     padding-block: 0.75rem;
   }
   .home-looks {

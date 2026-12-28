@@ -21,12 +21,7 @@ import { ANONYMOUS_AUTHOR } from "@/lib/review-limits";
 import { galleryImages } from "@/lib/gallery";
 import { LocalBusinessSchema } from "@/components/site/local-business-schema";
 import { getLocale, getT } from "@/lib/i18n/server";
-import {
-  categoryLabel,
-  categoryLabelFor,
-  serviceDescription,
-  serviceName,
-} from "@/lib/service-locale";
+import { categoryLabel, categoryLabelFor, serviceName } from "@/lib/service-locale";
 import { getPopularServices } from "@/lib/popular-services";
 import type { Service } from "@/lib/database.types";
 import { cn } from "cn";
@@ -79,31 +74,21 @@ export default async function HomePage() {
       {/* ---------------- Opening ---------------- */}
       <section className="home-screen home-hero">
         <div className="home-hero-text">
-          <p className="text-highlight text-lg font-medium">{t.hero.welcome}</p>
           <h1>{t.hero.title}</h1>
-          <p className="max-w-[43rem] sm:text-lg">{t.hero.body}</p>
-          <div className="flex w-full flex-wrap justify-center gap-3">
-            <Button asChild size="lg" className="h-12 flex-1 px-6 text-base sm:flex-none">
+          <p className="text-lg text-balance sm:text-xl">{t.home.intro}</p>
+          <div className="flex w-full flex-wrap justify-center gap-3 sm:gap-4">
+            <Button asChild size="lg" className="h-13 flex-1 px-8 text-lg sm:flex-none">
               <Link href="/book">{t.hero.bookCta}</Link>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="border-foreground h-12 flex-1 bg-transparent px-6 text-base sm:flex-none"
+              className="border-foreground h-13 flex-1 bg-transparent px-8 text-lg sm:flex-none"
             >
               <Link href="/services">{t.hero.priceCta}</Link>
             </Button>
           </div>
-          <p>
-            {t.hero.call}{" "}
-            <a
-              href={businessInfo.phoneHref}
-              className="text-highlight inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-            >
-              {businessInfo.phone}
-            </a>
-          </p>
         </div>
         <div className="home-arches home-fill" aria-hidden>
           {ARCHES.map((src) => (
@@ -120,9 +105,17 @@ export default async function HomePage() {
           ))}
         </div>
         <ul className="home-facts">
-          <li>{t.trust.one}</li>
+          <li>{t.home.quick}</li>
           <li>{t.trust.two}</li>
-          <li>{t.trust.three}</li>
+          <li>
+            {t.hero.call}{" "}
+            <a
+              href={businessInfo.phoneHref}
+              className="-my-2.5 inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              {businessInfo.phone}
+            </a>
+          </li>
         </ul>
       </section>
 
@@ -136,7 +129,6 @@ export default async function HomePage() {
             <h2>
               {popular.basis === "bookings" ? t.popular.titleBookings : t.popular.titleCurated}
             </h2>
-            <p>{t.popular.body}</p>
           </div>
           <ol className="home-picks home-fill">
             {popular.services.map((service) => {
@@ -156,7 +148,6 @@ export default async function HomePage() {
                     </div>
                     <p className="text-muted-foreground">{categoryLabel(service, locale)}</p>
                     <h3>{serviceName(service, locale)}</h3>
-                    <p className="home-pick-desc">{serviceDescription(service, locale)}</p>
                     <p className="mt-1">
                       <strong className="font-semibold">{formatPrice(service.price)}</strong>{" "}
                       {formatDuration(service.duration_minutes)}
@@ -177,7 +168,6 @@ export default async function HomePage() {
         <section id="prices" className="home-screen home-blush">
           <div className="home-head">
             <h2>{t.servicesPage.title}</h2>
-            <p>{t.home.priceHint}</p>
           </div>
           <ServiceTabs
             className="home-prices home-fill"
@@ -218,6 +208,7 @@ export default async function HomePage() {
                             service={service}
                             locale={locale}
                             bookLabel={t.servicesPage.book}
+                            brief
                           />
                         ))}
                       </ul>
@@ -258,17 +249,14 @@ export default async function HomePage() {
         <section className="home-screen">
           <div className="home-head">
             <h2>{t.gallery.title}</h2>
-            <p>
-              {t.gallery.tiktokNote}{" "}
-              <a
-                href={socialLinks.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-highlight inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-              >
-                {t.gallery.tiktok}
-              </a>
-            </p>
+            <a
+              href={socialLinks.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-highlight inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+            >
+              {t.gallery.tiktok}
+            </a>
           </div>
           <GalleryGrid
             images={galleryImages}
@@ -413,7 +401,6 @@ export default async function HomePage() {
             <MapEmbed
               src={mapEmbedSrc}
               title={t.visit.mapTitle}
-              address={`${businessInfo.address.line1}, ${businessInfo.address.line2}`}
               mapsUrl={mapLinkUrl}
               t={{ show: t.visit.showMap, notice: t.visit.mapNotice, open: t.visit.openMaps }}
             />
@@ -423,7 +410,6 @@ export default async function HomePage() {
 
       {/* ---------------- Closing ---------------- */}
       <section className="home-screen home-blush home-closing">
-        <p className="text-highlight text-lg font-medium">{t.closing.script}</p>
         <h2>{t.closing.title}</h2>
         <Button asChild size="lg" className="h-12 px-8 text-base">
           <Link href="/book">{t.closing.cta}</Link>
