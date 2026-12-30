@@ -20,9 +20,9 @@ export default async function DesignsPage() {
 
   return (
     <div>
-      <section className="page">
+      <section className="page designs-page">
         <h1 className="page-title">{t.inspiration.title}</h1>
-        <div className="mt-8">
+        <div className="page-tabs">
           <ServiceTabs
             label={t.inspiration.title}
             tabs={[

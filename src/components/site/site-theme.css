@@ -139,6 +139,60 @@ main.site :is(h1, h2, h3) {
   line-height: 1.45;
 }
 
+/* A pair of underlined words that switches between two lists. */
+.tabs-line {
+  display: flex;
+  gap: 1.5rem;
+}
+.tabs-line button {
+  min-width: 2.75rem;
+  min-height: 2.875rem;
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+  outline-offset: 4px;
+  transition:
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.tabs-line :is([aria-selected="true"], [aria-pressed="true"]) {
+  box-shadow: inset 0 -1.5px currentColor;
+  color: var(--foreground);
+}
+@media (min-width: 900px) {
+  .tabs-line button {
+    font-size: 1.25rem;
+  }
+}
+.page-tabs {
+  margin-top: 1.75rem;
+}
+
+/* A row of words to choose from. On a phone it stays under the header while the list scrolls. */
+.word-strip {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+.word {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.875rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  transition: color 0.2s;
+}
+.word:hover,
+.word-on {
+  color: var(--foreground);
+}
+.word-on {
+  box-shadow: inset 0 -1.5px currentColor;
+}
+
 /* One line of the price list: name and what's included, then price and time, then Book. */
 .service-row {
   display: grid;
@@ -215,21 +269,45 @@ li:last-child > .service-row {
   }
 }
 
-/* One kind of service on the services page: its photo beside its price list. */
-.service-group {
-  display: grid;
-  gap: 1.75rem;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
-}
-.service-group + .service-group {
-  border-top: 1px solid var(--border);
-}
+/* One kind of service on the services page: its name, then its price list beside it. */
 @media (min-width: 900px) {
-  .service-group {
-    grid-template-columns: 5fr 8fr;
-    gap: clamp(2.5rem, 6vw, 5.5rem);
-    align-items: center;
+  .category-strip {
+    display: none;
   }
+  .service-group {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    column-gap: 2rem;
+    padding-block: 2rem;
+  }
+  .service-group + .service-group {
+    border-top: 1px solid var(--border);
+  }
+  .service-group h2 {
+    padding-top: 1rem;
+    font-size: 2.25rem;
+  }
+}
+
+/* The three steps of booking: a line that fills up. */
+.book-steps {
+  display: grid;
+  max-width: 44rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.375rem;
+  margin-bottom: 2.25rem;
+}
+.book-steps li {
+  border-top: 3px solid var(--border);
+  padding-top: 0.6rem;
+  color: var(--muted-foreground);
+}
+.book-steps .book-step-on {
+  border-color: var(--primary);
+}
+.book-steps [aria-current] {
+  color: var(--foreground);
+  font-weight: 500;
 }
 
 /* On a phone the "add to home screen" box would sit on top of the bar with the price and the next
@@ -240,4 +318,148 @@ li:last-child > .service-row {
 /* The introduction has done its job after the first step. */
 .page:has([data-booking-step="2"], [data-booking-step="3"]) .booking-intro {
   display: none;
+}
+
+/* ---------------- Phones: services, designs and booking ----------------
+   Photos from edge to edge, plain lists with large targets, and the choices
+   within reach under the header, as on the home page. */
+@media (max-width: 899px) {
+  .page {
+    padding-block: 1.25rem 3rem;
+  }
+  .page-title {
+    font-size: 2.5rem;
+  }
+  .services-page .page-intro,
+  .designs-page .page-intro,
+  .page-note.page-note {
+    display: none;
+  }
+  .page-tabs {
+    margin-top: 0.5rem;
+  }
+  .word-strip {
+    position: sticky;
+    top: calc(var(--home-header) - 1px);
+    z-index: 20;
+    flex-wrap: nowrap;
+    column-gap: 1.5rem;
+    margin: 0.75rem calc(var(--home-side) * -1) 0;
+    border-block: 1px solid var(--border);
+    background: var(--background);
+    padding-inline: var(--home-side);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  /* Services: short rows, so a whole list fits on one screen. */
+  .service-group {
+    scroll-margin-top: calc(var(--home-header) + 2.875rem);
+    padding-top: 1.5rem;
+  }
+  .service-group h2 {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 639px) {
+  .service-row {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "name name book" "price time book";
+    align-items: baseline;
+    column-gap: 0.75rem;
+    row-gap: 0.1rem;
+    padding-block: 0.6rem;
+  }
+  .service-incl {
+    display: none;
+  }
+  .service-name {
+    font-size: 1.125rem;
+  }
+  .service-price {
+    font-size: 1rem;
+  }
+  .service-time {
+    text-align: left;
+  }
+  .service-book {
+    align-self: center;
+    margin: 0 0 0 0.25rem;
+    border: 1px solid var(--highlight);
+    padding: 0.6rem 1.1rem;
+  }
+}
+@media (max-width: 767px) {
+  /* Designs: a wall of photos; the words, saving and sharing are in the large view. */
+  .look-grid.look-grid {
+    gap: 3px;
+    margin: 3px calc(var(--home-side) * -1) 0;
+  }
+  .look-grid :is(.look-words, .look-actions) {
+    display: none;
+  }
+  .look-grid > li:nth-child(5n + 1),
+  .look-grid > li:nth-child(5n + 2):last-child,
+  .look-grid > li:nth-child(5n + 4):last-child {
+    grid-column: span 2;
+  }
+  .look-grid > li:nth-child(5n + 1) button {
+    aspect-ratio: 1;
+  }
+  .look-view.look-view {
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    grid-template-rows: minmax(15rem, 1fr) auto;
+    translate: none;
+  }
+  .look-view-photo {
+    aspect-ratio: auto;
+  }
+  .look-view .look-facts {
+    display: none;
+  }
+
+  /* Booking: a plain list to tick, not a stack of cards. */
+  .book-head {
+    margin-bottom: 1.25rem;
+  }
+  .book-page .page-title {
+    font-size: min(2.25rem, 8.6vw);
+  }
+  .book-page .booking-intro {
+    display: none;
+  }
+  .book-page:has([data-booking-step="2"], [data-booking-step="3"]) .book-head {
+    display: none;
+  }
+  .book-steps {
+    margin-bottom: 1.5rem;
+    font-size: 0.9375rem;
+  }
+  .pick-list.pick-list {
+    gap: 0;
+    margin: 0.5rem calc(var(--home-side) * -1) 0;
+    border-top: 1px solid var(--border);
+  }
+  .pick.pick {
+    min-height: 4.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: none;
+    box-shadow: none;
+    padding: 0.85rem var(--home-side);
+  }
+  .pick[aria-pressed="true"] {
+    background: var(--selected);
+  }
+  .pick .pick-box {
+    order: 1;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
 }

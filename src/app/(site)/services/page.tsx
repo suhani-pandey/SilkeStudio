@@ -1,9 +1,8 @@
-import Image from "next/image";
 import type { Metadata } from "next";
+import { CategoryStrip } from "@/components/services/category-strip";
 import { ServiceRow } from "@/components/services/service-row";
 import { ServiceTabs } from "@/components/services/service-tabs";
 import { getActiveServices } from "@/lib/actions/booking";
-import { categoryBanner } from "@/lib/category-images";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { categoryLabelFor } from "@/lib/service-locale";
 import type { Service, ServiceLine } from "@/lib/database.types";
@@ -16,6 +15,13 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: "/services" },
   };
 }
+
+/** The part after # that jumps to a category, as in /services#sari-occasion. */
+const anchor = (category: string) =>
+  category
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/g, "");
 
 export default async function ServicesPage() {
   const [services, t, locale] = await Promise.all([getActiveServices(), getT(), getLocale()]);
@@ -44,53 +50,49 @@ export default async function ServicesPage() {
     .filter((group) => group.categories.length > 0);
 
   return (
-    <div className="page">
+    <div className="page services-page">
       <h1 className="page-title">{t.servicesPage.title}</h1>
       <p className="page-intro">{t.servicesPage.intro}</p>
 
       {groupedByLine.length === 0 ? (
         <p className="text-muted-foreground mt-10 text-lg">{t.servicesPage.empty}</p>
       ) : (
-        <div className="mt-8">
+        <div className="page-tabs">
           <ServiceTabs
             label={t.servicesPage.title}
             tabs={groupedByLine.map((group) => ({
               id: group.line,
               label: group.heading,
+              anchors: group.categories.map(([category]) => anchor(category)),
               content: (
-                <div className="mt-2">
+                <div>
+                  {group.categories.length > 1 && (
+                    <CategoryStrip
+                      label={group.heading}
+                      items={group.categories.map(([category]) => ({
+                        id: anchor(category),
+                        label: categoryLabelFor(services, category, locale),
+                      }))}
+                    />
+                  )}
                   {group.line === "tailoring" && (
-                    <p className="text-muted-foreground mt-5 max-w-[42em] text-lg">
+                    <p className="page-note text-muted-foreground mt-5 max-w-[42em] text-lg">
                       {t.servicesPage.tailoringBlurb}
                     </p>
                   )}
                   {group.categories.map(([category, items]) => (
-                    <section key={category} className="service-group">
-                      <div className="bg-muted relative aspect-[3/2] overflow-hidden rounded-3xl min-[900px]:aspect-auto min-[900px]:h-full min-[900px]:max-h-[36rem] min-[900px]:min-h-80">
-                        <Image
-                          src={categoryBanner(category).src}
-                          alt=""
-                          fill
-                          sizes="(max-width: 899px) 100vw, 60vw"
-                          className="object-cover"
-                          style={{ objectPosition: categoryBanner(category).focus }}
-                        />
-                      </div>
-                      <div>
-                        <h2 className="mb-2 text-4xl">
-                          {categoryLabelFor(services, category, locale)}
-                        </h2>
-                        <ul>
-                          {items.map((service) => (
-                            <ServiceRow
-                              key={service.id}
-                              service={service}
-                              locale={locale}
-                              bookLabel={t.servicesPage.book}
-                            />
-                          ))}
-                        </ul>
-                      </div>
+                    <section key={category} id={anchor(category)} className="service-group">
+                      <h2>{categoryLabelFor(services, category, locale)}</h2>
+                      <ul>
+                        {items.map((service) => (
+                          <ServiceRow
+                            key={service.id}
+                            service={service}
+                            locale={locale}
+                            bookLabel={t.servicesPage.book}
+                          />
+                        ))}
+                      </ul>
                     </section>
                   ))}
                 </div>

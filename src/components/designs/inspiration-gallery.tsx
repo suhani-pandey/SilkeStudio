@@ -130,19 +130,14 @@ export function InspirationGallery({
   return (
     <div>
       {!wall && (
-        <div className="snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+        <div className="word-strip">
           {chips.map((chip) => (
             <button
               key={chip.value}
               type="button"
               aria-pressed={filter === chip.value}
               onClick={() => setFilter(chip.value)}
-              className={cn(
-                "min-h-11 shrink-0 rounded-full border px-5 text-base font-medium transition-all duration-300",
-                filter === chip.value
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground",
-              )}
+              className={cn("word", filter === chip.value && "word-on")}
             >
               {chip.label}
             </button>
@@ -157,7 +152,7 @@ export function InspirationGallery({
           className={
             wall
               ? "home-wall"
-              : "mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4"
+              : "look-grid mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4"
           }
         >
           {shown.map((p) => {
@@ -179,7 +174,7 @@ export function InspirationGallery({
                         src={p.src}
                         alt={p.alt[locale]}
                         fill
-                        sizes="(max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 290px"
+                        sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 290px"
                         className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
                         style={{ objectPosition: p.focus ?? "50% 50%" }}
                       />
@@ -190,7 +185,7 @@ export function InspirationGallery({
                     </button>
 
                     {!wall && (
-                      <div className="absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
+                      <div className="look-actions absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
                         <button
                           type="button"
                           onClick={() => share(p)}
@@ -218,7 +213,7 @@ export function InspirationGallery({
                   </div>
 
                   {!wall && (
-                    <div className="mt-3 px-0.5">
+                    <div className="look-words mt-3 px-0.5">
                       <h3 className="text-xl sm:text-2xl">{p.title[locale]}</h3>
                       <p className="text-muted-foreground mt-1">{meta(p)}</p>
                       <a
@@ -248,11 +243,11 @@ export function InspirationGallery({
       <Dialog open={!!open} onOpenChange={(next) => !next && setOpen(null)}>
         <DialogContent
           showCloseButton={false}
-          className="max-h-[calc(100svh-2rem)] gap-0 overflow-x-hidden overflow-y-auto p-0 sm:max-w-3xl md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
+          className="look-view max-h-[calc(100svh-2rem)] gap-0 overflow-x-hidden overflow-y-auto p-0 sm:max-w-3xl md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]"
         >
           {open && (
             <>
-              <div className="bg-muted relative aspect-square md:aspect-auto md:min-h-[32rem]">
+              <div className="look-view-photo bg-muted relative aspect-square md:aspect-auto md:min-h-[32rem]">
                 <Image
                   src={open.src}
                   alt={open.alt[locale]}
@@ -277,7 +272,7 @@ export function InspirationGallery({
                 <DialogDescription className="text-muted-foreground mt-3 text-base leading-relaxed">
                   {open.alt[locale]}.
                 </DialogDescription>
-                <dl className="mt-6 grid grid-cols-2 gap-4 border-y py-4 text-base">
+                <dl className="look-facts mt-6 grid grid-cols-2 gap-4 border-y py-4 text-base">
                   <div>
                     <dt className="text-muted-foreground text-sm">{t.style}</dt>
                     <dd className="mt-0.5 font-medium">{styleLabel(open.style, locale)}</dd>
@@ -299,15 +294,29 @@ export function InspirationGallery({
                       <ArrowRight className="size-4" />
                     </Link>
                   </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="h-12 text-base"
-                    onClick={() => toggleSave(open)}
-                  >
-                    <Bookmark className={cn("size-4", saved.includes(open.id) && "fill-current")} />
-                    {saved.includes(open.id) ? t.unsave : t.save}
-                  </Button>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-12 text-base"
+                      aria-pressed={saved.includes(open.id)}
+                      onClick={() => toggleSave(open)}
+                    >
+                      <Bookmark
+                        className={cn("size-4", saved.includes(open.id) && "fill-current")}
+                      />
+                      {saved.includes(open.id) ? t.saved : t.save}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="h-12 text-base"
+                      onClick={() => share(open)}
+                    >
+                      <Share2 className="size-4" />
+                      {t.share}
+                    </Button>
+                  </div>
                 </div>
               </div>
               <DialogClose

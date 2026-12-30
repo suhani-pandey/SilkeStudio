@@ -51,9 +51,9 @@ export default async function BookPage({
     : undefined;
 
   return (
-    <div className="page">
+    <div className="page book-page">
       <div>
-        <div className="mb-8 sm:mb-10">
+        <div className="book-head mb-8 sm:mb-10">
           <h1 className="page-title max-w-none">{t.booking.title}</h1>
           <p className="booking-intro page-intro max-w-none">
             {t.booking.body} {t.hero.call}{" "}

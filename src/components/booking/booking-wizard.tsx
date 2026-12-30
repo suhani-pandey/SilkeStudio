@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { format, isSameDay } from "date-fns";
 import { formatSalon } from "@/lib/salon-time";
@@ -82,6 +82,14 @@ export function BookingWizard({
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [emailTouched, setEmailTouched] = useState(false);
   const [turnstileReset, setTurnstileReset] = useState(0);
+
+  // Each step starts at its own top, not wherever the last button was.
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [step]);
 
   const days = useMemo(() => nextBookableDays(BOOKING_WINDOW_DAYS), []);
 
@@ -231,57 +239,31 @@ export function BookingWizard({
   return (
     <div data-booking-step={step} className="min-w-0 pb-24">
       {/* Stepper */}
-      <ol className="mb-8 flex items-center gap-2 sm:gap-4">
-        {steps.map(({ id, label }, i) => (
-          <li key={id} className="flex items-center gap-2 sm:gap-4">
-            <div className="flex items-center gap-2.5">
-              <span
-                className={cn(
-                  "flex size-9 shrink-0 items-center justify-center rounded-full border text-base font-medium",
-                  step === id && "border-primary bg-primary text-primary-foreground",
-                  step > id && "border-highlight text-highlight",
-                  step < id && "text-muted-foreground border-border",
-                )}
-              >
-                {step > id ? <Check className="size-3.5" /> : id}
-              </span>
-              <span
-                className={cn(
-                  "text-base font-medium sm:inline",
-                  step === id ? "text-foreground" : "text-muted-foreground hidden",
-                )}
-              >
-                {label}
-              </span>
-            </div>
-            {i < steps.length - 1 && <span className="bg-border h-px w-5 sm:w-8" />}
+      <ol className="book-steps">
+        {steps.map(({ id, label }) => (
+          <li
+            key={id}
+            aria-current={step === id ? "step" : undefined}
+            className={cn(step >= id && "book-step-on")}
+          >
+            {label}
           </li>
         ))}
       </ol>
 
       {/* Step 1 — services */}
       {step === 1 && (
-        <div className="space-y-12">
+        <div className="space-y-9 md:space-y-12">
           {/* Two halves of the business. A single visit belongs to one or the other, so switching
               here starts the basket over rather than quietly mixing hair with hemming. */}
           {hasTailoring && (
-            <div
-              className="bg-muted flex rounded-full p-1 sm:max-w-md"
-              role="group"
-              aria-label={t.lineLabel}
-            >
+            <div className="tabs-line" role="group" aria-label={t.lineLabel}>
               {(["beauty", "tailoring"] as const).map((value) => (
                 <button
                   key={value}
                   type="button"
                   aria-pressed={line === value}
                   onClick={() => switchLine(value)}
-                  className={cn(
-                    "flex-1 rounded-full px-4 py-3 text-base font-medium transition-colors",
-                    line === value
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
                 >
                   {value === "beauty" ? t.lineBeauty : t.lineTailoring}
                 </button>
@@ -332,7 +314,7 @@ export function BookingWizard({
             </div>
           )}
 
-          <div className="grid gap-x-4 gap-y-12 lg:grid-cols-3">
+          <div className="grid gap-x-4 gap-y-9 md:gap-y-12 lg:grid-cols-3">
             {Object.entries(grouped).map(([category, items]) => (
               <div
                 key={category}
@@ -344,7 +326,7 @@ export function BookingWizard({
                 <h2 className="text-3xl">{categoryLabelFor(services, category, locale)}</h2>
                 <div
                   className={cn(
-                    "mt-5 grid gap-3 sm:gap-4",
+                    "pick-list mt-5 grid gap-3 sm:gap-4",
                     items.length > 1 && "sm:grid-cols-2",
                     items.length > 2 && "lg:grid-cols-3",
                   )}
@@ -358,7 +340,7 @@ export function BookingWizard({
                         aria-pressed={checked}
                         onClick={() => toggleService(service.id)}
                         className={cn(
-                          "surface flex w-full items-center gap-4 rounded-2xl border-2 p-5 text-left transition-colors active:scale-[0.99] sm:p-6",
+                          "pick surface flex w-full items-center gap-4 rounded-2xl border-2 p-5 text-left transition-colors active:scale-[0.99] sm:p-6",
                           checked
                             ? "surface-selected border-transparent"
                             : "hover:border-foreground/25 border-transparent",
@@ -366,7 +348,7 @@ export function BookingWizard({
                       >
                         <span
                           className={cn(
-                            "flex size-6 shrink-0 items-center justify-center rounded-[6px] border",
+                            "pick-box flex size-6 shrink-0 items-center justify-center border",
                             checked
                               ? "border-primary bg-primary text-primary-foreground"
                               : "border-input",
@@ -446,7 +428,7 @@ export function BookingWizard({
                   type="button"
                   onClick={() => setSelectedSlotISO(iso)}
                   className={cn(
-                    "min-h-12 rounded-full border text-base font-medium tabular-nums transition-colors",
+                    "min-h-13 border text-base font-medium tabular-nums transition-colors",
                     selectedSlotISO === iso
                       ? "border-primary bg-primary text-primary-foreground"
                       : "bg-card hover:border-foreground/25 border-transparent",

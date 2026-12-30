@@ -160,7 +160,6 @@ export default async function HomePage() {
         <h2>{t.nav.designs}</h2>
         <ServiceTabs
           className="contents"
-          look="line"
           inAddress={false}
           label={t.nav.designs}
           tabs={(["nails", "hair"] as const).map((kind) => ({

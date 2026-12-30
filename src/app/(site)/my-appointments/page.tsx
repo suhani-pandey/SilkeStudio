@@ -31,7 +31,7 @@ export default async function MyAppointmentsPage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <div className="mx-auto max-w-2xl px-(--home-side) py-8 sm:px-6 sm:py-16">
       <div className="flex items-center justify-between">
         <div>
           <p className="eyebrow">{t.myAppointments.eyebrow}</p>

@@ -8,7 +8,6 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { cn } from "cn";
 
 interface Tab {
   /** Also the part after # in the address, so /services#tailoring opens on that tab. */
@@ -32,19 +31,16 @@ function subscribe(onChange: () => void) {
 /**
  * Shows one list at a time. Every list is in the page, so search engines still see all prices.
  *
- * `look="line"` is a quiet pair of underlined words. With
- * `inAddress={false}` the choice stays out of the address, for a page holding several sets of tabs.
+ * With `inAddress={false}` the choice stays out of the address, for a page holding several sets of tabs.
  */
 export function ServiceTabs({
   tabs,
   label,
-  look = "switch",
   inAddress = true,
   className,
 }: {
   tabs: Tab[];
   label: string;
-  look?: "switch" | "line";
   inAddress?: boolean;
   className?: string;
 }) {
@@ -78,8 +74,6 @@ export function ServiceTabs({
     (listRef.current?.children[next] as HTMLElement).focus();
   }
 
-  const line = look === "line";
-
   return (
     <div className={className}>
       {tabs.length > 1 && (
@@ -88,7 +82,7 @@ export function ServiceTabs({
           role="tablist"
           aria-label={label}
           onKeyDown={onKeyDown}
-          className={line ? "tabs-line" : "bg-muted flex shrink-0 rounded-full p-1 sm:w-fit"}
+          className="tabs-line"
         >
           {tabs.map((tab) => (
             <button
@@ -100,14 +94,6 @@ export function ServiceTabs({
               aria-selected={tab.id === active}
               tabIndex={tab.id === active ? 0 : -1}
               onClick={() => choose(tab.id)}
-              className={cn(
-                !line &&
-                  "focus-visible:ring-ring min-h-12 flex-1 rounded-full px-5 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 sm:min-w-40",
-                !line &&
-                  (tab.id === active
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"),
-              )}
             >
               {tab.label}
             </button>
