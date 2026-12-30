@@ -264,25 +264,6 @@ main.site .home-hero h1 {
   width: 2.75rem;
   height: 2.75rem;
 }
-.home-sheet .service-row {
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "name price" "time price";
-  align-items: center;
-  row-gap: 0;
-  padding-block: 0.55rem;
-}
-.home-sheet .service-time {
-  text-align: left;
-}
-.home-sheet .service-name {
-  font-weight: 400;
-}
-.home-sheet .service-price {
-  font-size: 1.125rem;
-}
-.home-sheet .service-book {
-  display: none;
-}
 
 /* ---------------- Designs: a wall of photos ---------------- */
 .home-designs {
@@ -345,8 +326,16 @@ main.site .home-hero h1 {
   color: var(--primary-foreground);
 }
 .home-marquee {
-  overflow: hidden;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
   margin-inline: calc(var(--home-side) * -1);
+  cursor: grab;
+  user-select: none;
+  scroll-padding-inline: var(--home-side);
+}
+.home-marquee:active {
+  cursor: grabbing;
 }
 .home-marquee ul {
   display: flex;
@@ -387,13 +376,27 @@ main.site .home-hero h1 {
   background: var(--primary-foreground);
   color: var(--primary);
 }
-@media (prefers-reduced-motion: reduce) {
-  .home-marquee {
-    overflow-x: auto;
-  }
-  .home-marquee ul {
-    animation: none;
-  }
+
+.home-review-actions,
+.home-review-actions > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.home-review-actions button[aria-label] {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.home-review-actions button[aria-label]:hover {
+  background: var(--primary-foreground);
+  color: var(--primary);
 }
 
 /* ---------------- Visit ---------------- */

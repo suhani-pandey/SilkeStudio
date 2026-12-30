@@ -67,7 +67,7 @@ export function InstallPrompt() {
   if (!deferred && !showIosHint) return null;
 
   return (
-    <div className="install-prompt fixed inset-x-3 bottom-20 z-50 md:hidden">
+    <div className="install-prompt fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom,0px))] z-50 md:hidden">
       <div className="bg-card flex items-center gap-3 rounded-xl border p-3 shadow-lg">
         {/* eslint-disable-next-line @next/next/no-img-element -- fixed-size app icon */}
         <img src="/images/icon-192.png" alt="" className="size-11 shrink-0 rounded-lg" />

@@ -306,15 +306,6 @@
     transition: transform 900ms var(--ease-out);
   }
 
-  /* Reviews drift sideways in a loop; hovering or tabbing into them holds them still. */
-  .marquee-track {
-    animation: marquee var(--marquee-duration, 60s) linear infinite;
-  }
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
-  }
-
   /* Switching theme cross-fades colours instead of snapping. Only while the switch happens, so
      it never slows down ordinary hover states. */
   .theme-transition,
@@ -336,12 +327,6 @@
   .theme-switching::view-transition-group(*) {
     animation-duration: 700ms;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(var(--marquee-shift, -50%));
   }
 }
 

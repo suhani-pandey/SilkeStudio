@@ -147,6 +147,8 @@ const en = {
     emptyBody: "Been in lately? We'd love to hear how it went — it helps the next person choose.",
     rating: "out of 5 stars",
     write: "Write a review",
+    previous: "Previous review",
+    next: "Next review",
     formTitle: "How was your visit?",
     formIntro: "Your review appears on the site once the studio has read it.",
     nameLabel: "Your name",
@@ -209,7 +211,6 @@ const en = {
     title: "Services & pricing",
     intro: "Every price is upfront. Tap a service to book it.",
     beautyTab: "Nails & beauty",
-    book: "Book",
     empty: "Services are being updated — check back soon.",
   },
   booking: {
@@ -549,6 +550,8 @@ const da: Dictionary = {
       "Har du været forbi for nylig? Vi vil gerne høre, hvordan det gik — det hjælper den næste med at vælge.",
     rating: "ud af 5 stjerner",
     write: "Skriv en anmeldelse",
+    previous: "Forrige anmeldelse",
+    next: "Næste anmeldelse",
     formTitle: "Hvordan var dit besøg?",
     formIntro: "Din anmeldelse vises på siden, når studiet har læst den.",
     nameLabel: "Dit navn",
@@ -611,7 +614,6 @@ const da: Dictionary = {
     title: "Behandlinger & priser",
     intro: "Alle priser er faste. Tryk på en behandling for at booke den.",
     beautyTab: "Negle & skønhed",
-    book: "Book",
     empty: "Behandlingerne bliver opdateret — kig forbi igen snart.",
   },
   booking: {

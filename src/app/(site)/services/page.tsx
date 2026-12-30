@@ -85,12 +85,7 @@ export default async function ServicesPage() {
                       <h2>{categoryLabelFor(services, category, locale)}</h2>
                       <ul>
                         {items.map((service) => (
-                          <ServiceRow
-                            key={service.id}
-                            service={service}
-                            locale={locale}
-                            bookLabel={t.servicesPage.book}
-                          />
+                          <ServiceRow key={service.id} service={service} locale={locale} />
                         ))}
                       </ul>
                     </section>

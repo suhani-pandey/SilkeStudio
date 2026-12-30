@@ -6,18 +6,16 @@ import type { Service } from "@/lib/database.types";
 import type { Locale } from "@/lib/i18n/config";
 
 /**
- * One line of the price list: the name, one quiet line under it, the price and time, and Book.
+ * One line of the price list: the name, one quiet line under it, the time and the price.
  * The whole row books that service. Styles: site-theme.css.
  */
 export function ServiceRow({
   service,
   locale,
-  bookLabel,
   brief = false,
 }: {
   service: Service;
   locale: Locale;
-  bookLabel: string;
   /** Leaves out what's included, for the short list on the home page. */
   brief?: boolean;
 }) {
@@ -34,7 +32,6 @@ export function ServiceRow({
         )}
         <span className="service-price">{formatPrice(service.price)}</span>
         <span className="service-time">{formatDuration(service.duration_minutes)}</span>
-        <span className="service-book">{bookLabel}</span>
       </Link>
     </li>
   );

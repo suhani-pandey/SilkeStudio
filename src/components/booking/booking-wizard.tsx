@@ -621,7 +621,7 @@ export function BookingWizard({
 
       {/* Sticky summary bar for steps 1 & 2 */}
       {step < 3 && selectedIds.length > 0 && (
-        <div className="bg-background/95 md:safe-bottom fixed inset-x-0 bottom-16 z-30 border-t py-4 backdrop-blur md:bottom-0 md:pb-0">
+        <div className="book-bar">
           <div className="flex items-center justify-between gap-4 px-(--home-side)">
             <div className="min-w-0">
               <p className="text-muted-foreground truncate text-base">

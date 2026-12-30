@@ -24,6 +24,7 @@ import { InspirationGallery } from "@/components/designs/inspiration-gallery";
 import { ServiceRow } from "@/components/services/service-row";
 import { ServiceTabs } from "@/components/services/service-tabs";
 import { HomeScroll } from "@/components/home/home-scroll";
+import { ReviewSlider } from "@/components/home/review-slider";
 import { ANONYMOUS_AUTHOR } from "@/lib/review-limits";
 import { LocalBusinessSchema } from "@/components/site/local-business-schema";
 import { getLocale, getT } from "@/lib/i18n/server";
@@ -55,9 +56,6 @@ export default async function HomePage() {
     getLocale(),
   ]);
 
-  // The review loop scrolls by exactly one set of cards, so the strip must always be at least one
-  // set wider than the screen. With only a few reviews, repeat them more times to guarantee that.
-  const marqueeCopies = testimonials.length < 6 ? 4 : 2;
   const reviews = testimonials.map((testimonial) => ({
     ...testimonial,
     author:
@@ -127,13 +125,7 @@ export default async function HomePage() {
                       </DialogDescription>
                       <ul>
                         {items.map((service) => (
-                          <ServiceRow
-                            key={service.id}
-                            service={service}
-                            locale={locale}
-                            bookLabel={t.servicesPage.book}
-                            brief
-                          />
+                          <ServiceRow key={service.id} service={service} locale={locale} brief />
                         ))}
                       </ul>
                       <Button asChild size="lg" className="home-button mt-2">
@@ -174,36 +166,22 @@ export default async function HomePage() {
       </section>
 
       {/* ---------------- Reviews ----------------
-          Three or more reviews drift past in a slow loop (held still on hover, on keyboard focus,
-          and for anyone who prefers reduced motion); fewer stand still; none yet shows an
+          Three or more reviews drift past slowly and can be slid by hand (ReviewSlider); fewer stand still; none yet shows an
           invitation rather than invented quotes. Visitors can write one from here; it arrives
           hidden and only appears once approved in Admin → Reviews. */}
       <section className="home-screen home-reviews">
         <h2>{t.testimonials.title}</h2>
         {reviews.length >= 3 ? (
-          <div className="marquee home-marquee">
-            <ul
-              className="marquee-track"
-              style={
-                {
-                  "--marquee-duration": `${reviews.length * marqueeCopies * 5}s`,
-                  "--marquee-shift": `${-100 / marqueeCopies}%`,
-                } as React.CSSProperties
-              }
-            >
-              {Array.from({ length: marqueeCopies }, (_, copy) =>
-                reviews.map((review) => (
-                  <li
-                    key={`${review.id}-${copy}`}
-                    aria-hidden={copy > 0 || undefined}
-                    className={cn(copy > 0 && "motion-reduce:hidden")}
-                  >
-                    <ReviewCard {...review} ratingLabel={t.testimonials.rating} />
-                  </li>
-                )),
-              )}
-            </ul>
-          </div>
+          <ReviewSlider
+            previous={t.testimonials.previous}
+            next={t.testimonials.next}
+            reviews={reviews.map((review) => ({
+              id: review.id,
+              card: <ReviewCard {...review} ratingLabel={t.testimonials.rating} />,
+            }))}
+          >
+            <ReviewForm t={t.testimonials} variant="outline" />
+          </ReviewSlider>
         ) : reviews.length > 0 ? (
           <ul className="flex flex-wrap gap-4">
             {reviews.map((review) => (
@@ -218,9 +196,11 @@ export default async function HomePage() {
             <p className="mt-3">{t.testimonials.emptyBody}</p>
           </div>
         )}
-        <div>
-          <ReviewForm t={t.testimonials} variant="outline" />
-        </div>
+        {reviews.length < 3 && (
+          <div>
+            <ReviewForm t={t.testimonials} variant="outline" />
+          </div>
+        )}
       </section>
 
       {/* ---------------- Visit ---------------- */}
