@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { format, isSameDay } from "date-fns";
 import { formatSalon } from "@/lib/salon-time";
 import { Check, ChevronLeft, Loader2, PackageOpen, Timer } from "lucide-react";
+import { LineIcon } from "@/components/services/line-icon";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -257,14 +258,16 @@ export function BookingWizard({
           {/* Two halves of the business. A single visit belongs to one or the other, so switching
               here starts the basket over rather than quietly mixing hair with hemming. */}
           {hasTailoring && (
-            <div className="tabs-line" role="group" aria-label={t.lineLabel}>
+            <div className="line-buttons" role="group" aria-label={t.lineLabel}>
               {(["beauty", "tailoring"] as const).map((value) => (
                 <button
                   key={value}
                   type="button"
+                  data-line={value}
                   aria-pressed={line === value}
                   onClick={() => switchLine(value)}
                 >
+                  <LineIcon line={value} />
                   {value === "beauty" ? t.lineBeauty : t.lineTailoring}
                 </button>
               ))}

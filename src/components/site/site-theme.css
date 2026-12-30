@@ -167,6 +167,65 @@ main.site :is(h1, h2, h3) {
   margin-top: 1.75rem;
 }
 
+/* The two halves of the studio, on services and in booking. Each has its own icon and its own
+   colour: brick red for beauty, near-black for alterations. The chosen one is filled. */
+.line-buttons {
+  --line: var(--primary);
+  --on-line: var(--primary-foreground);
+  display: grid;
+  max-width: 36rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+}
+.line-buttons button {
+  display: flex;
+  min-height: 4.75rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1.5px solid var(--input);
+  background: var(--card);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  outline-offset: 3px;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.line-buttons [data-line="tailoring"] {
+  --line: var(--foreground);
+  --on-line: var(--background);
+}
+.line-buttons svg {
+  width: 1.625rem;
+  height: 1.625rem;
+  color: var(--highlight);
+}
+.line-buttons [data-line="tailoring"] svg {
+  color: inherit;
+}
+.line-buttons button:hover {
+  border-color: var(--line);
+}
+.line-buttons :is([aria-selected="true"], [aria-pressed="true"]) {
+  border-color: var(--line);
+  background: var(--line);
+  color: var(--on-line);
+}
+.line-buttons :is([aria-selected="true"], [aria-pressed="true"]) svg {
+  color: inherit;
+}
+@media (min-width: 640px) {
+  .line-buttons button {
+    min-height: 4rem;
+    flex-direction: row;
+    gap: 0.75rem;
+    font-size: 1.1875rem;
+  }
+}
+
 /* A row of words to choose from. On a phone it stays under the header while the list scrolls. */
 .word-strip {
   position: relative;
@@ -356,6 +415,9 @@ li:last-child > .service-row {
   }
   .page-tabs {
     margin-top: 0.5rem;
+  }
+  .page-tabs:has(.line-buttons) {
+    margin-top: 1rem;
   }
   .word-strip {
     position: sticky;

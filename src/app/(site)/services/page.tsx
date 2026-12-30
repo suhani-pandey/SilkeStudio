@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CategoryStrip } from "@/components/services/category-strip";
+import { LineIcon } from "@/components/services/line-icon";
 import { ServiceRow } from "@/components/services/service-row";
 import { ServiceTabs } from "@/components/services/service-tabs";
 import { getActiveServices } from "@/lib/actions/booking";
@@ -63,6 +64,7 @@ export default async function ServicesPage() {
             tabs={groupedByLine.map((group) => ({
               id: group.line,
               label: group.heading,
+              icon: <LineIcon line={group.line} />,
               anchors: group.categories.map(([category]) => anchor(category)),
               content: (
                 <div>

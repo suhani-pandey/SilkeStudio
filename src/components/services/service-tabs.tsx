@@ -13,6 +13,8 @@ interface Tab {
   /** Also the part after # in the address, so /services#tailoring opens on that tab. */
   id: string;
   label: string;
+  /** With icons the tabs become two large buttons, coloured by `data-line` (the id). */
+  icon?: ReactNode;
   content: ReactNode;
   /** Ids of things inside this tab that a link can point at, so the link opens the right tab. */
   anchors?: string[];
@@ -82,19 +84,21 @@ export function ServiceTabs({
           role="tablist"
           aria-label={label}
           onKeyDown={onKeyDown}
-          className="tabs-line"
+          className={tabs.some((tab) => tab.icon) ? "line-buttons" : "tabs-line"}
         >
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               role="tab"
+              data-line={tab.icon ? tab.id : undefined}
               id={`tab-${tab.id}`}
               aria-controls={`panel-${tab.id}`}
               aria-selected={tab.id === active}
               tabIndex={tab.id === active ? 0 : -1}
               onClick={() => choose(tab.id)}
             >
+              {tab.icon}
               {tab.label}
             </button>
           ))}
