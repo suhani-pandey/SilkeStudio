@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bookmark, Share2, X } from "lucide-react";
+import { ArrowRight, Bookmark, Share2, X } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
@@ -60,21 +60,19 @@ type Labels = Dictionary["inspiration"];
 
 export function InspirationGallery({
   kind,
-  rows = false,
+  wall = false,
   t,
   locale,
 }: {
   kind: "nails" | "hair";
-  /** Two rows that slide sideways and fill the space given, for the home page. */
-  rows?: boolean;
+  /** Only the photos, edge to edge, filling the space given: for the home page. */
+  wall?: boolean;
   t: Labels;
   locale: Locale;
 }) {
   const photos = kind === "hair" ? HAIR_PHOTOS : INSPIRATION_PHOTOS;
   const [filter, setFilter] = useState<string>("all");
   const [open, setOpen] = useState<InspirationPhoto | null>(null);
-
-  const listRef = useRef<HTMLUListElement>(null);
 
   const raw = useSyncExternalStore(subscribe, readSaved, () => EMPTY);
   const saved = useMemo<string[]>(() => {
@@ -101,20 +99,6 @@ export function InspirationGallery({
       .join(" · ");
   const bookHref = (p: InspirationPhoto) =>
     `/book?line=beauty&category=${kind === "hair" ? "Hair" : "Nails"}&design=${encodeURIComponent(`${p.title[locale]} (${meta(p)})`)}`;
-
-  function choose(value: string) {
-    setFilter(value);
-    listRef.current?.scrollTo({ left: 0 });
-  }
-
-  function slide(direction: 1 | -1) {
-    const list = listRef.current;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list?.scrollBy({
-      left: direction * list.clientWidth * 0.9,
-      behavior: still ? "auto" : "smooth",
-    });
-  }
 
   function toggleSave(p: InspirationPhoto) {
     const isSaved = saved.includes(p.id);
@@ -144,15 +128,15 @@ export function InspirationGallery({
   ];
 
   return (
-    <div className={cn(rows && "looks")}>
-      <div className={cn(rows && "flex items-center justify-between gap-6")}>
+    <div>
+      {!wall && (
         <div className="snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {chips.map((chip) => (
             <button
               key={chip.value}
               type="button"
               aria-pressed={filter === chip.value}
-              onClick={() => choose(chip.value)}
+              onClick={() => setFilter(chip.value)}
               className={cn(
                 "min-h-11 shrink-0 rounded-full border px-5 text-base font-medium transition-all duration-300",
                 filter === chip.value
@@ -164,35 +148,15 @@ export function InspirationGallery({
             </button>
           ))}
         </div>
-        {rows && shown.length > 8 && (
-          <div className="hidden shrink-0 gap-2 md:flex">
-            {([-1, 1] as const).map((direction) => (
-              <button
-                key={direction}
-                type="button"
-                onClick={() => slide(direction)}
-                aria-label={direction < 0 ? t.earlier : t.later}
-                className="bg-card text-highlight hover:bg-primary hover:text-primary-foreground focus-visible:ring-ring flex size-12 items-center justify-center rounded-full transition-colors outline-none focus-visible:ring-3"
-              >
-                {direction < 0 ? (
-                  <ArrowLeft className="size-5" />
-                ) : (
-                  <ArrowRight className="size-5" />
-                )}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       {shown.length === 0 ? (
         <p className="text-muted-foreground py-20 text-center">{t.noneSaved}</p>
       ) : (
         <ul
-          ref={listRef}
           className={
-            rows
-              ? "home-looks"
+            wall
+              ? "home-wall"
               : "mt-8 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-3 xl:grid-cols-4"
           }
         >
@@ -200,15 +164,15 @@ export function InspirationGallery({
             const isSaved = saved.includes(p.id);
             return (
               <li key={p.id} id={p.id} className="scroll-mt-28">
-                <div className={cn(rows && "flex h-full min-h-0 flex-col")}>
-                  <div className={cn("group relative", rows && "min-h-0 flex-1")}>
+                <div className={cn(wall && "grid min-h-0")}>
+                  <div className={cn("group relative", wall && "min-h-0")}>
                     <button
                       type="button"
                       onClick={() => setOpen(p)}
                       aria-label={`${t.view}: ${p.title[locale]}`}
                       className={cn(
                         "bg-muted focus-visible:ring-ring relative block w-full overflow-hidden rounded-3xl outline-none focus-visible:ring-3",
-                        rows ? "h-full" : "aspect-[4/5] focus-visible:ring-offset-2",
+                        wall ? "h-full" : "aspect-[4/5] focus-visible:ring-offset-2",
                       )}
                     >
                       <Image
@@ -225,7 +189,7 @@ export function InspirationGallery({
                       />
                     </button>
 
-                    {!rows && (
+                    {!wall && (
                       <div className="absolute top-2.5 right-2.5 flex gap-1 rounded-full bg-black/35 p-1 backdrop-blur-md">
                         <button
                           type="button"
@@ -253,12 +217,10 @@ export function InspirationGallery({
                     )}
                   </div>
 
-                  <div className={cn("px-0.5", rows ? "mt-1.5" : "mt-3")}>
-                    <h3 className={rows ? "truncate text-lg" : "text-xl sm:text-2xl"}>
-                      {p.title[locale]}
-                    </h3>
-                    {!rows && <p className="text-muted-foreground mt-1">{meta(p)}</p>}
-                    {!rows && (
+                  {!wall && (
+                    <div className="mt-3 px-0.5">
+                      <h3 className="text-xl sm:text-2xl">{p.title[locale]}</h3>
+                      <p className="text-muted-foreground mt-1">{meta(p)}</p>
                       <a
                         href={p.credit.url}
                         target="_blank"
@@ -267,8 +229,8 @@ export function InspirationGallery({
                       >
                         {t.photoBy} {p.credit.name}
                       </a>
-                    )}
-                  </div>
+                    </div>
+                  )}
                 </div>
               </li>
             );
@@ -276,7 +238,7 @@ export function InspirationGallery({
         </ul>
       )}
 
-      {!rows && (
+      {!wall && (
         <p className="text-muted-foreground mt-12 text-sm">
           {kind === "hair" ? t.hairCreditNote : t.creditNote}
         </p>

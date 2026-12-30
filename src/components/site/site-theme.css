@@ -1,58 +1,55 @@
 /* ---------------------------------------------------------------
-   The look of every customer page, "Rose": warm off-white, soft pink
-   and one deep rose, in Gabarito and Figtree. The tokens from
-   globals.css are re-pointed while a customer page is on screen, so the
-   header, footer and dialogs match it too; the admin keeps the crimson
-   stone look.
+   The look of every customer page: light warm grey, near-black and one
+   brick red, with thin Josefin Sans headlines, Figtree for reading, and
+   square corners. The tokens from globals.css are re-pointed while a
+   customer page is on screen, so the header, footer and dialogs match it
+   too; the admin keeps the crimson stone look.
    --------------------------------------------------------------- */
 :root:has(main.site) {
   --font-playfair: var(--font-display);
   --font-manrope: var(--font-text);
-  --background: #f6f0eb;
-  --foreground: #2c2325;
+  --background: #f5f4f2;
+  --foreground: #1d1a18;
   --card: #ffffff;
-  --card-foreground: #2c2325;
+  --card-foreground: #1d1a18;
   --popover: #ffffff;
-  --popover-foreground: #2c2325;
-  --primary: #9a3c4c;
-  --secondary: #efe3dd;
-  --secondary-foreground: #2c2325;
-  --muted: #efe3dd;
-  --input: #8f7a7b;
-  --selected: #f9e6e5;
-  --muted-foreground: #584a4d;
-  --accent: #f3dfdc;
-  --accent-foreground: #2c2325;
-  --border: #e3d5ce;
-  --ring: #9a3c4c;
-  --highlight: #9a3c4c;
-  /* The pink bands behind some sections. */
-  --blush: #f0d9d6;
-  --radius: 1.25rem;
+  --popover-foreground: #1d1a18;
+  --primary: #9c4127;
+  --secondary: #e9e5e0;
+  --secondary-foreground: #1d1a18;
+  --muted: #e9e5e0;
+  --input: #8b827b;
+  --selected: #f7e7e0;
+  --muted-foreground: #5f5853;
+  --accent: #ece6e0;
+  --accent-foreground: #1d1a18;
+  --border: #d9d4ce;
+  --ring: #9c4127;
+  --highlight: #9c4127;
+  --radius: 0px;
   --home-side: max(1.25rem, calc((100vw - 77.5rem) / 2));
   --home-header: 4rem;
 }
 
 :root.dark:has(main.site) {
-  --background: #1e1819;
-  --foreground: #f6ecea;
-  --card: #2a2123;
-  --card-foreground: #f6ecea;
-  --popover: #2a2123;
-  --popover-foreground: #f6ecea;
-  --primary: #a8465a;
-  --secondary: #372b2d;
-  --secondary-foreground: #f6ecea;
-  --muted: #372b2d;
-  --input: #8b7678;
-  --selected: #472831;
-  --muted-foreground: #c6b4b4;
-  --accent: #3d2d30;
-  --accent-foreground: #f6ecea;
-  --border: #45363a;
-  --ring: #f2a5b1;
-  --highlight: #f2a5b1;
-  --blush: #33242a;
+  --background: #1b1715;
+  --foreground: #f4eeea;
+  --card: #272220;
+  --card-foreground: #f4eeea;
+  --popover: #272220;
+  --popover-foreground: #f4eeea;
+  --primary: #a3472c;
+  --secondary: #332c29;
+  --secondary-foreground: #f4eeea;
+  --muted: #332c29;
+  --input: #8a7d76;
+  --selected: #45281d;
+  --muted-foreground: #c4b8b1;
+  --accent: #392f2b;
+  --accent-foreground: #f4eeea;
+  --border: #433a36;
+  --ring: #efa287;
+  --highlight: #efa287;
 }
 
 @media (min-width: 640px) {
@@ -73,13 +70,46 @@
 }
 
 main.site :is(h1, h2, h3) {
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.06;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 :root:has(main.site) [data-slot="button"] {
-  border-radius: 99px;
+  border-radius: 0;
+}
+
+/* The phone menu: the whole screen, in large thin words. */
+.site-menu-panel.site-menu-panel {
+  width: 100%;
+  max-width: none;
+  justify-content: space-between;
+  background: var(--primary);
+  padding: 0.5rem 0.75rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  color: var(--primary-foreground);
+}
+.site-menu-panel > [data-slot="sheet-close"]:last-child {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.site-menu-panel nav a {
+  display: flex;
+  min-height: 3.875rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 2.9rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.site-menu-account {
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  padding-inline: 0.75rem;
+  font-size: 1.125rem;
 }
 
 /* Small labels are quiet words here rather than spaced capitals, and headings need no rule. */
@@ -173,7 +203,6 @@ li:last-child > .service-row {
     align-self: center;
     margin: 0 0 0 0.5rem;
     border: 1px solid var(--highlight);
-    border-radius: 99px;
     padding: 0.6rem 1.4rem;
     transition:
       background-color 0.2s,

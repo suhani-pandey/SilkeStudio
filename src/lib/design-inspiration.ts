@@ -6,6 +6,8 @@
  * recreate — never as the studio's own work; the studio's real photos live in Admin → Designs and
  * appear in their own section. Each photographer is credited on the card anyway, as a courtesy.
  *
+ * No photo shows a face: the owner asked for that. Hair is seen from behind or cropped.
+ *
  * To add a photo: put it in public/images/designs/ and add an entry here.
  */
 import type { Locale } from "@/lib/i18n/config";
@@ -57,7 +59,8 @@ const photo = (
   id: string,
   width: number,
   height: number,
-  rest: Omit<InspirationPhoto, "id" | "src" | "width" | "height">,
+  // `src` is for photos cropped so that no face shows, kept beside the others as <id>-crop.jpg.
+  rest: Omit<InspirationPhoto, "id" | "src" | "width" | "height"> & { src?: string },
 ): InspirationPhoto => ({ id, src: `/images/designs/${id}.jpg`, width, height, ...rest });
 
 export const INSPIRATION_PHOTOS: InspirationPhoto[] = [
@@ -321,7 +324,8 @@ export const INSPIRATION_PHOTOS: InspirationPhoto[] = [
 
 /** Cuts, not colours: the studio books a haircut, so nothing here should promise more. */
 export const HAIR_PHOTOS: InspirationPhoto[] = [
-  photo("sleek-bob", 1200, 1800, {
+  photo("sleek-bob", 668, 1000, {
+    src: "/images/designs/sleek-bob-crop.jpg",
     title: { en: "Sleek Bob", da: "Glat bob" },
     alt: {
       en: "A straight, glossy bob that ends just above the shoulders",
@@ -333,19 +337,8 @@ export const HAIR_PHOTOS: InspirationPhoto[] = [
       url: "https://unsplash.com/photos/woman-in-white-shirt-wearing-black-framed-eyeglasses--LCwTy91CWI",
     },
   }),
-  photo("soft-bob", 1200, 1800, {
-    title: { en: "Soft Bob", da: "Blød bob" },
-    alt: {
-      en: "A light bob with a soft fringe, seen from the side",
-      da: "En let bob med blødt pandehår, set fra siden",
-    },
-    style: "fringe",
-    credit: {
-      name: "Mathilde Langevin",
-      url: "https://unsplash.com/photos/woman-in-black-turtleneck-shirt-yuahvgxIXjE",
-    },
-  }),
-  photo("curved-bob", 1200, 1620, {
+  photo("curved-bob", 805, 1008, {
+    src: "/images/designs/curved-bob-crop.jpg",
     title: { en: "Curved Bob", da: "Buet bob" },
     alt: {
       en: "A short bob with ends that curl under",
@@ -366,19 +359,15 @@ export const HAIR_PHOTOS: InspirationPhoto[] = [
       url: "https://unsplash.com/photos/a-person-looking-at-the-camera-EMeWJb_RuoQ",
     },
   }),
-  photo("wavy-lob", 1200, 1600, {
+  photo("wavy-lob", 900, 1125, {
+    src: "/images/designs/wavy-lob-crop.jpg",
     title: { en: "Wavy Lob", da: "Bølget lob" },
     alt: { en: "Shoulder-length hair with loose waves", da: "Skulderlangt hår med løse bølger" },
     style: "medium",
     credit: { name: "Crystal Clark", url: "https://unsplash.com/photos/z50YODyJU4c" },
   }),
-  photo("full-fringe", 1200, 1800, {
-    title: { en: "Full Fringe", da: "Fuldt pandehår" },
-    alt: { en: "Long straight hair with a full fringe", da: "Langt glat hår med fuldt pandehår" },
-    style: "fringe",
-    credit: { name: "Luigi Ritchie", url: "https://unsplash.com/photos/Xbr_bQmf0nA" },
-  }),
-  photo("long-layers", 1200, 1800, {
+  photo("long-layers", 652, 815, {
+    src: "/images/designs/long-layers-crop.jpg",
     title: { en: "Long Layers", da: "Lange lag" },
     alt: { en: "Long hair in soft, wavy layers", da: "Langt hår i bløde, bølgede lag" },
     style: "long",

@@ -32,7 +32,7 @@ function subscribe(onChange: () => void) {
 /**
  * Shows one list at a time. Every list is in the page, so search engines still see all prices.
  *
- * `look="pills"` is for many short choices, side by side and sliding sideways on a phone. With
+ * `look="line"` is a quiet pair of underlined words. With
  * `inAddress={false}` the choice stays out of the address, for a page holding several sets of tabs.
  */
 export function ServiceTabs({
@@ -44,7 +44,7 @@ export function ServiceTabs({
 }: {
   tabs: Tab[];
   label: string;
-  look?: "switch" | "pills";
+  look?: "switch" | "line";
   inAddress?: boolean;
   className?: string;
 }) {
@@ -78,7 +78,7 @@ export function ServiceTabs({
     (listRef.current?.children[next] as HTMLElement).focus();
   }
 
-  const pills = look === "pills";
+  const line = look === "line";
 
   return (
     <div className={className}>
@@ -88,11 +88,7 @@ export function ServiceTabs({
           role="tablist"
           aria-label={label}
           onKeyDown={onKeyDown}
-          className={
-            pills
-              ? "snap-row -mx-(--home-side) flex scroll-px-(--home-side) gap-2 overflow-x-auto px-(--home-side) py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
-              : "bg-muted flex shrink-0 rounded-full p-1 sm:w-fit"
-          }
+          className={line ? "tabs-line" : "bg-muted flex shrink-0 rounded-full p-1 sm:w-fit"}
         >
           {tabs.map((tab) => (
             <button
@@ -105,13 +101,12 @@ export function ServiceTabs({
               tabIndex={tab.id === active ? 0 : -1}
               onClick={() => choose(tab.id)}
               className={cn(
-                "focus-visible:ring-ring min-h-12 rounded-full px-5 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3",
-                pills ? "shrink-0" : "flex-1 sm:min-w-40",
-                tab.id === active
-                  ? "bg-primary text-primary-foreground"
-                  : pills
-                    ? "bg-card hover:text-highlight"
-                    : "text-muted-foreground hover:text-foreground",
+                !line &&
+                  "focus-visible:ring-ring min-h-12 flex-1 rounded-full px-5 text-base font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-3 sm:min-w-40",
+                !line &&
+                  (tab.id === active
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"),
               )}
             >
               {tab.label}

@@ -209,7 +209,7 @@ export function AskStudio({ t }: { t: Dictionary["assistant"] }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t.openLabel}
-        className="surface fixed right-4 bottom-[calc(4rem+env(safe-area-inset-bottom,0px)+0.75rem)] z-40 flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-lg ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 md:right-6 md:bottom-6"
+        className="ask-studio surface fixed right-4 bottom-[calc(4rem+env(safe-area-inset-bottom,0px)+0.75rem)] z-40 flex h-12 items-center gap-2 rounded-full px-4 text-sm font-semibold shadow-lg ring-1 ring-black/5 transition-transform hover:-translate-y-0.5 md:right-6 md:bottom-6"
       >
         <MessageCircle className="size-5" />
         <span>{t.open}</span>

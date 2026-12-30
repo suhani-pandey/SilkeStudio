@@ -33,7 +33,7 @@ export async function SiteHeader() {
       style={{ viewTransitionName: "site-header" }}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20 sm:px-6">
-        <Link href="/" aria-label={t.nav.home_aria}>
+        <Link href="/" aria-label={t.nav.home_aria} className="site-name">
           <Wordmark className="min-h-11" />
         </Link>
 
@@ -55,7 +55,7 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           {/* At the far end on wide screens: next to the bell, the two were easily mixed up. */}
-          <ThemeToggle label={t.nav.theme} className="md:order-last" />
+          <ThemeToggle label={t.nav.theme} className="hidden md:order-last md:inline-flex" />
           {user ? (
             <>
               <Suspense fallback={<CustomerBellFallback />}>
@@ -70,7 +70,7 @@ export async function SiteHeader() {
               <Link href="/login">{t.nav.login}</Link>
             </Button>
           )}
-          <Button asChild className="btn-shine hidden h-11 px-6 text-base sm:inline-flex">
+          <Button asChild className="site-book hidden h-11 px-6 text-base sm:inline-flex">
             <Link href="/book">{t.nav.bookNow}</Link>
           </Button>
 
@@ -79,45 +79,29 @@ export async function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-11 md:hidden"
+                className="site-menu size-11 md:hidden"
                 aria-label={t.nav.menu}
               >
                 <Menu className="size-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-80">
-              <SheetHeader>
+            <SheetContent side="right" className="site-menu-panel">
+              <SheetHeader className="flex-row items-center">
                 <SheetTitle className="sr-only">{t.nav.menu}</SheetTitle>
-                <Wordmark />
+                <ThemeToggle label={t.nav.theme} />
               </SheetHeader>
-              <nav className="flex flex-col gap-1 px-4">
+              <nav>
                 {navLinks.map((link) => (
                   <SheetClose asChild key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="hover:bg-secondary rounded-md px-3 py-3.5 text-base font-medium"
-                    >
-                      {link.label}
-                    </Link>
+                    <Link href={link.href}>{link.label}</Link>
                   </SheetClose>
                 ))}
-                <SheetClose asChild>
-                  <Link
-                    href={user ? "/my-appointments" : "/login"}
-                    className="hover:bg-secondary rounded-md px-3 py-3.5 text-base font-medium"
-                  >
-                    {user ? t.nav.myAppointments : t.nav.login}
-                  </Link>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Link
-                    href="/book"
-                    className="bg-primary text-primary-foreground mt-3 rounded-md px-3 py-3.5 text-center text-base font-medium"
-                  >
-                    {t.nav.bookNow}
-                  </Link>
-                </SheetClose>
               </nav>
+              <SheetClose asChild>
+                <Link href={user ? "/my-appointments" : "/login"} className="site-menu-account">
+                  {user ? t.nav.myAppointments : t.nav.login}
+                </Link>
+              </SheetClose>
             </SheetContent>
           </Sheet>
         </div>
