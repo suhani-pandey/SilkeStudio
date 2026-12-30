@@ -276,8 +276,21 @@ main.site .home-hero h1 {
 .home-designs > h2 {
   grid-area: 1/1;
 }
-.home-designs .tabs-line {
+/* The same two buttons as on the designs page, small enough to stand beside the heading. */
+.home-designs .line-buttons {
   grid-area: 1/2;
+  justify-self: start;
+}
+.home-designs .line-buttons button {
+  min-height: 2.875rem;
+  flex-direction: row;
+  gap: 0.45rem;
+  padding-inline: 0.8rem;
+  font-size: 1rem;
+}
+.home-designs .line-buttons svg {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 .home-designs [role="tabpanel"]:not([hidden]) {
   display: grid;

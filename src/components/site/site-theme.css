@@ -167,8 +167,9 @@ main.site :is(h1, h2, h3) {
   margin-top: 1.75rem;
 }
 
-/* The two halves of the studio, on services and in booking. Each has its own icon and its own
-   colour: brick red for beauty, near-black for alterations. The chosen one is filled. */
+/* Two large buttons that switch between lists: beauty or alterations, nails or hair. Each has its
+   own icon and colour, brick red for the first and near-black for the second. The chosen one is
+   filled. */
 .line-buttons {
   --line: var(--primary);
   --on-line: var(--primary-foreground);
@@ -194,7 +195,7 @@ main.site :is(h1, h2, h3) {
     border-color 0.2s,
     color 0.2s;
 }
-.line-buttons [data-line="tailoring"] {
+.line-buttons button + button {
   --line: var(--foreground);
   --on-line: var(--background);
 }
@@ -203,7 +204,7 @@ main.site :is(h1, h2, h3) {
   height: 1.625rem;
   color: var(--highlight);
 }
-.line-buttons [data-line="tailoring"] svg {
+.line-buttons button + button svg {
   color: inherit;
 }
 .line-buttons button:hover {

@@ -22,6 +22,7 @@ import { groupHours } from "@/lib/group-hours";
 import { ReviewForm } from "@/components/site/review-form";
 import { InspirationGallery } from "@/components/designs/inspiration-gallery";
 import { ServiceRow } from "@/components/services/service-row";
+import { LineIcon } from "@/components/services/line-icon";
 import { ServiceTabs } from "@/components/services/service-tabs";
 import { HomeScroll } from "@/components/home/home-scroll";
 import { ReviewSlider } from "@/components/home/review-slider";
@@ -157,6 +158,7 @@ export default async function HomePage() {
           tabs={(["nails", "hair"] as const).map((kind) => ({
             id: `home-look-${kind}`,
             label: kind === "nails" ? t.inspiration.nailsTab : t.inspiration.hairTab,
+            icon: <LineIcon line={kind === "nails" ? "beauty" : "hair"} />,
             content: <InspirationGallery kind={kind} wall t={t.inspiration} locale={locale} />,
           }))}
         />
@@ -166,8 +168,8 @@ export default async function HomePage() {
       </section>
 
       {/* ---------------- Reviews ----------------
-          Three or more reviews drift past slowly and can be slid by hand (ReviewSlider); fewer stand still; none yet shows an
-          invitation rather than invented quotes. Visitors can write one from here; it arrives
+          Three or more reviews drift past slowly and can be slid by hand (ReviewSlider); fewer
+          stand still; none yet shows an invitation rather than invented quotes. Visitors can write one from here; it arrives
           hidden and only appears once approved in Admin → Reviews. */}
       <section className="home-screen home-reviews">
         <h2>{t.testimonials.title}</h2>

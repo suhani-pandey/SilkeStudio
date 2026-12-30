@@ -263,7 +263,6 @@ export function BookingWizard({
                 <button
                   key={value}
                   type="button"
-                  data-line={value}
                   aria-pressed={line === value}
                   onClick={() => switchLine(value)}
                 >

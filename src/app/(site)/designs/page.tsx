@@ -3,6 +3,7 @@ import { getNailDesigns } from "@/lib/actions/booking";
 import { getLocale, getT } from "@/lib/i18n/server";
 import { DesignGallery } from "@/components/designs/design-gallery";
 import { InspirationGallery } from "@/components/designs/inspiration-gallery";
+import { LineIcon } from "@/components/services/line-icon";
 import { ServiceTabs } from "@/components/services/service-tabs";
 import { HAIR_PHOTOS } from "@/lib/design-inspiration";
 
@@ -29,6 +30,7 @@ export default async function DesignsPage() {
               {
                 id: "nails",
                 label: t.inspiration.nailsTab,
+                icon: <LineIcon line="beauty" />,
                 content: (
                   <>
                     <p className="page-intro mb-8">{t.inspiration.body}</p>
@@ -39,6 +41,7 @@ export default async function DesignsPage() {
               {
                 id: "hair",
                 label: t.inspiration.hairTab,
+                icon: <LineIcon line="hair" />,
                 anchors: HAIR_PHOTOS.map((photo) => photo.id),
                 content: (
                   <>
